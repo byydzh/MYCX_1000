@@ -1,0 +1,42 @@
+{
+  "base": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+  "base_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+  "before_start": 1795496400000,
+  "train_ids": [
+    311,
+    310,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329
+  ],
+  "roles": {
+    "voice_stamp_premium": 500,
+    "voice_stamp_standard": 1500,
+    "deco_pins": 2000
+  },
+  "decay_hours": 12,
+  "selection_sha256": "003f6fe2c06962561d2417ad6321bc3b06d2c52bafa8f5494f68505216d74626",
+  "hourly_receipt_sha256": "b7a7d1ad837f1839c5e7d718310b5ea0d86e62752a1842b7f2f29b7ef63499b9",
+  "opening_receipt_sha256": "ebaa1a590b73dc0df2fa83bea2cfa9da3c345be50a27f8e3c0d3a32cfe7d0058",
+  "assets": {
+    "hourly.onnx": "2aece481fa3e19a6e59471f9006c49f6de127a36400c918ed31d797e45a5038f",
+    "opening.npz": "a2594fd7b698d4aa0c6d45e57c53bf614d29c126cb2bf7068b608fe3582ccefc",
+    "old.safetensors": "9694123075a70f94abc9e53e83429908a0ff581bd0cae9afcde1d38628303e5c",
+    "voice_stamp_premium.safetensors": "85de3537ecb4218c9b9f972fede5c6646dea5e58ad199394a2806140ab8bc4ab",
+    "voice_stamp_standard.safetensors": "4447fd37ac36c61bd4471c767c7ee24a6bdaa57eeebb7b0d2bc2b501a52b268f",
+    "deco_pins.safetensors": "709865794778597bcb57fadb592c50d5155b3121b71df44b1640c30ee3fd1033"
+  }
+}

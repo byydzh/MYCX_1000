@@ -4,7 +4,11 @@
 
 ## 模块边界
 
-`app.py` 和 `main_pipeline.py` 各自编排数据读取和预测，共用 `PredictionEngine`、
+`app.py` 使用 Streamlit 导航按需执行页面。首页 `chronos_web/page.py` 按活动及可见榜分缓存结果，CPU 推理共用一个 ONNX Runtime 会话。权重清单见 [manifest.json](../chronos_web/assets/manifest.json)。小时模型使用固定的官方 FP32 权重、旧 T1000 更新及对应奖励档更新；开场校准的权重按目标档已有观测小时数以 12 小时为时间常数衰减。
+
+在训练工作区，`scripts/export_chronos_web.py` 从经过校验的训练产物导出计算图、校准头和各档权重。导出环境需要训练依赖和 ONNX 1.17。核对开场和切换时刻可运行 `python -m pytest tests/test_chronos_web.py`。
+
+`skeleton.py` 和 `main_pipeline.py` 各自编排数据读取和预测，共用 `PredictionEngine`、
 `SeasonalityHandler`、`CosineModeler` 和 `EventData`。目前两入口与
 `tuner/offline_evaluator.py` 仍分别维护数据预处理，修改时需要核对三个调用方。
 `scripts/evaluate_reward_tiers_318_319.py` 还复用了 CLI 的私有预处理方法。
@@ -28,12 +32,12 @@ python -m tuner.global_benchmark --prepare-cache --model-id skeleton_kf --preset
 
 训练命令的 `--tier` 指参数搜索层级，当前仅支持 `1`；目标榜线仍为 T1000。
 `tuner/offline_evaluator.py` 负责快照评估，`tuner/global_benchmark.py` 比较 preset。
-新候选经评估后再决定是否使用；网页默认 preset 由 `app.py` 的
+新候选经评估后再决定是否使用；Skeleton 页默认 preset 由 `skeleton.py` 的
 `DEFAULT_PRESET_BY_MODEL` 指定。新增 JSON 可供网页选择，但不会自动成为默认项。
 
 ## 历史回放
 
-网页 Debug 支持指定 Event ID、相对小时或 UTC+8 时间，以及未来假设点。
+Skeleton 页 Debug 支持指定 Event ID、相对小时或 UTC+8 时间，以及未来假设点。
 假设点用于 what-if 模拟，评估时应关闭。
 
 回放按截止时间保留目标档观测。T10 用作整场速度归一化尺度，其玩家行为依据见

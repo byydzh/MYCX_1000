@@ -13,6 +13,12 @@
 !BEHAVIOR_MODEL_THEORY.md
 !EXPERIMENT_20260908.md
 !app.py
+!skeleton.py
+!chronos_web/
+!chronos_web/*.py
+!chronos_web/assets/
+!chronos_web/assets/*
+!scripts/export_chronos_web.py
 !config.py
 !config_learning.py
 !base_speed_distribution.json

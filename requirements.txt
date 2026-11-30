@@ -8,6 +8,7 @@ scipy==1.16.3
 # Streamlit UI
 streamlit==1.51.0
 streamlit-autorefresh==1.0.1
+onnxruntime==1.23.2
 
 # Interactive charts
 plotly==6.7.0
