@@ -8,6 +8,8 @@
 
 在训练工作区，`scripts/export_chronos_web.py` 从经过校验的训练产物导出计算图、校准头和各档权重。导出环境需要训练依赖和 ONNX 1.17。核对开场和切换时刻可运行 `python -m pytest tests/test_chronos_web.py`。
 
+首页保留小时模型输出的每个预测涨速。用本次观测的组合权重，将每小时涨速与开场模型估计的剩余平均涨速混合，再从各档最后一笔实分逐段积分到收官。末段按实际剩余时长积分，卡片直接读取曲线终点。观测不足一小时的档位只显示开场均速推算，并在图上说明。
+
 `skeleton.py` 和 `main_pipeline.py` 各自编排数据读取和预测，共用 `PredictionEngine`、
 `SeasonalityHandler`、`CosineModeler` 和 `EventData`。目前两入口与
 `tuner/offline_evaluator.py` 仍分别维护数据预处理，修改时需要核对三个调用方。

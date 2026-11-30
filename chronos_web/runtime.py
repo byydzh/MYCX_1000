@@ -1,5 +1,6 @@
 """Serve the selected opening calibrator and reward-specific Chronos-2 hourly forecasts."""
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
 import hashlib
 import json
 import math
@@ -75,6 +76,14 @@ def asset(name):
     return verified(ASSETS / name, MANIFEST["assets"][name])
 
 
+@dataclass(frozen=True)
+class ForecastPath:
+    times: np.ndarray
+    scores: np.ndarray
+    hourly_rates: np.ndarray  # Rate for [times[i], times[i+1]), including the partial last hour.
+    opening_only: bool
+
+
 class HourlyModel:
     def __init__(self):
         import onnxruntime as ort
@@ -107,8 +116,7 @@ class HourlyModel:
             self.feeds[tier] = feed
         self.lock = Lock()
 
-    def forecast(self, tier, increments, score, remaining):
-        horizon = math.ceil(remaining)
+    def forecast_rates(self, tier, increments, horizon):
         if not 1 <= horizon <= 1024:
             raise ValueError("剩余时间超出此 Chronos 小时模型的直接预测范围")
         x = increments[-8192:]
@@ -125,9 +133,7 @@ class HourlyModel:
         future_patch[:, :16] = np.arange(future, dtype=np.float32).reshape(-1, 16) / 8192
         with self.lock:
             (median,) = self.session.run(None, dict(self.feeds[tier], past=past_patch[None], future=future_patch[None]))
-        rates = np.maximum(np.sinh(median[:horizon]) * scale + loc, 0).astype(np.float64)
-        rates[-1] *= remaining - (horizon - 1)
-        return score + rates.sum()
+        return np.maximum(np.sinh(median[:horizon]) * scale + loc, 0).astype(np.float64)
 
 
 class Policy:
@@ -137,7 +143,7 @@ class Policy:
         self.hourly = None
         self.load_lock = Lock()
 
-    def opening_score(self, event, point):
+    def opening_rate(self, event, point):
         target = event.ranks[point.tier]
         positive = np.flatnonzero(target.scores > 0)
         start = event.start
@@ -155,9 +161,9 @@ class Policy:
         prior = float(np.exp(w["log_prior_hours"][idx]))
         rate = float(w["rates"][idx])
         intensity = (point.anchor / rate + prior) / (age + prior)
-        return point.anchor + point.remaining * rate * math.exp(log_rate) * intensity
+        return rate * math.exp(log_rate) * intensity
 
-    def predict(self, event):
+    def predict_paths(self, event):
         if event.start < MANIFEST["before_start"]:
             raise ValueError("活动早于这版模型的训练边界")
         times = [s.times[-1] for s in event.ranks.values() if len(s.times)]
@@ -167,20 +173,28 @@ class Policy:
             if point is None:
                 continue
             target = event.ranks[tier]
-            forecast = self.opening_score(event, point)
-            if point.anchor_at - int(target.times[0]) >= inputs.HOUR:
+            edges = np.append(np.arange(point.anchor_at, event.end, inputs.HOUR, dtype=np.int64), event.end)
+            rate = self.opening_rate(event, point)
+            opening_only = point.anchor_at - int(target.times[0]) < inputs.HOUR
+            if opening_only:
+                rates = np.full(len(edges) - 1, rate)
+            else:
                 with self.load_lock:
                     if self.hourly is None:
                         self.hourly = HourlyModel()
-                increments, at, score = inputs.hourly_context(pd.DataFrame(dict(time=target.times, score=target.scores)))
-                hourly = self.hourly.forecast(tier, increments, score, (event.end - at) / inputs.HOUR)
+                increments, _, _ = inputs.hourly_context(pd.DataFrame(dict(time=target.times, score=target.scores)))
+                hourly = self.hourly.forecast_rates(tier, increments, len(edges) - 1)
                 first = int(target.times[target.times.searchsorted(event.start, side="right")])
                 weight = math.exp(-(point.anchor_at - first) / inputs.HOUR / MANIFEST["decay_hours"])
-                forecast = hourly + weight * (forecast - hourly)
-            if not math.isfinite(forecast) or forecast < point.anchor:
-                raise ValueError(f"T{tier} 模型返回无效终分")
-            rows[tier] = float(forecast)
+                rates = (1 - weight) * hourly + weight * rate
+            scores = point.anchor + np.r_[0.0, np.cumsum(rates * (np.diff(edges) / inputs.HOUR))]
+            if not np.isfinite(scores).all() or (rates < 0).any():
+                raise ValueError(f"T{tier} 模型返回无效预测曲线")
+            rows[tier] = ForecastPath(edges, scores, rates, opening_only)
         return rows
+
+    def predict(self, event):
+        return {tier: float(path.scores[-1]) for tier, path in self.predict_paths(event).items()}
 
 
 def fetch_current():
