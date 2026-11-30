@@ -232,7 +232,8 @@ if selected_preset_meta.get("description"):
     st.sidebar.caption(selected_preset_meta["description"])
 
 current_signature = f"{selected_model}:{selected_preset}"
-if st.session_state.get(PRESET_SIGNATURE_KEY) != current_signature:
+if (st.session_state.get(PRESET_SIGNATURE_KEY) != current_signature
+        or _config_state_key('weekend_multiplier') not in st.session_state):
     _apply_preset_to_session(selected_model, selected_preset)
 
 ALL_TIERS = [500, 1000, 1500, 2000]
@@ -254,16 +255,9 @@ with st.sidebar.expander("参数设置", expanded=False):
     st.caption("切换预设会重置下面控件；手动修改只影响当前会话，不会回写 JSON。")
 
     api_source_keys = list(API_SOURCE_CONFIGS.keys())
-    selected_api_source_key = st.session_state.get(
-        _config_state_key('api_source'),
-        DEFAULT_CONFIG.get('api_source', api_source_keys[0])
-    )
-    if selected_api_source_key not in api_source_keys:
-        selected_api_source_key = api_source_keys[0]
     selected_api_source = st.selectbox(
         "API 数据源",
         options=api_source_keys,
-        index=api_source_keys.index(selected_api_source_key),
         format_func=lambda key: API_SOURCE_CONFIGS[key].get('label', key),
         help=(
             "HHWX 为主源；其请求、结构或空数据失败时会自动切换 "
@@ -276,38 +270,32 @@ with st.sidebar.expander("参数设置", expanded=False):
     st.markdown("**模型参数**")
     weekend_mult = st.slider(
         "周末增强系数", 0.8, 1.5,
-        value=float(st.session_state.get(_config_state_key('weekend_multiplier'), DEFAULT_CONFIG.get('weekend_multiplier', 1.0))),
         step=0.05,
         key=_config_state_key('weekend_multiplier')
     )
     panic_scaler = st.slider(
         "恐慌期最小加速倍数", 1.0, 3.0,
-        value=float(st.session_state.get(_config_state_key('panic_scaler'), DEFAULT_CONFIG.get('panic_scaler', 1.1))),
         step=0.05,
         key=_config_state_key('panic_scaler')
     )
     panic_ease_power = st.slider(
         "恐慌期缓动指数", 0.1, 5.0,
-        value=float(st.session_state.get(_config_state_key('panic_ease_power'), DEFAULT_CONFIG.get('panic_ease_power', 1.0))),
         step=0.1,
         key=_config_state_key('panic_ease_power')
     )
     refit_weight_scale = st.number_input(
         "拟合权重系数 (Log Scale)", 1.0, 100.0,
-        value=float(st.session_state.get(_config_state_key('refit_weight_scale'), DEFAULT_CONFIG.get('refit_weight_scale', 10.0))),
         step=1.0,
         key=_config_state_key('refit_weight_scale')
     )
     similar_count = st.number_input(
         "参考历史活动数", 1, 10,
-        value=int(st.session_state.get(_config_state_key('similar_count'), DEFAULT_CONFIG.get('similar_count', 5))),
         step=1,
         key=_config_state_key('similar_count')
     )
 
     ignore_ids_str = st.text_input(
         "忽略的活动 ID (逗号分隔)",
-        value=st.session_state.get(IGNORE_IDS_TEXT_KEY, _format_ignore_ids(DEFAULT_CONFIG.get('ignore_event_ids', []))),
         help="例如: 297, 298",
         key=IGNORE_IDS_TEXT_KEY
     )
@@ -324,38 +312,32 @@ with st.sidebar.expander("参数设置", expanded=False):
     with col_p1:
         ratio_min = st.number_input(
             "Ratio Min",
-            value=float(st.session_state.get(_config_state_key('ratio_min'), DEFAULT_CONFIG.get('ratio_min', 0.25))),
             step=0.05,
             key=_config_state_key('ratio_min')
         )
         scale_min = st.number_input(
             "Scale Min",
-            value=float(st.session_state.get(_config_state_key('scale_min'), DEFAULT_CONFIG.get('scale_min', 0.5))),
             step=0.1,
             key=_config_state_key('scale_min')
         )
         t_start_cmp = st.number_input(
             "对比窗口起始",
-            value=float(st.session_state.get(_config_state_key('t_start_cmp'), DEFAULT_CONFIG.get('t_start_cmp', 6.0))),
             step=0.5,
             key=_config_state_key('t_start_cmp')
         )
     with col_p2:
         ratio_max = st.number_input(
             "Ratio Max",
-            value=float(st.session_state.get(_config_state_key('ratio_max'), DEFAULT_CONFIG.get('ratio_max', 4.0))),
             step=0.1,
             key=_config_state_key('ratio_max')
         )
         scale_max = st.number_input(
             "Scale Max",
-            value=float(st.session_state.get(_config_state_key('scale_max'), DEFAULT_CONFIG.get('scale_max', 2.0))),
             step=0.1,
             key=_config_state_key('scale_max')
         )
         t_end_cap = st.number_input(
             "窗口结束上限",
-            value=float(st.session_state.get(_config_state_key('t_end_cap'), DEFAULT_CONFIG.get('t_end_cap', 72.0))),
             step=1.0,
             key=_config_state_key('t_end_cap')
         )
@@ -364,31 +346,26 @@ with st.sidebar.expander("参数设置", expanded=False):
     st.markdown("**回测与平滑**")
     corr_min = st.number_input(
         "24h 修正下限",
-        value=float(st.session_state.get(_config_state_key('corr_min'), DEFAULT_CONFIG.get('corr_min', 0.6))),
         step=0.05,
         key=_config_state_key('corr_min')
     )
     corr_max = st.number_input(
         "24h 修正上限",
-        value=float(st.session_state.get(_config_state_key('corr_max'), DEFAULT_CONFIG.get('corr_max', 1.6))),
         step=0.05,
         key=_config_state_key('corr_max')
     )
     smooth_thresh1 = st.number_input(
         "平滑阈值 1", 0.0, 1.0,
-        value=float(st.session_state.get(_config_state_key('smooth_thresh1'), DEFAULT_CONFIG.get('smooth_thresh1', 0.5))),
         step=0.01,
         key=_config_state_key('smooth_thresh1')
     )
     smooth_thresh2 = st.number_input(
         "平滑阈值 2", 0.0, 1.0,
-        value=float(st.session_state.get(_config_state_key('smooth_thresh2'), DEFAULT_CONFIG.get('smooth_thresh2', 0.65))),
         step=0.01,
         key=_config_state_key('smooth_thresh2')
     )
     smooth_hard_cap = st.number_input(
         "绝对硬顶", 0.0, 1.0,
-        value=float(st.session_state.get(_config_state_key('smooth_hard_cap'), DEFAULT_CONFIG.get('smooth_hard_cap', 0.8))),
         step=0.01,
         key=_config_state_key('smooth_hard_cap')
     )
@@ -398,13 +375,11 @@ with st.sidebar.expander("高级参数", expanded=False):
 
     refit_min_points = st.number_input(
         "Refit 最少点数", 1, 100,
-        value=int(st.session_state.get(_config_state_key('refit_min_points'), DEFAULT_CONFIG.get('refit_min_points', 10))),
         step=1,
         key=_config_state_key('refit_min_points')
     )
     refit_lambda = st.number_input(
         "Refit 正则强度",
-        value=float(st.session_state.get(_config_state_key('refit_lambda'), DEFAULT_CONFIG.get('refit_lambda', 0.3))),
         step=0.05,
         key=_config_state_key('refit_lambda')
     )
@@ -413,62 +388,52 @@ with st.sidebar.expander("高级参数", expanded=False):
     with col_refit_1:
         refit_start_hours = st.number_input(
             "Refit 起始小时",
-            value=float(st.session_state.get(_config_state_key('refit_start_hours'), DEFAULT_CONFIG.get('refit_start_hours', 6.0))),
             step=0.5,
             key=_config_state_key('refit_start_hours')
         )
         refit_conf_norm_hours = st.number_input(
             "置信度归一化时长",
-            value=float(st.session_state.get(_config_state_key('refit_conf_norm_hours'), DEFAULT_CONFIG.get('refit_conf_norm_hours', 72.0))),
             step=1.0,
             key=_config_state_key('refit_conf_norm_hours')
         )
         refit_base_min_ratio = st.number_input(
             "Base 下界比例",
-            value=float(st.session_state.get(_config_state_key('refit_base_min_ratio'), DEFAULT_CONFIG.get('refit_base_min_ratio', 0.6))),
             step=0.05,
             key=_config_state_key('refit_base_min_ratio')
         )
         refit_linear_bound_scale = st.number_input(
             "A 边界缩放",
-            value=float(st.session_state.get(_config_state_key('refit_linear_bound_scale'), DEFAULT_CONFIG.get('refit_linear_bound_scale', 2.0))),
             step=0.05,
             key=_config_state_key('refit_linear_bound_scale')
         )
         refit_quad_min_ratio = st.number_input(
             "B 下界比例",
-            value=float(st.session_state.get(_config_state_key('refit_quad_min_ratio'), DEFAULT_CONFIG.get('refit_quad_min_ratio', 0.1))),
             step=0.05,
             key=_config_state_key('refit_quad_min_ratio')
         )
     with col_refit_2:
         refit_recent_hours = st.number_input(
             "Refit 最近窗口",
-            value=float(st.session_state.get(_config_state_key('refit_recent_hours'), DEFAULT_CONFIG.get('refit_recent_hours', 48.0))),
             step=1.0,
             key=_config_state_key('refit_recent_hours')
         )
         refit_conf_max = st.number_input(
             "Refit 最大权重",
-            value=float(st.session_state.get(_config_state_key('refit_conf_max'), DEFAULT_CONFIG.get('refit_conf_max', 0.35))),
             step=0.01,
             key=_config_state_key('refit_conf_max')
         )
         refit_base_max_ratio = st.number_input(
             "Base 上界比例",
-            value=float(st.session_state.get(_config_state_key('refit_base_max_ratio'), DEFAULT_CONFIG.get('refit_base_max_ratio', 1.6))),
             step=0.05,
             key=_config_state_key('refit_base_max_ratio')
         )
         refit_linear_zero_ratio = st.number_input(
             "A 向零收缩比例",
-            value=float(st.session_state.get(_config_state_key('refit_linear_zero_ratio'), DEFAULT_CONFIG.get('refit_linear_zero_ratio', 0.25))),
             step=0.05,
             key=_config_state_key('refit_linear_zero_ratio')
         )
         refit_quad_max_ratio = st.number_input(
             "B 上界比例",
-            value=float(st.session_state.get(_config_state_key('refit_quad_max_ratio'), DEFAULT_CONFIG.get('refit_quad_max_ratio', 2.0))),
             step=0.05,
             key=_config_state_key('refit_quad_max_ratio')
         )
