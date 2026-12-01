@@ -1,34 +1,47 @@
-# app.py
-import sys
+"""Skeleton + Kalman Filter reference prediction & historical replay page."""
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timedelta, timezone
+from html import escape
+import logging
 from pathlib import Path
+import sys
+import time
+
+import numpy as np
+import pandas as pd
+import streamlit as st
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-import logging
-import streamlit as st
-import time
-import numpy as np
-import pandas as pd
-from datetime import datetime, timedelta, timezone
-from concurrent.futures import ThreadPoolExecutor, as_completed
-
+from chronos_web.theme import (
+    TIER_LABELS,
+    format_score,
+    format_wan,
+    inject_theme,
+    render_empty_state,
+    render_event_tags,
+    render_html,
+    tier_color,
+)
 from config import API_SOURCE_CONFIGS, DEFAULT_CONFIG, list_presets, load_preset
 from data_source import create_data_source
 from domain_models import EventData, EventMeta
-from math_models import SeasonalityHandler, CosineModeler
-from prediction_engine import PredictionEngine
+from math_models import CosineModeler, SeasonalityHandler
 from plotly_viz import plot_prediction_plotly
+from prediction_engine import PredictionEngine
 
 logger = logging.getLogger('predictor.app')
 
+
 # ==========================================
-# 0. 辅助函数 (从 main_pipeline 复用逻辑)
+# 0. 辅助函数 (与 main_pipeline 保持口径一致)
 # ==========================================
 def wrap_event_data(data_pack) -> EventData:
     """将原始数据包转换为领域对象"""
-    if not data_pack: return None
+    if not data_pack:
+        return None
     meta_obj = data_pack['meta']
     if isinstance(meta_obj, dict):
         meta_obj = EventMeta.from_dict(data_pack['event_id'], meta_obj)
@@ -39,6 +52,7 @@ def wrap_event_data(data_pack) -> EventData:
         scale=data_pack['scale'],
         tier=data_pack.get('tier', 1000),
     )
+
 
 def calculate_derived_columns(event_data: EventData) -> EventData:
     """计算派生列：hours_elapsed, speed, norm_speed"""
@@ -52,16 +66,11 @@ def calculate_derived_columns(event_data: EventData) -> EventData:
         first_valid_ts = valid_points.iloc[0]['time']
         # 限制修正范围在开服 24 小时内，避免误判
         if first_valid_ts > original_start and (first_valid_ts - original_start) < 86400000:
-            from datetime import datetime, timezone
-            # 注意：这里假设 timestamp 是 UTC 时间戳
             dt_first = datetime.fromtimestamp(first_valid_ts / 1000, timezone.utc)
-            # 向下取整到小时 (或者根据实际需求调整)
             dt_corrected = dt_first.replace(minute=0, second=0, microsecond=0)
             corrected_start = int(dt_corrected.timestamp() * 1000)
 
             if corrected_start > original_start:
-                # 在 Streamlit 里可以用 st.toast 或 print
-                # print(f"检测到维护延迟，修正 start_at")
                 event_data.meta.start_at = corrected_start
 
     start_ts = event_data.meta.start_at
@@ -77,7 +86,9 @@ def calculate_derived_columns(event_data: EventData) -> EventData:
 
     if 'norm_speed' not in df.columns:
         if event_data.scale is None or event_data.scale <= 0:
-            raise ValueError("无法获取有效的 T10 scale，请检查所选 API 数据源是否提供对应的 tier=10 / eventtop 数据。")
+            raise ValueError(
+                "无法获取有效的 T10 scale，请检查所选 API 数据源是否提供对应的 tier=10 / eventtop 数据。"
+            )
         df['norm_speed'] = df['speed'] / event_data.scale
 
     event_data.df = df
@@ -155,55 +166,45 @@ def _apply_preset_to_session(model_id: str, preset_name: str) -> dict:
     return preset_config
 
 
-
 # ==========================================
-# 1. 页面配置
+# 1. 页面样式与标题
 # ==========================================
-st.title("Skeleton 历史参照预测")
+inject_theme()
 
 # ==========================================
 # 2. 初始化 Session State
 # ==========================================
-if 'img_bytes' not in st.session_state:
-    st.session_state['img_bytes'] = None
-if 'last_update_str' not in st.session_state:
-    st.session_state['last_update_str'] = "暂无数据"
-if 'has_initialized' not in st.session_state:
-    st.session_state['has_initialized'] = False
-if 'last_run_error' not in st.session_state:
-    st.session_state['last_run_error'] = None
-if PRESET_SIGNATURE_KEY not in st.session_state:
-    st.session_state[PRESET_SIGNATURE_KEY] = None
-if 'current_score' not in st.session_state:
-    st.session_state['current_score'] = None
-if 'predicted_score' not in st.session_state:
-    st.session_state['predicted_score'] = None
-if 'actual_score' not in st.session_state:
-    st.session_state['actual_score'] = None
-if 'current_event_id' not in st.session_state:
-    st.session_state['current_event_id'] = None
-if 'is_debug_mode' not in st.session_state:
-    st.session_state['is_debug_mode'] = False
-if 'tier_results' not in st.session_state:
-    st.session_state['tier_results'] = {}
-if 'tier_targets' not in st.session_state:
-    st.session_state['tier_targets'] = {}
-if 'tier_errors' not in st.session_state:
-    st.session_state['tier_errors'] = {}
-if 'selected_tiers' not in st.session_state:
-    st.session_state['selected_tiers'] = [500, 1000, 1500, 2000]
-if 'run_timings' not in st.session_state:
-    st.session_state['run_timings'] = {}
-if 'data_source_status' not in st.session_state:
-    st.session_state['data_source_status'] = []
+defaults = {
+    'img_bytes': None,
+    'last_update_str': '暂无数据',
+    'has_initialized': False,
+    'last_run_error': None,
+    PRESET_SIGNATURE_KEY: None,
+    'current_score': None,
+    'predicted_score': None,
+    'actual_score': None,
+    'current_event_id': None,
+    'current_event_name': None,
+    'current_event_band': None,
+    'current_event_attr': None,
+    'current_event_type': None,
+    'is_debug_mode': False,
+    'tier_results': {},
+    'tier_targets': {},
+    'tier_errors': {},
+    'tier_warnings': {},
+    'selected_tiers': [500, 1000, 1500, 2000],
+    'run_timings': {},
+    'data_source_status': [],
+}
+for k, v in defaults.items():
+    if k not in st.session_state:
+        st.session_state[k] = v
 
 # ==========================================
-# 3. 侧边栏控制
+# 3. 顶部控制栏（无侧边栏）
 # ==========================================
-st.sidebar.header("控制台 🎮")
-
 selected_model = "skeleton_kf"
-
 available_presets = list_presets(selected_model)
 if not available_presets:
     available_presets = [{
@@ -220,274 +221,238 @@ if preferred_preset not in preset_options:
 if st.session_state.get(PRESET_STATE_KEY) not in preset_options:
     st.session_state[PRESET_STATE_KEY] = preferred_preset
 
-selected_preset = st.sidebar.selectbox(
-    "配置预设",
-    options=preset_options,
-    format_func=lambda preset_id: preset_lookup[preset_id].get("name", preset_id),
-    key=PRESET_STATE_KEY,
-)
-
-selected_preset_meta = preset_lookup[selected_preset]
-if selected_preset_meta.get("description"):
-    st.sidebar.caption(selected_preset_meta["description"])
-
-current_signature = f"{selected_model}:{selected_preset}"
-if (st.session_state.get(PRESET_SIGNATURE_KEY) != current_signature
-        or _config_state_key('weekend_multiplier') not in st.session_state):
-    _apply_preset_to_session(selected_model, selected_preset)
-
 ALL_TIERS = [500, 1000, 1500, 2000]
 st.session_state['selected_tiers'] = [
     tier for tier in st.session_state.get('selected_tiers', ALL_TIERS)
     if tier in ALL_TIERS
 ] or ALL_TIERS
-selected_tiers = st.sidebar.multiselect(
-    "预测榜线",
-    options=ALL_TIERS,
-    format_func=lambda t: f"T{t}",
-    key='selected_tiers',
-)
 
-manual_btn = st.sidebar.button("⚡ 立即运行预测", type="primary")
+header_slot = st.empty()
 
-st.sidebar.markdown("---")
-with st.sidebar.expander("参数设置", expanded=False):
-    st.caption("切换预设会重置下面控件；手动修改只影响当前会话，不会回写 JSON。")
 
-    api_source_keys = list(API_SOURCE_CONFIGS.keys())
-    selected_api_source = st.selectbox(
-        "API 数据源",
-        options=api_source_keys,
-        format_func=lambda key: API_SOURCE_CONFIGS[key].get('label', key),
-        help=(
-            "HHWX 为主源；其请求、结构或空数据失败时会自动切换 "
-            "Bestdori，并在页面明示实际来源。直接选 Bestdori 时不会再切换。"
-        ),
-        key=_config_state_key('api_source'),
-    )
-
-    # 模型参数
-    st.markdown("**模型参数**")
-    weekend_mult = st.slider(
-        "周末增强系数", 0.8, 1.5,
-        step=0.05,
-        key=_config_state_key('weekend_multiplier')
-    )
-    panic_scaler = st.slider(
-        "恐慌期最小加速倍数", 1.0, 3.0,
-        step=0.05,
-        key=_config_state_key('panic_scaler')
-    )
-    panic_ease_power = st.slider(
-        "恐慌期缓动指数", 0.1, 5.0,
-        step=0.1,
-        key=_config_state_key('panic_ease_power')
-    )
-    refit_weight_scale = st.number_input(
-        "拟合权重系数 (Log Scale)", 1.0, 100.0,
-        step=1.0,
-        key=_config_state_key('refit_weight_scale')
-    )
-    similar_count = st.number_input(
-        "参考历史活动数", 1, 10,
-        step=1,
-        key=_config_state_key('similar_count')
-    )
-
-    ignore_ids_str = st.text_input(
-        "忽略的活动 ID (逗号分隔)",
-        help="例如: 297, 298",
-        key=IGNORE_IDS_TEXT_KEY
-    )
-    ignore_ids = []
-    if ignore_ids_str.strip():
-        try:
-            ignore_ids = _parse_ignore_ids(ignore_ids_str)
-        except ValueError:
-            st.sidebar.error("忽略 ID 格式错误，请使用逗号分隔的数字")
-
-    # 阈值与限制
-    st.markdown("**阈值与限制**")
-    col_p1, col_p2 = st.columns(2)
-    with col_p1:
-        ratio_min = st.number_input(
-            "Ratio Min",
-            step=0.05,
-            key=_config_state_key('ratio_min')
-        )
-        scale_min = st.number_input(
-            "Scale Min",
-            step=0.1,
-            key=_config_state_key('scale_min')
-        )
-        t_start_cmp = st.number_input(
-            "对比窗口起始",
-            step=0.5,
-            key=_config_state_key('t_start_cmp')
-        )
-    with col_p2:
-        ratio_max = st.number_input(
-            "Ratio Max",
-            step=0.1,
-            key=_config_state_key('ratio_max')
-        )
-        scale_max = st.number_input(
-            "Scale Max",
-            step=0.1,
-            key=_config_state_key('scale_max')
-        )
-        t_end_cap = st.number_input(
-            "窗口结束上限",
-            step=1.0,
-            key=_config_state_key('t_end_cap')
-        )
-
-    # 回测与平滑
-    st.markdown("**回测与平滑**")
-    corr_min = st.number_input(
-        "24h 修正下限",
-        step=0.05,
-        key=_config_state_key('corr_min')
-    )
-    corr_max = st.number_input(
-        "24h 修正上限",
-        step=0.05,
-        key=_config_state_key('corr_max')
-    )
-    smooth_thresh1 = st.number_input(
-        "平滑阈值 1", 0.0, 1.0,
-        step=0.01,
-        key=_config_state_key('smooth_thresh1')
-    )
-    smooth_thresh2 = st.number_input(
-        "平滑阈值 2", 0.0, 1.0,
-        step=0.01,
-        key=_config_state_key('smooth_thresh2')
-    )
-    smooth_hard_cap = st.number_input(
-        "绝对硬顶", 0.0, 1.0,
-        step=0.01,
-        key=_config_state_key('smooth_hard_cap')
-    )
-
-with st.sidebar.expander("高级参数", expanded=False):
-    st.caption("当前主要开放在线重拟合相关参数，便于 preset 覆盖和精细微调。")
-
-    refit_min_points = st.number_input(
-        "Refit 最少点数", 1, 100,
-        step=1,
-        key=_config_state_key('refit_min_points')
-    )
-    refit_lambda = st.number_input(
-        "Refit 正则强度",
-        step=0.05,
-        key=_config_state_key('refit_lambda')
-    )
-
-    col_refit_1, col_refit_2 = st.columns(2)
-    with col_refit_1:
-        refit_start_hours = st.number_input(
-            "Refit 起始小时",
-            step=0.5,
-            key=_config_state_key('refit_start_hours')
-        )
-        refit_conf_norm_hours = st.number_input(
-            "置信度归一化时长",
-            step=1.0,
-            key=_config_state_key('refit_conf_norm_hours')
-        )
-        refit_base_min_ratio = st.number_input(
-            "Base 下界比例",
-            step=0.05,
-            key=_config_state_key('refit_base_min_ratio')
-        )
-        refit_linear_bound_scale = st.number_input(
-            "A 边界缩放",
-            step=0.05,
-            key=_config_state_key('refit_linear_bound_scale')
-        )
-        refit_quad_min_ratio = st.number_input(
-            "B 下界比例",
-            step=0.05,
-            key=_config_state_key('refit_quad_min_ratio')
-        )
-    with col_refit_2:
-        refit_recent_hours = st.number_input(
-            "Refit 最近窗口",
-            step=1.0,
-            key=_config_state_key('refit_recent_hours')
-        )
-        refit_conf_max = st.number_input(
-            "Refit 最大权重",
-            step=0.01,
-            key=_config_state_key('refit_conf_max')
-        )
-        refit_base_max_ratio = st.number_input(
-            "Base 上界比例",
-            step=0.05,
-            key=_config_state_key('refit_base_max_ratio')
-        )
-        refit_linear_zero_ratio = st.number_input(
-            "A 向零收缩比例",
-            step=0.05,
-            key=_config_state_key('refit_linear_zero_ratio')
-        )
-        refit_quad_max_ratio = st.number_input(
-            "B 上界比例",
-            step=0.05,
-            key=_config_state_key('refit_quad_max_ratio')
-        )
-
-# 调试模式
-st.sidebar.markdown("---")
-enable_debug = st.sidebar.checkbox("启用调试模式", value=False)
-if enable_debug:
-    debug_event_id = st.sidebar.number_input("目标 Event ID", min_value=1, value=312, step=1)
-
-    # 冻结时间控制
-    use_max_time = st.sidebar.checkbox("使用最大观测时间 (禁用冻结)", value=False)
-    if not use_max_time:
-        # 支持输入相对小时数 (float) 或 绝对时间 (UTC+8 string)
-        debug_freeze_str = st.sidebar.text_input(
-            "冻结时间 (相对小时 或 UTC+8时间)",
-            value="60.0",
-            help="支持输入数字(如 60.0)表示相对小时，或日期时间(如 2025-11-22 12:00:00)"
+def _render_skeleton_header():
+    ev_id = st.session_state.get('current_event_id')
+    ev_name = (st.session_state.get('current_event_name') or '').strip()
+    if ev_id:
+        skel_eyebrow = f"国服第 {ev_id} 期 · Skeleton + Kalman Filter 参照"
+        skel_title = ev_name or f"第 {ev_id} 期 · Skeleton 参照"
+        skel_tags = render_event_tags(
+            band=st.session_state.get('current_event_band'),
+            event_type=st.session_state.get('current_event_type'),
+            attribute=st.session_state.get('current_event_attr'),
+            extra="历史回放" if st.session_state.get('is_debug_mode') else None,
         )
     else:
-        debug_freeze_str = None
+        skel_eyebrow = "Skeleton + Kalman Filter · 历史参照与回放"
+        skel_title = "Skeleton 历史参照"
+        skel_tags = ""
 
-    # 🔮 假设性干预
-    manual_points_raw = []
-    with st.sidebar.expander("假设性干预", expanded=False):
-        st.caption("输入未来的假设性数据点，每行一个：`YYYY-MM-DD HH:MM 分数`, UTC+8 时间")
-        st.caption("例如：`2025-11-23 18:00 1000000`")
-
-        manual_text = st.text_area(
-            "输入框",
-            value="",
-            height=100,
-            placeholder="2025-11-23 18:00 1000000\n2025-11-24 09:00 1500000"
+    with header_slot.container():
+        render_html(
+            f"""
+            <div class="fc-header" style="margin-bottom:1rem;">
+                <div class="fc-eyebrow-row">
+                    <span class="fc-eyebrow tnum">{escape(skel_eyebrow)}</span>
+                </div>
+                <div class="fc-title-row">
+                    <h1 class="fc-title">{escape(skel_title)}</h1>
+                </div>
+                {skel_tags}
+                <div class="fc-meta-line">
+                    <span>基于历史同类型同档骨架与卡尔曼滤波，支持 T500 / T1000 / T1500 / T2000、参数微调及历史截断回放</span>
+                </div>
+            </div>
+            """
         )
 
-        if manual_text.strip():
-            for line in manual_text.strip().split('\n'):
-                line = line.strip()
-                if not line: continue
-                # 尝试解析：最后一部分是分数，前面是时间
-                parts = line.split()
-                if len(parts) >= 2:
-                    try:
-                        score_val = float(parts[-1])
-                        time_str = " ".join(parts[:-1])
-                        manual_points_raw.append({'time_str': time_str, 'score': score_val})
-                    except ValueError:
-                        st.error(f"无法解析行: {line}")
 
-else:
-    debug_event_id = None
-    debug_freeze_str = None
-    use_max_time = True
-    manual_points_raw = []
+_render_skeleton_header()
+
+with st.container(border=True):
+    ctrl_preset, ctrl_tiers, ctrl_run = st.columns([2.2, 3.2, 1.3], vertical_alignment="bottom")
+    with ctrl_preset:
+        selected_preset = st.selectbox(
+            "配置预设",
+            options=preset_options,
+            format_func=lambda preset_id: preset_lookup[preset_id].get("name", preset_id),
+            key=PRESET_STATE_KEY,
+        )
+    with ctrl_tiers:
+        selected_tiers = st.multiselect(
+            "预测档位",
+            options=ALL_TIERS,
+            format_func=lambda t: f"T{t}",
+            key='selected_tiers',
+        )
+    with ctrl_run:
+        manual_btn = st.button("运行预测", type="primary", width="stretch")
+
+    selected_preset_meta = preset_lookup[selected_preset]
+    if selected_preset_meta.get("description"):
+        st.caption(selected_preset_meta["description"])
+
+    current_signature = f"{selected_model}:{selected_preset}"
+    if (
+        st.session_state.get(PRESET_SIGNATURE_KEY) != current_signature
+        or _config_state_key('weekend_multiplier') not in st.session_state
+    ):
+        _apply_preset_to_session(selected_model, selected_preset)
+
+    exp_col1, exp_col2 = st.columns(2)
+    with exp_col1:
+        with st.expander("数据源与模型参数", expanded=False):
+            st.caption("切换预设会重置控件；手动修改仅作用于当前会话，不回写配置文件。")
+
+            api_source_keys = list(API_SOURCE_CONFIGS.keys())
+            selected_api_source = st.selectbox(
+                "API 数据源",
+                options=api_source_keys,
+                format_func=lambda key: API_SOURCE_CONFIGS[key].get('label', key),
+                help=(
+                    "HHWX 为主源；其请求、结构或空数据失败时会自动切换 "
+                    "Bestdori，并在页面明示实际来源。直接选 Bestdori 时不会再切换。"
+                ),
+                key=_config_state_key('api_source'),
+            )
+
+            p_c1, p_c2 = st.columns(2)
+            with p_c1:
+                weekend_mult = st.slider(
+                    "周末增强系数", 0.8, 1.5, step=0.05, key=_config_state_key('weekend_multiplier')
+                )
+                panic_scaler = st.slider(
+                    "恐慌期最小加速倍数", 1.0, 3.0, step=0.05, key=_config_state_key('panic_scaler')
+                )
+                panic_ease_power = st.slider(
+                    "恐慌期缓动指数", 0.1, 5.0, step=0.1, key=_config_state_key('panic_ease_power')
+                )
+                refit_weight_scale = st.number_input(
+                    "拟合权重系数 (Log Scale)", 1.0, 100.0, step=1.0, key=_config_state_key('refit_weight_scale')
+                )
+                similar_count = st.number_input(
+                    "参考历史活动数", 1, 10, step=1, key=_config_state_key('similar_count')
+                )
+            with p_c2:
+                ratio_min = st.number_input("Ratio Min", step=0.05, key=_config_state_key('ratio_min'))
+                ratio_max = st.number_input("Ratio Max", step=0.1, key=_config_state_key('ratio_max'))
+                scale_min = st.number_input("Scale Min", step=0.1, key=_config_state_key('scale_min'))
+                scale_max = st.number_input("Scale Max", step=0.1, key=_config_state_key('scale_max'))
+                t_start_cmp = st.number_input("对比窗口起始", step=0.5, key=_config_state_key('t_start_cmp'))
+                t_end_cap = st.number_input("窗口结束上限", step=1.0, key=_config_state_key('t_end_cap'))
+
+            ignore_ids_str = st.text_input(
+                "忽略的活动 ID (逗号分隔)",
+                help="例如: 297, 298",
+                key=IGNORE_IDS_TEXT_KEY,
+            )
+            ignore_ids = []
+            if ignore_ids_str.strip():
+                try:
+                    ignore_ids = _parse_ignore_ids(ignore_ids_str)
+                except ValueError:
+                    st.error("忽略 ID 格式错误，请使用逗号分隔的数字")
+
+            s_c1, s_c2 = st.columns(2)
+            with s_c1:
+                corr_min = st.number_input("24h 修正下限", step=0.05, key=_config_state_key('corr_min'))
+                smooth_thresh1 = st.number_input(
+                    "平滑阈值 1", 0.0, 1.0, step=0.01, key=_config_state_key('smooth_thresh1')
+                )
+                smooth_hard_cap = st.number_input(
+                    "绝对硬顶", 0.0, 1.0, step=0.01, key=_config_state_key('smooth_hard_cap')
+                )
+            with s_c2:
+                corr_max = st.number_input("24h 修正上限", step=0.05, key=_config_state_key('corr_max'))
+                smooth_thresh2 = st.number_input(
+                    "平滑阈值 2", 0.0, 1.0, step=0.01, key=_config_state_key('smooth_thresh2')
+                )
+
+        with st.expander("高级重拟合参数", expanded=False):
+            st.caption("开放线上重拟合相关参数，便于 preset 覆盖和精细微调。")
+            r_c1, r_c2 = st.columns(2)
+            with r_c1:
+                refit_min_points = st.number_input(
+                    "Refit 最少点数", 1, 100, step=1, key=_config_state_key('refit_min_points')
+                )
+                refit_start_hours = st.number_input(
+                    "Refit 起始小时", step=0.5, key=_config_state_key('refit_start_hours')
+                )
+                refit_conf_norm_hours = st.number_input(
+                    "置信度归一化时长", step=1.0, key=_config_state_key('refit_conf_norm_hours')
+                )
+                refit_base_min_ratio = st.number_input(
+                    "Base 下界比例", step=0.05, key=_config_state_key('refit_base_min_ratio')
+                )
+                refit_linear_bound_scale = st.number_input(
+                    "A 边界缩放", step=0.05, key=_config_state_key('refit_linear_bound_scale')
+                )
+                refit_quad_min_ratio = st.number_input(
+                    "B 下界比例", step=0.05, key=_config_state_key('refit_quad_min_ratio')
+                )
+            with r_c2:
+                refit_lambda = st.number_input(
+                    "Refit 正则强度", step=0.05, key=_config_state_key('refit_lambda')
+                )
+                refit_recent_hours = st.number_input(
+                    "Refit 最近窗口", step=1.0, key=_config_state_key('refit_recent_hours')
+                )
+                refit_conf_max = st.number_input(
+                    "Refit 最大权重", step=0.01, key=_config_state_key('refit_conf_max')
+                )
+                refit_base_max_ratio = st.number_input(
+                    "Base 上界比例", step=0.05, key=_config_state_key('refit_base_max_ratio')
+                )
+                refit_linear_zero_ratio = st.number_input(
+                    "A 向零收缩比例", step=0.05, key=_config_state_key('refit_linear_zero_ratio')
+                )
+                refit_quad_max_ratio = st.number_input(
+                    "B 上界比例", step=0.05, key=_config_state_key('refit_quad_max_ratio')
+                )
+
+    with exp_col2:
+        with st.expander("历史回放与假设性干预 (Debug)", expanded=bool(st.session_state.get('is_debug_mode'))):
+            enable_debug = st.checkbox("启用历史回放模式", value=False)
+            if enable_debug:
+                d_c1, d_c2 = st.columns(2)
+                with d_c1:
+                    debug_event_id = st.number_input("目标 Event ID", min_value=1, value=312, step=1)
+                with d_c2:
+                    use_max_time = st.checkbox("使用最大观测时间 (禁用冻结)", value=False)
+
+                if not use_max_time:
+                    debug_freeze_str = st.text_input(
+                        "冻结时间 (相对小时 或 UTC+8 时间)",
+                        value="60.0",
+                        help="输入数字（如 60.0）表示相对小时，或日期时间（如 2025-11-22 12:00:00）",
+                    )
+                else:
+                    debug_freeze_str = None
+
+                manual_points_raw = []
+                manual_text = st.text_area(
+                    "未来假设性数据点（每行：YYYY-MM-DD HH:MM 分数，UTC+8）",
+                    value="",
+                    height=88,
+                    placeholder="2025-11-23 18:00 1000000\n2025-11-24 09:00 1500000",
+                )
+                if manual_text.strip():
+                    for line in manual_text.strip().split('\n'):
+                        line = line.strip()
+                        if not line:
+                            continue
+                        parts = line.split()
+                        if len(parts) >= 2:
+                            try:
+                                score_val = float(parts[-1])
+                                time_str = " ".join(parts[:-1])
+                                manual_points_raw.append({'time_str': time_str, 'score': score_val})
+                            except ValueError:
+                                st.error(f"无法解析行: {line}")
+            else:
+                debug_event_id = None
+                debug_freeze_str = None
+                use_max_time = True
+                manual_points_raw = []
 
 # ==========================================
 # 4. 核心逻辑
@@ -513,7 +478,6 @@ if should_run:
         run_timings[label] = now - timing_state['last']
         timing_state['last'] = now
 
-    # 构造本次运行的配置字典
     current_config = load_preset(selected_model, selected_preset)
     current_config.update({
         'api_source': selected_api_source,
@@ -543,7 +507,7 @@ if should_run:
         'refit_quad_max_ratio': refit_quad_max_ratio,
     })
 
-    with st.spinner(f"🐱 ({trigger_reason}) 正在计算中..."):
+    with st.spinner(f"正在拉取历史参考并运行 Skeleton 预测（{trigger_reason}）…"):
         ds = None
         try:
             source_key = current_config.get('api_source')
@@ -562,17 +526,13 @@ if should_run:
                     'primary_error': record.get('primary_error'),
                 })
 
-            # 1. 获取目标 ID
             if enable_debug and debug_event_id:
                 target_eid = int(debug_event_id)
             else:
                 event_index_url = API_SOURCE_CONFIGS.get(source_key, {}).get('event_index_url', '未配置')
                 try:
                     target_eid = ds.get_current_event_id()
-                    _capture_source_status(
-                        "活动列表/当前活动",
-                        ds.get_provenance("current_event"),
-                    )
+                    _capture_source_status("活动列表/当前活动", ds.get_provenance("current_event"))
                 except Exception as exc:
                     raise RuntimeError(
                         f"{str(source_key).upper()} 自动活动选择异常"
@@ -587,22 +547,17 @@ if should_run:
                     "但 get_current_event_id() 未找到可用活动。"
                 )
             elif not selected_tiers:
-                st.warning("请至少选择一个榜线。")
+                st.warning("请至少选择一个预测档位。")
             else:
-                # --- 先获取 meta（全局共享）---
                 meta_raw = ds.fetch_event_meta(target_eid)
                 if not meta_raw:
                     raise RuntimeError(f"无法获取活动 {target_eid} 的元数据。")
                 else:
-                    _capture_source_status(
-                        "活动元数据",
-                        ds.get_provenance("event_meta"),
-                    )
+                    _capture_source_status("活动元数据", ds.get_provenance("event_meta"))
                     meta_obj = EventMeta.from_dict(target_eid, meta_raw)
                     start_ts = meta_obj.start_at
                     tz_utc8 = timezone(timedelta(hours=8))
 
-                    # --- 时间解析与转换（共享）---
                     target_debug_h = None
                     if enable_debug and not use_max_time and debug_freeze_str:
                         try:
@@ -626,7 +581,6 @@ if should_run:
                         if target_debug_h is not None and target_debug_h < 0:
                             target_debug_h = 0.0
 
-                    # --- 人工干预点解析（共享）---
                     manual_points = []
                     if manual_points_raw:
                         for mp in manual_points_raw:
@@ -647,16 +601,14 @@ if should_run:
                             except Exception:
                                 pass
 
-                    # --- 初始化引擎组件（所有层级共享）---
                     seasonality = SeasonalityHandler(
                         weekend_multiplier=float(current_config.get('weekend_multiplier', weekend_mult)),
                         panic_scaler=float(current_config.get('panic_scaler', panic_scaler)),
-                        panic_ease_power=float(current_config.get('panic_ease_power', panic_ease_power))
+                        panic_ease_power=float(current_config.get('panic_ease_power', panic_ease_power)),
                     )
                     modeler = CosineModeler()
                     engine = PredictionEngine(seasonality, modeler, config=current_config)
 
-                    # --- 预取共享资源 ---
                     event_type = meta_raw.get('event_type', 'unknown')
                     target_debug_limit_ts = None
                     if target_debug_h is not None:
@@ -676,29 +628,19 @@ if should_run:
                         },
                     )
                     scale_val = scale_observation.value
-                    if (
-                        scale_val is None
-                        or not np.isfinite(scale_val)
-                        or scale_val <= 0
-                    ):
+                    if scale_val is None or not np.isfinite(scale_val) or scale_val <= 0:
                         scale_url = ds.api_config['top10_url'].format(
                             server=ds.server_index,
                             event_id=target_eid,
                         )
-                        failure_details = [
-                            scale_observation.primary_error or scale_url
-                        ]
+                        failure_details = [scale_observation.primary_error or scale_url]
                         if fallback_enabled:
                             failure_details.append(
-                                scale_observation.fallback_error
-                                or 'Bestdori 回退未返回可计算速度'
+                                scale_observation.fallback_error or 'Bestdori 回退未返回可计算速度'
                             )
-                        raise RuntimeError(
-                            "T10 scale 获取失败：" + "；".join(failure_details)
-                        )
+                        raise RuntimeError("T10 scale 获取失败：" + "；".join(failure_details))
                     _mark_timing("共享资源: meta/scale")
 
-                    # --- 并行获取各线数据 ---
                     def _fetch_one_tier(tier):
                         tds = create_data_source(
                             current_config.get('api_source'),
@@ -709,7 +651,8 @@ if should_run:
                             if not tp:
                                 return tier, None, None, "数据不可用", []
                             sp = tds.find_similar_events(
-                                target_eid, event_type,
+                                target_eid,
+                                event_type,
                                 count=int(current_config.get('similar_count', similar_count)),
                                 ignore_ids=current_config.get('ignore_event_ids', ignore_ids),
                                 tier=tier,
@@ -717,14 +660,9 @@ if should_run:
                                 allow_tier_interpolation=False,
                             )
                             notices = []
-                            tracker_provenance = (
-                                tp.get('source_provenance', {}).get('tracker') or {}
-                            )
+                            tracker_provenance = tp.get('source_provenance', {}).get('tracker') or {}
                             if tracker_provenance:
-                                notices.append({
-                                    'label': f'T{tier} 当前榜线',
-                                    **tracker_provenance,
-                                })
+                                notices.append({'label': f'T{tier} 当前榜线', **tracker_provenance})
                             history_sources = {}
                             for pack in sp:
                                 tracker_source = str(pack.get('source') or '').lower()
@@ -764,7 +702,6 @@ if should_run:
                                 tier_similar[tier] = sp
                     _mark_timing("API: 当前档线+相似活动")
 
-                    # --- 顺序执行预测 ---
                     tier_data_dict = {}
                     tier_results_dict = {}
 
@@ -805,9 +742,10 @@ if should_run:
 
                         try:
                             result = engine.predict(
-                                tier_target, history_events,
+                                tier_target,
+                                history_events,
                                 debug_hours=target_debug_h,
-                                manual_points=manual_points
+                                manual_points=manual_points,
                             )
                         except Exception as e:
                             tier_errors_dict[tier] = f"预测失败: {e}"
@@ -817,7 +755,6 @@ if should_run:
                         tier_results_dict[tier] = result
                     _mark_timing("模型预测")
 
-                    # --- 绘图 ---
                     if tier_data_dict:
                         fig = plot_prediction_plotly(
                             tier_data_dict,
@@ -830,12 +767,15 @@ if should_run:
                         st.session_state['img_bytes'] = None
                     _mark_timing("主图绘制")
 
-
                     st.session_state['tier_results'] = tier_results_dict
                     st.session_state['tier_targets'] = tier_data_dict
                     st.session_state['tier_errors'] = tier_errors_dict
                     st.session_state['tier_warnings'] = tier_warnings_dict
                     st.session_state['current_event_id'] = target_eid
+                    st.session_state['current_event_name'] = meta_raw.get('event_name')
+                    st.session_state['current_event_band'] = meta_raw.get('band')
+                    st.session_state['current_event_attr'] = meta_raw.get('attribute')
+                    st.session_state['current_event_type'] = event_type
                     st.session_state['data_source_status'] = source_status
                     st.session_state['is_debug_mode'] = enable_debug
                     if not tier_results_dict:
@@ -853,15 +793,11 @@ if should_run:
                         )
                     )
 
-                    # 更新时间
                     beijing_tz = timezone(timedelta(hours=8))
                     st.session_state['last_update_str'] = datetime.now(beijing_tz).strftime('%H:%M:%S')
                     st.session_state['has_initialized'] = True
                     st.session_state['last_run_error'] = None
-
-                    if manual_btn:
-                        passed = len(tier_results_dict)
-                        st.success(f"预测完成！Event {target_eid} | {passed}/{len(selected_tiers)} 线成功")
+                    _render_skeleton_header()
 
         except Exception as e:
             st.session_state['has_initialized'] = False
@@ -876,51 +812,124 @@ if should_run:
 # ==========================================
 # 5. 结果展示
 # ==========================================
+render_html('<div style="height:0.65rem;"></div>')
+
 if st.session_state.get('last_run_error'):
-    st.error(f"上次运行失败：{st.session_state['last_run_error']}")
+    st.error(f"本轮运行失败：{st.session_state['last_run_error']}")
 
-source_status = st.session_state.get('data_source_status', [])
-if source_status:
-    actual_sources = []
-    for item in source_status:
-        actual_source = str(item.get('source') or '').strip().upper()
-        if actual_source and actual_source not in actual_sources:
-            actual_sources.append(actual_source)
+tier_results = st.session_state.get('tier_results', {})
+tier_targets = st.session_state.get('tier_targets', {})
+tier_errors = st.session_state.get('tier_errors', {})
+tier_warnings = st.session_state.get('tier_warnings', {})
 
-    if actual_sources:
-        source_summary = " / ".join(actual_sources)
-        if any(item.get('fallback_used') for item in source_status):
-            source_summary += "（自动切换）"
-        st.caption("本轮数据来源：" + source_summary)
-
-col_img, col_info = st.columns([3, 1])
-
-with col_img:
-    if st.session_state['img_bytes']:
-        tier_results = st.session_state.get('tier_results', {})
-        tier_targets = st.session_state.get('tier_targets', {})
-        tier_errors = st.session_state.get('tier_errors', {})
-        tier_warnings = st.session_state.get('tier_warnings', {})
-
-        score_parts = []
-        for tier in sorted(tier_results.keys()):
+if tier_results or tier_errors:
+    cards_html = []
+    all_shown_tiers = sorted(set(tier_results.keys()) | set(tier_errors.keys()))
+    for tier in all_shown_tiers:
+        color = tier_color(tier)
+        reward = TIER_LABELS.get(tier, "")
+        if tier in tier_results:
             r = tier_results[tier]
             t = tier_targets.get(tier)
-            cur = int(t.df['value'].max()) if t is not None and not t.df.empty else 0
-            score_parts.append(f"T{tier}: 当前 **{cur:,}** → 预测 **{int(r.final_score):,}**")
+            cur = float(t.df['value'].max()) if t is not None and not t.df.empty else None
+            pred = float(r.final_score)
+            rem_html = (
+                f'<span class="fc-delta-badge tnum">余 +{format_wan(max(0.0, pred - cur))}</span>'
+                if cur is not None
+                else ""
+            )
 
-        for tier in sorted(tier_errors.keys()):
-            score_parts.append(f"T{tier}: ⚠ {tier_errors[tier]}")
+            debug_stat_html = ""
+            if st.session_state.get('is_debug_mode') and t is not None and t.full_df is not None and not t.full_df.empty:
+                actual = float(t.full_df.iloc[-1]['value'])
+                err_pct = 100.0 * (pred - actual) / actual if actual > 0 else 0.0
+                sign = "+" if err_pct >= 0 else ""
+                debug_stat_html = (
+                    f'<div class="fc-card-foot">'
+                    f'  <div class="fc-stat"><span class="fc-stat-k">实际终分</span>'
+                    f'    <span class="fc-stat-v tnum">{format_score(actual)}</span></div>'
+                    f'  <div class="fc-stat"><span class="fc-stat-k">相对误差</span>'
+                    f'    <span class="fc-stat-v tnum">{sign}{err_pct:.2f}%</span></div>'
+                    f'</div>'
+                )
+            else:
+                ratio_val = getattr(r, 'ratio', None)
+                ratio_str = f"{ratio_val:.2f}×" if ratio_val is not None and np.isfinite(ratio_val) else "—"
+                debug_stat_html = (
+                    f'<div class="fc-card-foot">'
+                    f'  <div class="fc-stat"><span class="fc-stat-k">当前观测</span>'
+                    f'    <span class="fc-stat-v tnum">{format_score(cur)}</span></div>'
+                    f'  <div class="fc-stat"><span class="fc-stat-k">强度 Ratio</span>'
+                    f'    <span class="fc-stat-v tnum">{ratio_str}</span></div>'
+                    f'</div>'
+                )
 
-        for tier in sorted(tier_warnings.keys()):
-            score_parts.append(f"T{tier}: ⚠ {tier_warnings[tier]}")
+            cards_html.append(
+                f"""
+                <div class="fc-card">
+                    <div class="fc-card-accent" style="background:{color};"></div>
+                    <div class="fc-card-head">
+                        <span class="fc-tier-id">
+                            <span class="fc-dot" style="background:{color};"></span>
+                            T{tier}
+                            <span class="fc-tier-reward">{escape(reward)}</span>
+                        </span>
+                        <span class="fc-chip">Skeleton</span>
+                    </div>
+                    <div class="fc-score-block">
+                        <span class="fc-score-label">预测收官终分</span>
+                        <div class="fc-score-main tnum">{format_score(pred)}</div>
+                        <div class="fc-score-sub">
+                            <span class="tnum">≈ {format_wan(pred)}</span>
+                            {rem_html}
+                        </div>
+                    </div>
+                    {debug_stat_html}
+                </div>
+                """
+            )
+        else:
+            err_msg = tier_errors.get(tier, "数据不可用")
+            cards_html.append(
+                f"""
+                <div class="fc-card">
+                    <div class="fc-card-accent" style="background:{color};opacity:0.35;"></div>
+                    <div class="fc-card-head">
+                        <span class="fc-tier-id">
+                            <span class="fc-dot" style="background:{color};"></span>
+                            T{tier}
+                        </span>
+                        <span class="fc-chip fc-chip-warn">不可用</span>
+                    </div>
+                    <div class="fc-score-block">
+                        <span class="fc-score-label">状态说明</span>
+                        <div style="font-size:0.86rem;color:#92400E;line-height:1.45;">{escape(err_msg)}</div>
+                    </div>
+                </div>
+                """
+            )
 
-        if score_parts:
-            st.markdown("  |  ".join(score_parts))
+    render_html(f'<div class="fc-tier-grid fc-tier-grid-4">{"".join(cards_html)}</div>')
 
+for tier, warn in sorted(tier_warnings.items()):
+    st.warning(f"T{tier}: {warn}")
+
+if st.session_state.get('img_bytes'):
+    with st.container(border=True):
+        render_html(
+            """
+            <div class="fc-section-head" style="margin-top:0;">
+                <div>
+                    <div class="fc-section-title">Skeleton 累计分与归一化速度</div>
+                    <div class="fc-section-sub">实线为实测，虚线为骨架预测 · 点击图例可开关档位，双击可单独查看</div>
+                </div>
+            </div>
+            """
+        )
         st.plotly_chart(
             st.session_state['img_bytes'],
             width='stretch',
+            theme=None,
             config={
                 'displaylogo': False,
                 'modeBarButtonsToRemove': [
@@ -931,30 +940,40 @@ with col_img:
                 ],
                 'toImageButtonOptions': {
                     'format': 'png',
-                    'filename': 'event_prediction',
+                    'filename': f'event_{st.session_state.get("current_event_id") or "skeleton"}_prediction',
                     'height': 900,
                     'width': 1200,
                     'scale': 2,
                 },
             },
         )
-        st.caption(f"更新于: {st.session_state['last_update_str']}")
+elif not st.session_state.get('last_run_error') and not tier_errors:
+    render_empty_state("暂无预测结果", "点击上方「运行预测」拉取当前或历史活动数据。")
 
-    else:
-        tier_errors = st.session_state.get('tier_errors', {})
-        if tier_errors:
-            for tier, err in tier_errors.items():
-                st.warning(f"T{tier}: {err}")
-        else:
-            st.info("🐱 暂无数据，正在等待初始化或手动触发...")
+# 底部极简元信息栏
+source_status = st.session_state.get('data_source_status', [])
+actual_sources = []
+for item in source_status:
+    actual_source = str(item.get('source') or '').strip().upper()
+    if actual_source and actual_source not in actual_sources:
+        actual_sources.append(actual_source)
+source_summary = " / ".join(actual_sources) if actual_sources else "—"
+if any(item.get('fallback_used') for item in source_status):
+    source_summary += "（已自动切换）"
 
-with col_info:
-    st.markdown("### 状态面板")
-    st.write(f"最后更新: **{st.session_state['last_update_str']}**")
-    if st.session_state.get('run_timings'):
-        st.markdown("**本轮耗时**")
-        for label, elapsed in st.session_state['run_timings'].items():
-            st.write(f"{label}: `{elapsed:.2f}s`")
+timings = st.session_state.get('run_timings') or {}
+total_sec = f"{timings['总计']:.2f}s" if '总计' in timings else "—"
 
-    if st.session_state.get('img_bytes'):
-        st.success("系统运行正常 喵！")
+render_html(
+    f"""
+    <div class="fc-footer tnum">
+        <span>数据来源：{escape(source_summary)} · 更新于 {escape(st.session_state['last_update_str'])}</span>
+        <span>本轮耗时：{total_sec} · 预设：{escape(selected_preset)}</span>
+    </div>
+    """
+)
+
+if timings:
+    with st.expander("查看本轮耗时明细", expanded=False):
+        timing_lines = " · ".join(f"{label} `{elapsed:.2f}s`" for label, elapsed in timings.items())
+        st.markdown(timing_lines)

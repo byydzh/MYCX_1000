@@ -1,0 +1,2375 @@
+{
+  "model_id": "amazon/chronos-2",
+  "revision": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+  "checkpoint_sha256": {
+    "config.json": "ef1143bfdc9c0376d9a056eefca46cb4b1ec3d0ffacd541ff56feb40fb708031",
+    "model.safetensors": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42"
+  },
+  "device": "cpu",
+  "python": "3.12.11",
+  "versions": {
+    "chronos-forecasting": "2.3.2",
+    "torch": "2.9.0",
+    "transformers": "4.57.2",
+    "accelerate": "1.12.0",
+    "numpy": "2.3.1",
+    "pandas": "2.3.2"
+  },
+  "source_sha256": {
+    "scripts/replay_chronos2.py": "d3cc21b4cb0bf0957219c046d516e29f0ea42fa004a89a97925eabf84e2ff1d7",
+    "scripts/evaluate_reward_tiers_318_319.py": "cbc477ed28b0bb830c2bdf63fb48ceab7123f6c93b7c716448e98cf090ac5198",
+    "scripts/experiment_behavior_cohorts.py": "e52e81c79132ad65003e86874c31741a5ef0bafef2a718b884c9bb402d8eb660",
+    "behavior_pace_model.py": "8e369ba4159178ba01218e4f99f9498dd2500fb891484f8ec80191659428ed76"
+  },
+  "reference": "event_data/cohort_experiment_20260908/replay.json",
+  "reference_sha256": "b124906f560774633172bb3394b75f332ba245ba3cd87be4edb7a5e186da7fb8",
+  "hhwx_cache_sha256": {
+    "311": "4a83259dffb91de40fc5b41f2b1a1c0f2bd1c592d0e74e33b059c2133a0765b6",
+    "312": "5230057c5586bca44fcaa7d9e965135b427ad18e890856a6a0c84c2a10a8596b",
+    "313": "48699238d6833835873abdef508476f8eca8899e51dcd6043b252097f83eb1bb",
+    "314": "adcccba17c5ad9b77a62846900e6add8fd32450cef84483fae1cbbaa22c001ec",
+    "315": "d763f1b44eef569cf51b61780719c62dc9179439dffff93a8e6e3c8cb049ae87",
+    "316": "db6bb9dfe5330116171c893dc3ea5104810bd8019c86b884ddc8c12786f4baf4"
+  },
+  "all_available": {
+    "chronos2_hourly_increments": {
+      "mape": 28.11981699681576,
+      "bias": -23.545262502194447,
+      "mae": 2077128.8468734825,
+      "smape": 32.7081533998143,
+      "origins": 115,
+      "events": 6,
+      "event_mape": {
+        "311": 32.117876941579716,
+        "312": 38.47103935921186,
+        "313": 34.337450966679185,
+        "314": 19.531924415580665,
+        "315": 23.756970178720312,
+        "316": 20.503640119122846
+      }
+    },
+    "skeleton_kf_same_rank_history": {
+      "mape": 9.311851580607781,
+      "bias": -1.2794476543214406,
+      "mae": 698935.6672590658,
+      "smape": 9.321456546012314,
+      "origins": 82,
+      "events": 6,
+      "event_mape": {
+        "311": 10.608417475355012,
+        "312": 13.083980338096229,
+        "313": 5.044030172513748,
+        "314": 10.491404915015414,
+        "315": 8.019687356761517,
+        "316": 8.62358922590477
+      }
+    },
+    "cohort6_all_k64_reward": {
+      "mape": 15.166580190765211,
+      "bias": -13.922134059571968,
+      "mae": 1193664.1813817855,
+      "smape": 17.419894914102745,
+      "origins": 115,
+      "events": 6,
+      "event_mape": {
+        "311": 22.224241051636596,
+        "312": 23.695319715993087,
+        "313": 23.096802883773133,
+        "314": 9.310997979853932,
+        "315": 7.674298757339959,
+        "316": 4.997820755994561
+      }
+    },
+    "planned_duration_average_speed": {
+      "mape": 25.299675637447518,
+      "bias": -24.294355616175327,
+      "mae": 1972714.9952942329,
+      "smape": 29.99216569519344,
+      "origins": 115,
+      "events": 6,
+      "event_mape": {
+        "311": 36.64884058940557,
+        "312": 36.590035748722364,
+        "313": 32.17425357278639,
+        "314": 16.7238708676426,
+        "315": 18.734842725174797,
+        "316": 10.926210320953375
+      }
+    }
+  },
+  "paired": {
+    "chronos2_hourly_increments": {
+      "mape": 27.303623437735514,
+      "bias": -21.71043835930493,
+      "mae": 2188864.789482338,
+      "smape": 31.459461745974423,
+      "origins": 82,
+      "events": 6,
+      "event_mape": {
+        "311": 32.522938109980004,
+        "312": 38.47103935921186,
+        "313": 34.337450966679185,
+        "314": 17.84242619496045,
+        "315": 22.168931693859722,
+        "316": 18.47895430172188
+      }
+    },
+    "skeleton_kf_same_rank_history": {
+      "mape": 9.311851580607781,
+      "bias": -1.2794476543214406,
+      "mae": 698935.6672590658,
+      "smape": 9.321456546012314,
+      "origins": 82,
+      "events": 6,
+      "event_mape": {
+        "311": 10.608417475355012,
+        "312": 13.083980338096229,
+        "313": 5.044030172513748,
+        "314": 10.491404915015414,
+        "315": 8.019687356761517,
+        "316": 8.62358922590477
+      }
+    },
+    "cohort6_all_k64_reward": {
+      "mape": 14.745492250011026,
+      "bias": -12.878823053221161,
+      "mae": 1268546.670739374,
+      "smape": 16.962058229114856,
+      "origins": 82,
+      "events": 6,
+      "event_mape": {
+        "311": 22.37676404409003,
+        "312": 23.695319715993087,
+        "313": 23.096802883773133,
+        "314": 7.451094644429803,
+        "315": 7.441311904396986,
+        "316": 4.411660307383116
+      }
+    },
+    "planned_duration_average_speed": {
+      "mape": 23.785104820199304,
+      "bias": -22.425534959015874,
+      "mae": 2041022.2492450431,
+      "smape": 28.122542403935498,
+      "origins": 82,
+      "events": 6,
+      "event_mape": {
+        "311": 36.21113855358556,
+        "312": 36.590035748722364,
+        "313": 32.17425357278639,
+        "314": 14.312801179526302,
+        "315": 13.657015546750936,
+        "316": 9.765384319824276
+      }
+    }
+  },
+  "paired_by_phase": {
+    "early": {
+      "chronos2_hourly_increments": {
+        "mape": 32.70509377463444,
+        "bias": -12.75403900321938,
+        "mae": 2565397.47671142,
+        "smape": 35.82626810568597,
+        "origins": 22,
+        "events": 6,
+        "event_mape": {
+          "311": 34.62290775395461,
+          "312": 45.79761797039657,
+          "313": 34.6389276690272,
+          "314": 17.212166909502958,
+          "315": 31.10527960056036,
+          "316": 32.85366274436499
+        }
+      },
+      "skeleton_kf_same_rank_history": {
+        "mape": 14.838486659463214,
+        "bias": 2.4664210933721096,
+        "mae": 1107828.3966106903,
+        "smape": 14.563122967743995,
+        "origins": 22,
+        "events": 6,
+        "event_mape": {
+          "311": 17.630684572501387,
+          "312": 17.38731386466136,
+          "313": 6.647455013885878,
+          "314": 16.817444302444876,
+          "315": 12.40263536365784,
+          "316": 18.145386839627943
+        }
+      }
+    },
+    "middle": {
+      "chronos2_hourly_increments": {
+        "mape": 28.969405811945066,
+        "bias": -28.969405811945066,
+        "mae": 2389716.4290384413,
+        "smape": 35.05675509165644,
+        "origins": 30,
+        "events": 6,
+        "event_mape": {
+          "311": 37.99885719569181,
+          "312": 41.39516499678677,
+          "313": 40.858430252218824,
+          "314": 19.64349579840662,
+          "315": 18.759668360697027,
+          "316": 15.160818267869335
+        }
+      },
+      "skeleton_kf_same_rank_history": {
+        "mape": 6.902411632112873,
+        "bias": 2.356270948190207,
+        "mae": 512215.8287761553,
+        "smape": 6.712418351805219,
+        "origins": 30,
+        "events": 6,
+        "event_mape": {
+          "311": 10.820669667964733,
+          "312": 10.156772991445777,
+          "313": 4.553924440806475,
+          "314": 6.4828974277417855,
+          "315": 5.418267442677901,
+          "316": 3.981937822040564
+        }
+      }
+    },
+    "late": {
+      "chronos2_hourly_increments": {
+        "mape": 21.540397066332204,
+        "bias": -21.540397066332204,
+        "mae": 1702742.9655539964,
+        "smape": 24.68918478532166,
+        "origins": 30,
+        "events": 6,
+        "event_mape": {
+          "311": 25.647039261618463,
+          "312": 30.662527980847134,
+          "313": 27.615487212907535,
+          "314": 16.461529448485944,
+          "315": 16.641847120321778,
+          "316": 12.213951373812353
+        }
+      },
+      "skeleton_kf_same_rank_history": {
+        "mape": 7.79337103170483,
+        "bias": -7.210511951755234,
+        "mae": 591618.544234055,
+        "smape": 8.182574676358968,
+        "origins": 30,
+        "events": 6,
+        "event_mape": {
+          "311": 5.71465388464771,
+          "312": 13.142298667036597,
+          "313": 4.465186009972936,
+          "314": 10.2825528106694,
+          "315": 6.238159263948815,
+          "316": 6.917375553953528
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "event_id": 311,
+      "tier": 500,
+      "origin_hours": 24,
+      "origin_at": 1779847200000,
+      "predictions": {
+        "chronos2_hourly_increments": 11170794.782895796,
+        "skeleton_kf_same_rank_history": 12806422.593806745,
+        "cohort6_all_k64_reward": 8438826.0901064,
+        "planned_duration_average_speed": 9641294.02654079
+      },
+      "failures": {},
+      "anchor_at": 1779846300023,
+      "anchor_score": 1116981.0,
+      "context_hours": 18,
+      "actual": 19641388.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 311,
+      "tier": 1500,
+      "origin_hours": 24,
+      "origin_at": 1779847200000,
+      "predictions": {
+        "chronos2_hourly_increments": 6643820.369206693,
+        "cohort6_all_k64_reward": 4366065.621961421,
+        "planned_duration_average_speed": 4690366.488006677
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1779846300023,
+      "anchor_score": 543397.0,
+      "context_hours": 18,
+      "actual": 7850936.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 311,
+      "tier": 2000,
+      "origin_hours": 24,
+      "origin_at": 1779847200000,
+      "predictions": {
+        "chronos2_hourly_increments": 4580053.245548407,
+        "skeleton_kf_same_rank_history": 5966423.268585708,
+        "cohort6_all_k64_reward": 3539085.9342681514,
+        "planned_duration_average_speed": 3964391.456479491
+      },
+      "failures": {},
+      "anchor_at": 1779846300023,
+      "anchor_score": 459290.0,
+      "context_hours": 17,
+      "actual": 5763424.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 311,
+      "tier": 500,
+      "origin_hours": 48,
+      "origin_at": 1779933600000,
+      "predictions": {
+        "chronos2_hourly_increments": 11217660.627517335,
+        "skeleton_kf_same_rank_history": 18181249.349780343,
+        "cohort6_all_k64_reward": 11569678.280188741,
+        "planned_duration_average_speed": 10097465.554153275
+      },
+      "failures": {},
+      "anchor_at": 1779932700013,
+      "anchor_score": 2351974.0,
+      "context_hours": 42,
+      "actual": 19641388.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 311,
+      "tier": 1500,
+      "origin_hours": 48,
+      "origin_at": 1779933600000,
+      "predictions": {
+        "chronos2_hourly_increments": 4809322.670559109,
+        "cohort6_all_k64_reward": 5458680.947671479,
+        "planned_duration_average_speed": 4724837.533648121
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1779932700013,
+      "anchor_score": 1100543.0,
+      "context_hours": 42,
+      "actual": 7850936.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 311,
+      "tier": 2000,
+      "origin_hours": 48,
+      "origin_at": 1779933600000,
+      "predictions": {
+        "chronos2_hourly_increments": 3922279.6587272007,
+        "skeleton_kf_same_rank_history": 7190895.0142312525,
+        "cohort6_all_k64_reward": 4315266.716637068,
+        "planned_duration_average_speed": 3943018.0238788
+      },
+      "failures": {},
+      "anchor_at": 1779932700013,
+      "anchor_score": 918436.0,
+      "context_hours": 41,
+      "actual": 5763424.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 311,
+      "tier": 500,
+      "origin_hours": 72,
+      "origin_at": 1780020000000,
+      "predictions": {
+        "chronos2_hourly_increments": 10953660.260134043,
+        "skeleton_kf_same_rank_history": 19770219.89327371,
+        "cohort6_all_k64_reward": 13052072.130280383,
+        "planned_duration_average_speed": 10221268.571881711
+      },
+      "failures": {},
+      "anchor_at": 1780019100011,
+      "anchor_score": 3577449.0,
+      "context_hours": 66,
+      "actual": 19641388.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 311,
+      "tier": 1500,
+      "origin_hours": 72,
+      "origin_at": 1780020000000,
+      "predictions": {
+        "chronos2_hourly_increments": 4823319.533223968,
+        "cohort6_all_k64_reward": 5865436.287272944,
+        "planned_duration_average_speed": 4687147.734949186
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1780019100011,
+      "anchor_score": 1640504.0,
+      "context_hours": 66,
+      "actual": 7850936.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 311,
+      "tier": 2000,
+      "origin_hours": 72,
+      "origin_at": 1780020000000,
+      "predictions": {
+        "chronos2_hourly_increments": 3712662.3466760595,
+        "skeleton_kf_same_rank_history": 7330527.93614902,
+        "cohort6_all_k64_reward": 4541983.0226584915,
+        "planned_duration_average_speed": 3879583.1493170173
+      },
+      "failures": {},
+      "anchor_at": 1780019100011,
+      "anchor_score": 1357856.0,
+      "context_hours": 65,
+      "actual": 5763424.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 311,
+      "tier": 500,
+      "origin_hours": 96,
+      "origin_at": 1780106400000,
+      "predictions": {
+        "chronos2_hourly_increments": 10420369.37159579,
+        "skeleton_kf_same_rank_history": 17826494.38378875,
+        "cohort6_all_k64_reward": 13521100.004180735,
+        "planned_duration_average_speed": 10368857.665927285
+      },
+      "failures": {},
+      "anchor_at": 1780105500015,
+      "anchor_score": 4843022.0,
+      "context_hours": 90,
+      "actual": 19641388.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 311,
+      "tier": 1500,
+      "origin_hours": 96,
+      "origin_at": 1780106400000,
+      "predictions": {
+        "chronos2_hourly_increments": 4844833.661381537,
+        "cohort6_all_k64_reward": 5961297.013520456,
+        "planned_duration_average_speed": 4645087.9684499
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1780105500015,
+      "anchor_score": 2169599.0,
+      "context_hours": 90,
+      "actual": 7850936.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 311,
+      "tier": 2000,
+      "origin_hours": 96,
+      "origin_at": 1780106400000,
+      "predictions": {
+        "chronos2_hourly_increments": 3945279.812432829,
+        "skeleton_kf_same_rank_history": 6560116.2453068895,
+        "cohort6_all_k64_reward": 4768425.604877997,
+        "planned_duration_average_speed": 3889738.424307872
+      },
+      "failures": {},
+      "anchor_at": 1780105500015,
+      "anchor_score": 1816795.0,
+      "context_hours": 89,
+      "actual": 5763424.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 311,
+      "tier": 500,
+      "origin_hours": 120,
+      "origin_at": 1780192800000,
+      "predictions": {
+        "chronos2_hourly_increments": 11591343.264095053,
+        "skeleton_kf_same_rank_history": 17239160.876532853,
+        "cohort6_all_k64_reward": 15113636.48180918,
+        "planned_duration_average_speed": 10922728.784654196
+      },
+      "failures": {},
+      "anchor_at": 1780191900020,
+      "anchor_score": 6380481.0,
+      "context_hours": 114,
+      "actual": 19641388.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 311,
+      "tier": 1500,
+      "origin_hours": 120,
+      "origin_at": 1780192800000,
+      "predictions": {
+        "chronos2_hourly_increments": 5126887.066837695,
+        "cohort6_all_k64_reward": 6422564.850197675,
+        "planned_duration_average_speed": 4753156.720932187
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1780191900020,
+      "anchor_score": 2776543.0,
+      "context_hours": 114,
+      "actual": 7850936.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 311,
+      "tier": 2000,
+      "origin_hours": 120,
+      "origin_at": 1780192800000,
+      "predictions": {
+        "chronos2_hourly_increments": 4109274.4721796224,
+        "skeleton_kf_same_rank_history": 5866229.973692808,
+        "cohort6_all_k64_reward": 4884380.624705918,
+        "planned_duration_average_speed": 3911824.20478431
+      },
+      "failures": {},
+      "anchor_at": 1780191900020,
+      "anchor_score": 2285081.0,
+      "context_hours": 113,
+      "actual": 5763424.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 311,
+      "tier": 500,
+      "origin_hours": 144,
+      "origin_at": 1780279200000,
+      "predictions": {
+        "chronos2_hourly_increments": 13069614.56965586,
+        "skeleton_kf_same_rank_history": 18068008.774451353,
+        "cohort6_all_k64_reward": 17753752.245614477,
+        "planned_duration_average_speed": 11986597.60223009
+      },
+      "failures": {},
+      "anchor_at": 1780278300030,
+      "anchor_score": 8405248.0,
+      "context_hours": 138,
+      "actual": 19641388.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 311,
+      "tier": 1500,
+      "origin_hours": 144,
+      "origin_at": 1780279200000,
+      "predictions": {
+        "chronos2_hourly_increments": 5195952.979555436,
+        "cohort6_all_k64_reward": 6839513.487407367,
+        "planned_duration_average_speed": 4921296.48975286
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1780278300030,
+      "anchor_score": 3450914.0,
+      "context_hours": 138,
+      "actual": 7850936.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 311,
+      "tier": 2000,
+      "origin_hours": 144,
+      "origin_at": 1780279200000,
+      "predictions": {
+        "chronos2_hourly_increments": 4126421.6207270185,
+        "skeleton_kf_same_rank_history": 5480416.023567411,
+        "cohort6_all_k64_reward": 5121088.7891312,
+        "planned_duration_average_speed": 3999255.5664972616
+      },
+      "failures": {},
+      "anchor_at": 1780278300030,
+      "anchor_score": 2804360.0,
+      "context_hours": 137,
+      "actual": 5763424.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 311,
+      "tier": 500,
+      "origin_hours": 168,
+      "origin_at": 1780365600000,
+      "predictions": {
+        "chronos2_hourly_increments": 13944529.29955901,
+        "skeleton_kf_same_rank_history": 17745477.579407524,
+        "cohort6_all_k64_reward": 17903114.50250785,
+        "planned_duration_average_speed": 12760120.995778354
+      },
+      "failures": {},
+      "anchor_at": 1780364700012,
+      "anchor_score": 10441528.0,
+      "context_hours": 162,
+      "actual": 19641388.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 311,
+      "tier": 1500,
+      "origin_hours": 168,
+      "origin_at": 1780365600000,
+      "predictions": {
+        "chronos2_hourly_increments": 5438882.390179514,
+        "cohort6_all_k64_reward": 7116677.512350832,
+        "planned_duration_average_speed": 5133089.067772697
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1780364700012,
+      "anchor_score": 4200375.0,
+      "context_hours": 162,
+      "actual": 7850936.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 311,
+      "tier": 2000,
+      "origin_hours": 168,
+      "origin_at": 1780365600000,
+      "predictions": {
+        "chronos2_hourly_increments": 4199319.927216641,
+        "skeleton_kf_same_rank_history": 5486898.394177608,
+        "cohort6_all_k64_reward": 5387549.476662013,
+        "planned_duration_average_speed": 4134500.306590489
+      },
+      "failures": {},
+      "anchor_at": 1780364700012,
+      "anchor_score": 3383236.0,
+      "context_hours": 161,
+      "actual": 5763424.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 311,
+      "tier": 500,
+      "origin_hours": 192,
+      "origin_at": 1780452000000,
+      "predictions": {
+        "chronos2_hourly_increments": 16440346.968937473,
+        "skeleton_kf_same_rank_history": 18944252.355495214,
+        "cohort6_all_k64_reward": 17379218.23399776,
+        "planned_duration_average_speed": 14778814.935574222
+      },
+      "failures": {},
+      "anchor_at": 1780451100021,
+      "anchor_score": 13823618.0,
+      "context_hours": 186,
+      "actual": 19641388.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 311,
+      "tier": 1500,
+      "origin_hours": 192,
+      "origin_at": 1780452000000,
+      "predictions": {
+        "chronos2_hourly_increments": 6260855.112589941,
+        "cohort6_all_k64_reward": 7010356.468384962,
+        "planned_duration_average_speed": 5684470.533911514
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1780451100021,
+      "anchor_score": 5317067.0,
+      "context_hours": 186,
+      "actual": 7850936.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 311,
+      "tier": 2000,
+      "origin_hours": 192,
+      "origin_at": 1780452000000,
+      "predictions": {
+        "chronos2_hourly_increments": 4634951.528170662,
+        "skeleton_kf_same_rank_history": 5569364.282751857,
+        "cohort6_all_k64_reward": 5356384.156376101,
+        "planned_duration_average_speed": 4463472.98171964
+      },
+      "failures": {},
+      "anchor_at": 1780451100021,
+      "anchor_score": 4174986.0,
+      "context_hours": 185,
+      "actual": 5763424.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 312,
+      "tier": 1000,
+      "origin_hours": 24,
+      "origin_at": 1762833600000,
+      "predictions": {
+        "chronos2_hourly_increments": 4669633.3492111545,
+        "skeleton_kf_same_rank_history": 9938230.714753034,
+        "cohort6_all_k64_reward": 4329290.891353329,
+        "planned_duration_average_speed": 5374434.640760235
+      },
+      "failures": {},
+      "anchor_at": 1762832700000,
+      "anchor_score": 638215.0,
+      "context_hours": 20,
+      "actual": 8393507.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 312,
+      "tier": 1000,
+      "origin_hours": 48,
+      "origin_at": 1762920000000,
+      "predictions": {
+        "chronos2_hourly_increments": 4429328.110431857,
+        "skeleton_kf_same_rank_history": 9767594.09793161,
+        "cohort6_all_k64_reward": 5470667.022236388,
+        "planned_duration_average_speed": 5126409.131191791
+      },
+      "failures": {},
+      "anchor_at": 1762919101000,
+      "anchor_score": 1223939.0,
+      "context_hours": 44,
+      "actual": 8393507.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 312,
+      "tier": 1000,
+      "origin_hours": 72,
+      "origin_at": 1763006400000,
+      "predictions": {
+        "chronos2_hourly_increments": 4867382.214724393,
+        "skeleton_kf_same_rank_history": 9973095.648650631,
+        "cohort6_all_k64_reward": 6221464.32235168,
+        "planned_duration_average_speed": 5053980.112115089
+      },
+      "failures": {},
+      "anchor_at": 1763005506000,
+      "anchor_score": 1813160.0,
+      "context_hours": 68,
+      "actual": 8393507.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 312,
+      "tier": 1000,
+      "origin_hours": 96,
+      "origin_at": 1763092800000,
+      "predictions": {
+        "chronos2_hourly_increments": 4814571.8934098305,
+        "skeleton_kf_same_rank_history": 8906775.919602418,
+        "cohort6_all_k64_reward": 6435414.295349625,
+        "planned_duration_average_speed": 4988657.301064694
+      },
+      "failures": {},
+      "anchor_at": 1763091900000,
+      "anchor_score": 2388323.0,
+      "context_hours": 92,
+      "actual": 8393507.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 312,
+      "tier": 1000,
+      "origin_hours": 120,
+      "origin_at": 1763179200000,
+      "predictions": {
+        "chronos2_hourly_increments": 5075048.676865235,
+        "skeleton_kf_same_rank_history": 7928836.212219717,
+        "cohort6_all_k64_reward": 6770004.011041424,
+        "planned_duration_average_speed": 5025469.698868961
+      },
+      "failures": {},
+      "anchor_at": 1763178308000,
+      "anchor_score": 3009060.0,
+      "context_hours": 116,
+      "actual": 8393507.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 312,
+      "tier": 1000,
+      "origin_hours": 144,
+      "origin_at": 1763265600000,
+      "predictions": {
+        "chronos2_hourly_increments": 5109769.101844618,
+        "skeleton_kf_same_rank_history": 7224034.775339936,
+        "cohort6_all_k64_reward": 6973991.377203622,
+        "planned_duration_average_speed": 5122587.941969868
+      },
+      "failures": {},
+      "anchor_at": 1763264707000,
+      "anchor_score": 3681915.0,
+      "context_hours": 140,
+      "actual": 8393507.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 312,
+      "tier": 1000,
+      "origin_hours": 168,
+      "origin_at": 1763352000000,
+      "predictions": {
+        "chronos2_hourly_increments": 5542169.732621528,
+        "skeleton_kf_same_rank_history": 7105576.697784641,
+        "cohort6_all_k64_reward": 7594377.105496466,
+        "planned_duration_average_speed": 5461760.810790806
+      },
+      "failures": {},
+      "anchor_at": 1763351103000,
+      "anchor_score": 4581081.0,
+      "context_hours": 164,
+      "actual": 8393507.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 312,
+      "tier": 1000,
+      "origin_hours": 192,
+      "origin_at": 1763438400000,
+      "predictions": {
+        "chronos2_hourly_increments": 6807597.868185764,
+        "skeleton_kf_same_rank_history": 7541610.251139553,
+        "cohort6_all_k64_reward": 7441900.422693386,
+        "planned_duration_average_speed": 6425258.668266445
+      },
+      "failures": {},
+      "anchor_at": 1763437504000,
+      "anchor_score": 6160261.0,
+      "context_hours": 188,
+      "actual": 8393507.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 313,
+      "tier": 1000,
+      "origin_hours": 24,
+      "origin_at": 1763697600000,
+      "predictions": {
+        "chronos2_hourly_increments": 4506874.970248481,
+        "skeleton_kf_same_rank_history": 5242700.454387955,
+        "cohort6_all_k64_reward": 3472190.1148070386,
+        "planned_duration_average_speed": 4613964.118023392
+      },
+      "failures": {},
+      "anchor_at": 1763696700000,
+      "anchor_score": 547909.0,
+      "context_hours": 15,
+      "actual": 6023990.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 313,
+      "tier": 1000,
+      "origin_hours": 48,
+      "origin_at": 1763784000000,
+      "predictions": {
+        "chronos2_hourly_increments": 3367813.951972656,
+        "skeleton_kf_same_rank_history": 6043584.504969924,
+        "cohort6_all_k64_reward": 3758500.5592288054,
+        "planned_duration_average_speed": 3947014.5643331665
+      },
+      "failures": {},
+      "anchor_at": 1763783102000,
+      "anchor_score": 942362.0,
+      "context_hours": 39,
+      "actual": 6023990.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 313,
+      "tier": 1000,
+      "origin_hours": 72,
+      "origin_at": 1763870400000,
+      "predictions": {
+        "chronos2_hourly_increments": 3445571.0977604166,
+        "skeleton_kf_same_rank_history": 6064794.738760814,
+        "cohort6_all_k64_reward": 4196419.756446209,
+        "planned_duration_average_speed": 3806340.544886859
+      },
+      "failures": {},
+      "anchor_at": 1763869505000,
+      "anchor_score": 1365553.0,
+      "context_hours": 63,
+      "actual": 6023990.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 313,
+      "tier": 1000,
+      "origin_hours": 96,
+      "origin_at": 1763956800000,
+      "predictions": {
+        "chronos2_hourly_increments": 3539818.5928385416,
+        "skeleton_kf_same_rank_history": 6558258.300883503,
+        "cohort6_all_k64_reward": 4750905.297752047,
+        "planned_duration_average_speed": 3842870.8528166036
+      },
+      "failures": {},
+      "anchor_at": 1763955906000,
+      "anchor_score": 1839809.0,
+      "context_hours": 87,
+      "actual": 6023990.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 313,
+      "tier": 1000,
+      "origin_hours": 120,
+      "origin_at": 1764043200000,
+      "predictions": {
+        "chronos2_hourly_increments": 3702657.0517491316,
+        "skeleton_kf_same_rank_history": 5776079.180879103,
+        "cohort6_all_k64_reward": 4841068.119464745,
+        "planned_duration_average_speed": 3817441.2014947706
+      },
+      "failures": {},
+      "anchor_at": 1764042303000,
+      "anchor_score": 2285712.0,
+      "context_hours": 111,
+      "actual": 6023990.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 313,
+      "tier": 1000,
+      "origin_hours": 144,
+      "origin_at": 1764129600000,
+      "predictions": {
+        "chronos2_hourly_increments": 3942342.175436198,
+        "skeleton_kf_same_rank_history": 5782254.259377437,
+        "cohort6_all_k64_reward": 5162079.354316428,
+        "planned_duration_average_speed": 3900965.5870957766
+      },
+      "failures": {},
+      "anchor_at": 1764128705000,
+      "anchor_score": 2803850.0,
+      "context_hours": 135,
+      "actual": 6023990.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 313,
+      "tier": 1000,
+      "origin_hours": 168,
+      "origin_at": 1764216000000,
+      "predictions": {
+        "chronos2_hourly_increments": 4312114.188934462,
+        "skeleton_kf_same_rank_history": 5657365.248738296,
+        "cohort6_all_k64_reward": 5590823.383336441,
+        "planned_duration_average_speed": 4115013.0626395103
+      },
+      "failures": {},
+      "anchor_at": 1764215100000,
+      "anchor_score": 3451472.0,
+      "context_hours": 159,
+      "actual": 6023990.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 313,
+      "tier": 1000,
+      "origin_hours": 192,
+      "origin_at": 1764302400000,
+      "predictions": {
+        "chronos2_hourly_increments": 4826851.071158854,
+        "skeleton_kf_same_rank_history": 5825403.415717761,
+        "cohort6_all_k64_reward": 5289140.646342646,
+        "planned_duration_average_speed": 4642919.526315561
+      },
+      "failures": {},
+      "anchor_at": 1764299709000,
+      "anchor_score": 4439856.0,
+      "context_hours": 182,
+      "actual": 6023990.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 314,
+      "tier": 500,
+      "origin_hours": 24,
+      "origin_at": 1781586000000,
+      "predictions": {
+        "chronos2_hourly_increments": 6606981.219627822,
+        "skeleton_kf_same_rank_history": 5485814.716531043,
+        "cohort6_all_k64_reward": 4704816.625352909,
+        "planned_duration_average_speed": 6210594.154304094
+      },
+      "failures": {},
+      "anchor_at": 1781585100000,
+      "anchor_score": 730207.0,
+      "context_hours": 21,
+      "actual": 6410925.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 314,
+      "tier": 1500,
+      "origin_hours": 24,
+      "origin_at": 1781586000000,
+      "predictions": {
+        "chronos2_hourly_increments": 3047153.493269314,
+        "cohort6_all_k64_reward": 2243164.5106660477,
+        "planned_duration_average_speed": 2813196.9735672516
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1781585100000,
+      "anchor_score": 330760.0,
+      "context_hours": 21,
+      "actual": 3086179.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 314,
+      "tier": 2000,
+      "origin_hours": 24,
+      "origin_at": 1781586000000,
+      "predictions": {
+        "chronos2_hourly_increments": 2554970.6797873266,
+        "skeleton_kf_same_rank_history": 2786755.5826614522,
+        "cohort6_all_k64_reward": 1764413.0372693103,
+        "planned_duration_average_speed": 2306241.460175439
+      },
+      "failures": {},
+      "anchor_at": 1781585100000,
+      "anchor_score": 271155.0,
+      "context_hours": 21,
+      "actual": 2143519.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 314,
+      "tier": 500,
+      "origin_hours": 48,
+      "origin_at": 1781672400000,
+      "predictions": {
+        "chronos2_hourly_increments": 4452729.891272787,
+        "skeleton_kf_same_rank_history": 6014993.220608095,
+        "cohort6_all_k64_reward": 5278025.984211396,
+        "planned_duration_average_speed": 5537165.621227458
+      },
+      "failures": {},
+      "anchor_at": 1781671500000,
+      "anchor_score": 1308911.0,
+      "context_hours": 45,
+      "actual": 6410925.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 314,
+      "tier": 1500,
+      "origin_hours": 48,
+      "origin_at": 1781672400000,
+      "predictions": {
+        "chronos2_hourly_increments": 2265353.762456055,
+        "cohort6_all_k64_reward": 2517665.757857106,
+        "planned_duration_average_speed": 2519543.5928679467
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1781671500000,
+      "anchor_score": 595586.0,
+      "context_hours": 45,
+      "actual": 3086179.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 314,
+      "tier": 2000,
+      "origin_hours": 48,
+      "origin_at": 1781672400000,
+      "predictions": {
+        "chronos2_hourly_increments": 1799469.1521137154,
+        "skeleton_kf_same_rank_history": 2500527.0551611846,
+        "cohort6_all_k64_reward": 1942578.133542725,
+        "planned_duration_average_speed": 2037637.826236184
+      },
+      "failures": {},
+      "anchor_at": 1781671500000,
+      "anchor_score": 481670.0,
+      "context_hours": 45,
+      "actual": 2143519.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 314,
+      "tier": 500,
+      "origin_hours": 72,
+      "origin_at": 1781758800000,
+      "predictions": {
+        "chronos2_hourly_increments": 4819020.692547743,
+        "skeleton_kf_same_rank_history": 6220145.574935748,
+        "cohort6_all_k64_reward": 5872691.274924403,
+        "planned_duration_average_speed": 5347193.064982579
+      },
+      "failures": {},
+      "anchor_at": 1781757900000,
+      "anchor_score": 1899315.0,
+      "context_hours": 69,
+      "actual": 6410925.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 314,
+      "tier": 1500,
+      "origin_hours": 72,
+      "origin_at": 1781758800000,
+      "predictions": {
+        "chronos2_hourly_increments": 2076510.0935628256,
+        "cohort6_all_k64_reward": 2566642.2854039758,
+        "planned_duration_average_speed": 2355795.366724739
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1781757900000,
+      "anchor_score": 836775.0,
+      "context_hours": 69,
+      "actual": 3086179.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 314,
+      "tier": 2000,
+      "origin_hours": 72,
+      "origin_at": 1781758800000,
+      "predictions": {
+        "chronos2_hourly_increments": 1661433.221691352,
+        "skeleton_kf_same_rank_history": 2249944.640788842,
+        "cohort6_all_k64_reward": 1986962.1485402868,
+        "planned_duration_average_speed": 1902237.7186527294
+      },
+      "failures": {},
+      "anchor_at": 1781757900000,
+      "anchor_score": 675672.0,
+      "context_hours": 69,
+      "actual": 2143519.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 314,
+      "tier": 500,
+      "origin_hours": 96,
+      "origin_at": 1781845200000,
+      "predictions": {
+        "chronos2_hourly_increments": 5016882.900608182,
+        "skeleton_kf_same_rank_history": 5855855.425559261,
+        "cohort6_all_k64_reward": 6010956.7186125405,
+        "planned_duration_average_speed": 5176737.069254424
+      },
+      "failures": {},
+      "anchor_at": 1781844300000,
+      "anchor_score": 2453828.0,
+      "context_hours": 93,
+      "actual": 6410925.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 314,
+      "tier": 1500,
+      "origin_hours": 96,
+      "origin_at": 1781845200000,
+      "predictions": {
+        "chronos2_hourly_increments": 2216225.8764219834,
+        "cohort6_all_k64_reward": 2696686.7323125056,
+        "planned_duration_average_speed": 2307269.3076008125
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1781844300000,
+      "anchor_score": 1093670.0,
+      "context_hours": 93,
+      "actual": 3086179.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 314,
+      "tier": 2000,
+      "origin_hours": 96,
+      "origin_at": 1781845200000,
+      "predictions": {
+        "chronos2_hourly_increments": 1786682.5625686306,
+        "skeleton_kf_same_rank_history": 2078243.727374693,
+        "cohort6_all_k64_reward": 2041510.9675154088,
+        "planned_duration_average_speed": 1844058.1012387583
+      },
+      "failures": {},
+      "anchor_at": 1781844300000,
+      "anchor_score": 874103.0,
+      "context_hours": 93,
+      "actual": 2143519.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 314,
+      "tier": 500,
+      "origin_hours": 120,
+      "origin_at": 1781931600000,
+      "predictions": {
+        "chronos2_hourly_increments": 5228910.566758897,
+        "skeleton_kf_same_rank_history": 5794657.395898618,
+        "cohort6_all_k64_reward": 6243141.669356635,
+        "planned_duration_average_speed": 5134490.509297146
+      },
+      "failures": {},
+      "anchor_at": 1781930700000,
+      "anchor_score": 3043842.0,
+      "context_hours": 117,
+      "actual": 6410925.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 314,
+      "tier": 1500,
+      "origin_hours": 120,
+      "origin_at": 1781931600000,
+      "predictions": {
+        "chronos2_hourly_increments": 2285254.0735758464,
+        "cohort6_all_k64_reward": 2771797.325445751,
+        "planned_duration_average_speed": 2288232.611189979
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1781930700000,
+      "anchor_score": 1356516.0,
+      "context_hours": 117,
+      "actual": 3086179.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 314,
+      "tier": 2000,
+      "origin_hours": 120,
+      "origin_at": 1781931600000,
+      "predictions": {
+        "chronos2_hourly_increments": 1849643.5849831812,
+        "skeleton_kf_same_rank_history": 1936876.3433846664,
+        "cohort6_all_k64_reward": 2099005.5274450183,
+        "planned_duration_average_speed": 1826102.7915680816
+      },
+      "failures": {},
+      "anchor_at": 1781930700000,
+      "anchor_score": 1082555.0,
+      "context_hours": 117,
+      "actual": 2143519.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 314,
+      "tier": 500,
+      "origin_hours": 144,
+      "origin_at": 1782018000000,
+      "predictions": {
+        "chronos2_hourly_increments": 5104222.5343956165,
+        "skeleton_kf_same_rank_history": 5506386.041487314,
+        "cohort6_all_k64_reward": 6150793.848729757,
+        "planned_duration_average_speed": 5065768.004297585
+      },
+      "failures": {},
+      "anchor_at": 1782017100000,
+      "anchor_score": 3604976.0,
+      "context_hours": 141,
+      "actual": 6410925.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 314,
+      "tier": 1500,
+      "origin_hours": 144,
+      "origin_at": 1782018000000,
+      "predictions": {
+        "chronos2_hourly_increments": 2252900.886798503,
+        "cohort6_all_k64_reward": 2804025.4587931302,
+        "planned_duration_average_speed": 2285470.526724638
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1782017100000,
+      "anchor_score": 1626420.0,
+      "context_hours": 141,
+      "actual": 3086179.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 314,
+      "tier": 2000,
+      "origin_hours": 144,
+      "origin_at": 1782018000000,
+      "predictions": {
+        "chronos2_hourly_increments": 1793392.729250217,
+        "skeleton_kf_same_rank_history": 1909123.2828707872,
+        "cohort6_all_k64_reward": 2086288.6613542389,
+        "planned_duration_average_speed": 1800938.1843285025
+      },
+      "failures": {},
+      "anchor_at": 1782017100000,
+      "anchor_score": 1281610.0,
+      "context_hours": 141,
+      "actual": 2143519.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 314,
+      "tier": 500,
+      "origin_hours": 168,
+      "origin_at": 1782104400000,
+      "predictions": {
+        "chronos2_hourly_increments": 5155602.691458333,
+        "skeleton_kf_same_rank_history": 5555199.809699635,
+        "cohort6_all_k64_reward": 6303467.162885014,
+        "planned_duration_average_speed": 5101869.95590164
+      },
+      "failures": {},
+      "anchor_at": 1782103500000,
+      "anchor_score": 4236831.0,
+      "context_hours": 165,
+      "actual": 6410925.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 314,
+      "tier": 1500,
+      "origin_hours": 168,
+      "origin_at": 1782104400000,
+      "predictions": {
+        "chronos2_hourly_increments": 2330872.3326101345,
+        "cohort6_all_k64_reward": 2947129.6027119746,
+        "planned_duration_average_speed": 2332296.6198907103
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1782103500000,
+      "anchor_score": 1936848.0,
+      "context_hours": 165,
+      "actual": 3086179.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 314,
+      "tier": 2000,
+      "origin_hours": 168,
+      "origin_at": 1782104400000,
+      "predictions": {
+        "chronos2_hourly_increments": 1807429.0070694988,
+        "skeleton_kf_same_rank_history": 1942825.6049485938,
+        "cohort6_all_k64_reward": 2103275.2170552216,
+        "planned_duration_average_speed": 1798847.5650819673
+      },
+      "failures": {},
+      "anchor_at": 1782103500000,
+      "anchor_score": 1493847.0,
+      "context_hours": 165,
+      "actual": 2143519.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 314,
+      "tier": 500,
+      "origin_hours": 192,
+      "origin_at": 1782190800000,
+      "predictions": {
+        "chronos2_hourly_increments": 5535700.359674479,
+        "skeleton_kf_same_rank_history": 5915271.485294243,
+        "cohort6_all_k64_reward": 6234733.17301299,
+        "planned_duration_average_speed": 5374124.917521368
+      },
+      "failures": {},
+      "anchor_at": 1782189900000,
+      "anchor_score": 5101435.0,
+      "context_hours": 189,
+      "actual": 6410925.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 314,
+      "tier": 1500,
+      "origin_hours": 192,
+      "origin_at": 1782190800000,
+      "predictions": {
+        "chronos2_hourly_increments": 2558585.2557866755,
+        "cohort6_all_k64_reward": 2925088.6735215546,
+        "planned_duration_average_speed": 2468039.4535593223
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1782189900000,
+      "anchor_score": 2342808.0,
+      "context_hours": 189,
+      "actual": 3086179.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 314,
+      "tier": 2000,
+      "origin_hours": 192,
+      "origin_at": 1782190800000,
+      "predictions": {
+        "chronos2_hourly_increments": 1861857.5982302518,
+        "skeleton_kf_same_rank_history": 2010432.572549844,
+        "cohort6_all_k64_reward": 2069508.0337513345,
+        "planned_duration_average_speed": 1837102.9339620455
+      },
+      "failures": {},
+      "anchor_at": 1782189900000,
+      "anchor_score": 1743886.0,
+      "context_hours": 189,
+      "actual": 2143519.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 315,
+      "tier": 500,
+      "origin_hours": 24,
+      "origin_at": 1782450000000,
+      "predictions": {
+        "chronos2_hourly_increments": 18194518.78886068,
+        "skeleton_kf_same_rank_history": 8836124.897452291,
+        "cohort6_all_k64_reward": 10510325.861496245,
+        "planned_duration_average_speed": 10221800.91
+      },
+      "failures": {},
+      "anchor_at": 1782449100000,
+      "anchor_score": 1074195.0,
+      "context_hours": 16,
+      "actual": 10779256.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 315,
+      "tier": 1500,
+      "origin_hours": 24,
+      "origin_at": 1782450000000,
+      "predictions": {
+        "chronos2_hourly_increments": 7540651.327862414,
+        "cohort6_all_k64_reward": 5197761.641467197,
+        "planned_duration_average_speed": 4747887.806444445
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1782449100000,
+      "anchor_score": 498949.0,
+      "context_hours": 16,
+      "actual": 6695693.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 315,
+      "tier": 2000,
+      "origin_hours": 24,
+      "origin_at": 1782450000000,
+      "predictions": {
+        "chronos2_hourly_increments": 6965938.076909723,
+        "skeleton_kf_same_rank_history": 5286527.835477625,
+        "cohort6_all_k64_reward": 4227231.59194537,
+        "planned_duration_average_speed": 4048087.9928888893
+      },
+      "failures": {},
+      "anchor_at": 1782449100000,
+      "anchor_score": 425408.0,
+      "context_hours": 16,
+      "actual": 4300518.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 315,
+      "tier": 500,
+      "origin_hours": 48,
+      "origin_at": 1782536400000,
+      "predictions": {
+        "chronos2_hourly_increments": 10249042.232504342,
+        "skeleton_kf_same_rank_history": 9545785.12469691,
+        "cohort6_all_k64_reward": 11163221.325626645,
+        "planned_duration_average_speed": 9726554.74659686
+      },
+      "failures": {},
+      "anchor_at": 1782535500000,
+      "anchor_score": 2055060.0,
+      "context_hours": 40,
+      "actual": 10779256.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 315,
+      "tier": 1500,
+      "origin_hours": 48,
+      "origin_at": 1782536400000,
+      "predictions": {
+        "chronos2_hourly_increments": 4495009.659149306,
+        "cohort6_all_k64_reward": 6090725.867141822,
+        "planned_duration_average_speed": 4725358.380511926
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1782535500000,
+      "anchor_score": 998390.0,
+      "context_hours": 40,
+      "actual": 6695693.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 315,
+      "tier": 2000,
+      "origin_hours": 48,
+      "origin_at": 1782536400000,
+      "predictions": {
+        "chronos2_hourly_increments": 3825374.002545573,
+        "skeleton_kf_same_rank_history": 4183877.9551378745,
+        "cohort6_all_k64_reward": 4705762.341174171,
+        "planned_duration_average_speed": 3929555.379581152
+      },
+      "failures": {},
+      "anchor_at": 1782535500000,
+      "anchor_score": 830250.0,
+      "context_hours": 40,
+      "actual": 4300518.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 315,
+      "tier": 500,
+      "origin_hours": 72,
+      "origin_at": 1782622800000,
+      "predictions": {
+        "chronos2_hourly_increments": 8254832.53710395,
+        "skeleton_kf_same_rank_history": 8977923.724619117,
+        "cohort6_all_k64_reward": 10218891.807124836,
+        "planned_duration_average_speed": 9170508.059477352
+      },
+      "failures": {},
+      "anchor_at": 1782621900000,
+      "anchor_score": 2911437.0,
+      "context_hours": 64,
+      "actual": 10779256.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 315,
+      "tier": 1500,
+      "origin_hours": 72,
+      "origin_at": 1782622800000,
+      "predictions": {
+        "chronos2_hourly_increments": 4741721.625206163,
+        "cohort6_all_k64_reward": 6527411.936177632,
+        "planned_duration_average_speed": 4735543.057560976
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1782621900000,
+      "anchor_score": 1503432.0,
+      "context_hours": 64,
+      "actual": 6695693.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 315,
+      "tier": 2000,
+      "origin_hours": 72,
+      "origin_at": 1782622800000,
+      "predictions": {
+        "chronos2_hourly_increments": 3592049.7763183597,
+        "skeleton_kf_same_rank_history": 4188911.151374136,
+        "cohort6_all_k64_reward": 4865557.34383201,
+        "planned_duration_average_speed": 3860972.9548006197
+      },
+      "failures": {},
+      "anchor_at": 1782621900000,
+      "anchor_score": 1225775.0,
+      "context_hours": 64,
+      "actual": 4300518.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 315,
+      "tier": 500,
+      "origin_hours": 96,
+      "origin_at": 1782709200000,
+      "predictions": {
+        "chronos2_hourly_increments": 8242124.95467882,
+        "skeleton_kf_same_rank_history": 11216836.716192458,
+        "cohort6_all_k64_reward": 10731873.580742676,
+        "planned_duration_average_speed": 9013824.847940238
+      },
+      "failures": {},
+      "anchor_at": 1782708300000,
+      "anchor_score": 3818915.0,
+      "context_hours": 88,
+      "actual": 10779256.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 315,
+      "tier": 1500,
+      "origin_hours": 96,
+      "origin_at": 1782709200000,
+      "predictions": {
+        "chronos2_hourly_increments": 4819567.508402778,
+        "cohort6_all_k64_reward": 6554936.558668486,
+        "planned_duration_average_speed": 4719818.324165942
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1782708300000,
+      "anchor_score": 1999660.0,
+      "context_hours": 88,
+      "actual": 6695693.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 315,
+      "tier": 2000,
+      "origin_hours": 96,
+      "origin_at": 1782709200000,
+      "predictions": {
+        "chronos2_hourly_increments": 3724270.8171337894,
+        "skeleton_kf_same_rank_history": 4549689.236258253,
+        "cohort6_all_k64_reward": 4921207.108409183,
+        "planned_duration_average_speed": 3823325.2223962867
+      },
+      "failures": {},
+      "anchor_at": 1782708300000,
+      "anchor_score": 1619840.0,
+      "context_hours": 88,
+      "actual": 4300518.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 315,
+      "tier": 500,
+      "origin_hours": 120,
+      "origin_at": 1782795600000,
+      "predictions": {
+        "chronos2_hourly_increments": 8670436.096306423,
+        "skeleton_kf_same_rank_history": 11138768.87795316,
+        "cohort6_all_k64_reward": 10508355.891271926,
+        "planned_duration_average_speed": 8803892.31060079
+      },
+      "failures": {},
+      "anchor_at": 1782794700000,
+      "anchor_score": 4664900.0,
+      "context_hours": 112,
+      "actual": 10779256.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 315,
+      "tier": 1500,
+      "origin_hours": 120,
+      "origin_at": 1782795600000,
+      "predictions": {
+        "chronos2_hourly_increments": 4541529.110517578,
+        "cohort6_all_k64_reward": 6224429.485199173,
+        "planned_duration_average_speed": 4634238.011751334
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1782794700000,
+      "anchor_score": 2455534.0,
+      "context_hours": 112,
+      "actual": 6695693.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 315,
+      "tier": 2000,
+      "origin_hours": 120,
+      "origin_at": 1782795600000,
+      "predictions": {
+        "chronos2_hourly_increments": 3656662.0398133676,
+        "skeleton_kf_same_rank_history": 4703904.126459365,
+        "cohort6_all_k64_reward": 4856254.244662689,
+        "planned_duration_average_speed": 3782976.794994201
+      },
+      "failures": {},
+      "anchor_at": 1782794700000,
+      "anchor_score": 2004478.0,
+      "context_hours": 112,
+      "actual": 4300518.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 315,
+      "tier": 500,
+      "origin_hours": 144,
+      "origin_at": 1782882000000,
+      "predictions": {
+        "chronos2_hourly_increments": 8126856.425322265,
+        "skeleton_kf_same_rank_history": 10360548.802696005,
+        "cohort6_all_k64_reward": 9746030.341746759,
+        "planned_duration_average_speed": 8505926.783569083
+      },
+      "failures": {},
+      "anchor_at": 1782881100000,
+      "anchor_score": 5410303.0,
+      "context_hours": 136,
+      "actual": 10779256.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 315,
+      "tier": 1500,
+      "origin_hours": 144,
+      "origin_at": 1782882000000,
+      "predictions": {
+        "chronos2_hourly_increments": 4587102.475562066,
+        "cohort6_all_k64_reward": 6135250.209828915,
+        "planned_duration_average_speed": 4633840.13408116
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1782881100000,
+      "anchor_score": 2947413.0,
+      "context_hours": 136,
+      "actual": 6695693.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 315,
+      "tier": 2000,
+      "origin_hours": 144,
+      "origin_at": 1782882000000,
+      "predictions": {
+        "chronos2_hourly_increments": 3591811.2021148,
+        "skeleton_kf_same_rank_history": 4560983.21796851,
+        "cohort6_all_k64_reward": 4662494.700638215,
+        "planned_duration_average_speed": 3734002.784425121
+      },
+      "failures": {},
+      "anchor_at": 1782881100000,
+      "anchor_score": 2375060.0,
+      "context_hours": 136,
+      "actual": 4300518.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 315,
+      "tier": 500,
+      "origin_hours": 168,
+      "origin_at": 1782968400000,
+      "predictions": {
+        "chronos2_hourly_increments": 8332565.816835938,
+        "skeleton_kf_same_rank_history": 10181903.427895669,
+        "cohort6_all_k64_reward": 9892881.667703697,
+        "planned_duration_average_speed": 8481524.93523699
+      },
+      "failures": {},
+      "anchor_at": 1782967500296,
+      "anchor_score": 6295479.0,
+      "context_hours": 160,
+      "actual": 10779256.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 315,
+      "tier": 1500,
+      "origin_hours": 168,
+      "origin_at": 1782968400000,
+      "predictions": {
+        "chronos2_hourly_increments": 4753829.7885275,
+        "cohort6_all_k64_reward": 6306132.4430725705,
+        "planned_duration_average_speed": 4711867.583153163
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1782967500296,
+      "anchor_score": 3497421.0,
+      "context_hours": 160,
+      "actual": 6695693.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 315,
+      "tier": 2000,
+      "origin_hours": 168,
+      "origin_at": 1782968400000,
+      "predictions": {
+        "chronos2_hourly_increments": 3684951.987281094,
+        "skeleton_kf_same_rank_history": 4570728.65303919,
+        "cohort6_all_k64_reward": 4736349.251346,
+        "planned_duration_average_speed": 3762700.201600828
+      },
+      "failures": {},
+      "anchor_at": 1782967500296,
+      "anchor_score": 2792894.0,
+      "context_hours": 160,
+      "actual": 4300518.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 315,
+      "tier": 500,
+      "origin_hours": 192,
+      "origin_at": 1783054800000,
+      "predictions": {
+        "chronos2_hourly_increments": 8428205.295717232,
+        "skeleton_kf_same_rank_history": 9770602.098556265,
+        "cohort6_all_k64_reward": 9646478.912070034,
+        "planned_duration_average_speed": 8370463.9751702165
+      },
+      "failures": {},
+      "anchor_at": 1783053900000,
+      "anchor_score": 7101940.0,
+      "context_hours": 184,
+      "actual": 10779256.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 315,
+      "tier": 1500,
+      "origin_hours": 192,
+      "origin_at": 1783054800000,
+      "predictions": {
+        "chronos2_hourly_increments": 4868836.967751736,
+        "cohort6_all_k64_reward": 6270224.914081686,
+        "planned_duration_average_speed": 4795796.608713604
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1783053900000,
+      "anchor_score": 4069005.0,
+      "context_hours": 184,
+      "actual": 6695693.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 315,
+      "tier": 2000,
+      "origin_hours": 192,
+      "origin_at": 1783054800000,
+      "predictions": {
+        "chronos2_hourly_increments": 3750952.6347905817,
+        "skeleton_kf_same_rank_history": 4481494.620622411,
+        "cohort6_all_k64_reward": 4663457.061519991,
+        "planned_duration_average_speed": 3777112.4370563524
+      },
+      "failures": {},
+      "anchor_at": 1783053900000,
+      "anchor_score": 3204700.0,
+      "context_hours": 184,
+      "actual": 4300518.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 315,
+      "tier": 500,
+      "origin_hours": 216,
+      "origin_at": 1783141200000,
+      "predictions": {
+        "chronos2_hourly_increments": 8888378.428292101,
+        "skeleton_kf_same_rank_history": 9558860.810048876,
+        "cohort6_all_k64_reward": 9538558.429407485,
+        "planned_duration_average_speed": 8660349.160836874
+      },
+      "failures": {},
+      "anchor_at": 1783140300000,
+      "anchor_score": 8267578.0,
+      "context_hours": 208,
+      "actual": 10779256.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 315,
+      "tier": 1500,
+      "origin_hours": 216,
+      "origin_at": 1783141200000,
+      "predictions": {
+        "chronos2_hourly_increments": 5372717.819301215,
+        "cohort6_all_k64_reward": 6048935.062852219,
+        "planned_duration_average_speed": 5147116.176541779
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1783140300000,
+      "anchor_score": 4913680.0,
+      "context_hours": 208,
+      "actual": 6695693.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 315,
+      "tier": 2000,
+      "origin_hours": 216,
+      "origin_at": 1783141200000,
+      "predictions": {
+        "chronos2_hourly_increments": 3840042.9622406685,
+        "skeleton_kf_same_rank_history": 4269694.333517594,
+        "cohort6_all_k64_reward": 4244794.413218923,
+        "planned_duration_average_speed": 3820846.103308871
+      },
+      "failures": {},
+      "anchor_at": 1783140300000,
+      "anchor_score": 3647560.0,
+      "context_hours": 208,
+      "actual": 4300518.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 316,
+      "tier": 500,
+      "origin_hours": 24,
+      "origin_at": 1783389600000,
+      "predictions": {
+        "chronos2_hourly_increments": 9203090.989555122,
+        "skeleton_kf_same_rank_history": 4461410.900146916,
+        "cohort6_all_k64_reward": 5190630.010448006,
+        "planned_duration_average_speed": 7051904.12877193
+      },
+      "failures": {},
+      "anchor_at": 1783388700000,
+      "anchor_score": 816990.0,
+      "context_hours": 18,
+      "actual": 5739674.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 316,
+      "tier": 1500,
+      "origin_hours": 24,
+      "origin_at": 1783389600000,
+      "predictions": {
+        "chronos2_hourly_increments": 5218326.79603353,
+        "cohort6_all_k64_reward": 3040630.234896727,
+        "planned_duration_average_speed": 3734732.4130643276
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1783388700000,
+      "anchor_score": 432683.0,
+      "context_hours": 18,
+      "actual": 3486374.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 316,
+      "tier": 2000,
+      "origin_hours": 24,
+      "origin_at": 1783389600000,
+      "predictions": {
+        "chronos2_hourly_increments": 4577338.445750868,
+        "skeleton_kf_same_rank_history": 3915504.087464776,
+        "cohort6_all_k64_reward": 2540116.5213975376,
+        "planned_duration_average_speed": 3218797.74374269
+      },
+      "failures": {},
+      "anchor_at": 1783388700000,
+      "anchor_score": 372910.0,
+      "context_hours": 18,
+      "actual": 2733686.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 316,
+      "tier": 500,
+      "origin_hours": 48,
+      "origin_at": 1783476000000,
+      "predictions": {
+        "chronos2_hourly_increments": 5865658.139709202,
+        "skeleton_kf_same_rank_history": 5968609.926593341,
+        "cohort6_all_k64_reward": 5813656.923600486,
+        "planned_duration_average_speed": 6321603.266591042
+      },
+      "failures": {},
+      "anchor_at": 1783475100000,
+      "anchor_score": 1472473.0,
+      "context_hours": 42,
+      "actual": 5739674.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 316,
+      "tier": 1500,
+      "origin_hours": 48,
+      "origin_at": 1783476000000,
+      "predictions": {
+        "chronos2_hourly_increments": 2890348.43335395,
+        "cohort6_all_k64_reward": 3271924.421446185,
+        "planned_duration_average_speed": 3340057.254275742
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1783475100000,
+      "anchor_score": 777990.0,
+      "context_hours": 42,
+      "actual": 3486374.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 316,
+      "tier": 2000,
+      "origin_hours": 48,
+      "origin_at": 1783476000000,
+      "predictions": {
+        "chronos2_hourly_increments": 2694430.7897515194,
+        "skeleton_kf_same_rank_history": 2649199.6831660913,
+        "cohort6_all_k64_reward": 2791825.5770513723,
+        "planned_duration_average_speed": 2920720.126148924
+      },
+      "failures": {},
+      "anchor_at": 1783475100000,
+      "anchor_score": 680315.0,
+      "context_hours": 42,
+      "actual": 2733686.0,
+      "phase": "early"
+    },
+    {
+      "event_id": 316,
+      "tier": 500,
+      "origin_hours": 72,
+      "origin_at": 1783562400000,
+      "predictions": {
+        "chronos2_hourly_increments": 4263092.74854438,
+        "skeleton_kf_same_rank_history": 6161144.604787337,
+        "cohort6_all_k64_reward": 5556998.160516575,
+        "planned_duration_average_speed": 5734577.943844368
+      },
+      "failures": {},
+      "anchor_at": 1783561500000,
+      "anchor_score": 2007105.0,
+      "context_hours": 66,
+      "actual": 5739674.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 316,
+      "tier": 1500,
+      "origin_hours": 72,
+      "origin_at": 1783562400000,
+      "predictions": {
+        "chronos2_hourly_increments": 2490640.532159017,
+        "cohort6_all_k64_reward": 3288958.5855127815,
+        "planned_duration_average_speed": 3112018.6403097175
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1783561500000,
+      "anchor_score": 1089208.0,
+      "context_hours": 66,
+      "actual": 3486374.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 316,
+      "tier": 2000,
+      "origin_hours": 72,
+      "origin_at": 1783562400000,
+      "predictions": {
+        "chronos2_hourly_increments": 2632114.0219140626,
+        "skeleton_kf_same_rank_history": 2906641.8977520606,
+        "cohort6_all_k64_reward": 2822556.515330309,
+        "planned_duration_average_speed": 2735853.4357336434
+      },
+      "failures": {},
+      "anchor_at": 1783561500000,
+      "anchor_score": 957550.0,
+      "context_hours": 66,
+      "actual": 2733686.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 316,
+      "tier": 500,
+      "origin_hours": 96,
+      "origin_at": 1783648800000,
+      "predictions": {
+        "chronos2_hourly_increments": 4599347.308441298,
+        "skeleton_kf_same_rank_history": 5855176.551622897,
+        "cohort6_all_k64_reward": 5387758.474728486,
+        "planned_duration_average_speed": 5360223.546214099
+      },
+      "failures": {},
+      "anchor_at": 1783647900000,
+      "anchor_score": 2503620.0,
+      "context_hours": 90,
+      "actual": 5739674.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 316,
+      "tier": 1500,
+      "origin_hours": 96,
+      "origin_at": 1783648800000,
+      "predictions": {
+        "chronos2_hourly_increments": 2620755.4708528644,
+        "cohort6_all_k64_reward": 3315958.215971864,
+        "planned_duration_average_speed": 2987898.249002031
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1783647900000,
+      "anchor_score": 1395569.0,
+      "context_hours": 90,
+      "actual": 3486374.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 316,
+      "tier": 2000,
+      "origin_hours": 96,
+      "origin_at": 1783648800000,
+      "predictions": {
+        "chronos2_hourly_increments": 2376474.1604269748,
+        "skeleton_kf_same_rank_history": 2869524.9548256453,
+        "cohort6_all_k64_reward": 2814603.005516024,
+        "planned_duration_average_speed": 2618354.93772846
+      },
+      "failures": {},
+      "anchor_at": 1783647900000,
+      "anchor_score": 1222965.0,
+      "context_hours": 90,
+      "actual": 2733686.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 316,
+      "tier": 500,
+      "origin_hours": 120,
+      "origin_at": 1783735200000,
+      "predictions": {
+        "chronos2_hourly_increments": 4693471.298852539,
+        "skeleton_kf_same_rank_history": 5620219.421461541,
+        "cohort6_all_k64_reward": 5434143.03863221,
+        "planned_duration_average_speed": 5159617.89381582
+      },
+      "failures": {},
+      "anchor_at": 1783734300000,
+      "anchor_score": 3013976.0,
+      "context_hours": 114,
+      "actual": 5739674.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 316,
+      "tier": 1500,
+      "origin_hours": 120,
+      "origin_at": 1783735200000,
+      "predictions": {
+        "chronos2_hourly_increments": 2629192.0066612414,
+        "cohort6_all_k64_reward": 3288203.211484492,
+        "planned_duration_average_speed": 2897530.2700440735
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1783734300000,
+      "anchor_score": 1692584.0,
+      "context_hours": 114,
+      "actual": 3486374.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 316,
+      "tier": 2000,
+      "origin_hours": 120,
+      "origin_at": 1783735200000,
+      "predictions": {
+        "chronos2_hourly_increments": 2450437.3701009112,
+        "skeleton_kf_same_rank_history": 2702001.5150543284,
+        "cohort6_all_k64_reward": 2804343.54317562,
+        "planned_duration_average_speed": 2542090.7099164925
+      },
+      "failures": {},
+      "anchor_at": 1783734300000,
+      "anchor_score": 1484955.0,
+      "context_hours": 114,
+      "actual": 2733686.0,
+      "phase": "middle"
+    },
+    {
+      "event_id": 316,
+      "tier": 500,
+      "origin_hours": 144,
+      "origin_at": 1783821600000,
+      "predictions": {
+        "chronos2_hourly_increments": 4861937.980141059,
+        "skeleton_kf_same_rank_history": 5158917.044540001,
+        "cohort6_all_k64_reward": 5367224.018359754,
+        "planned_duration_average_speed": 4981507.510850242
+      },
+      "failures": {},
+      "anchor_at": 1783820700000,
+      "anchor_score": 3493135.0,
+      "context_hours": 138,
+      "actual": 5739674.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 316,
+      "tier": 1500,
+      "origin_hours": 144,
+      "origin_at": 1783821600000,
+      "predictions": {
+        "chronos2_hourly_increments": 2869345.30281033,
+        "cohort6_all_k64_reward": 3360313.683855499,
+        "planned_duration_average_speed": 2876574.641327536
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1783820700000,
+      "anchor_score": 2017113.0,
+      "context_hours": 138,
+      "actual": 3486374.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 316,
+      "tier": 2000,
+      "origin_hours": 144,
+      "origin_at": 1783821600000,
+      "predictions": {
+        "chronos2_hourly_increments": 2452909.1453054473,
+        "skeleton_kf_same_rank_history": 2630785.5614857245,
+        "cohort6_all_k64_reward": 2812146.2793970215,
+        "planned_duration_average_speed": 2501770.9752792274
+      },
+      "failures": {},
+      "anchor_at": 1783820700000,
+      "anchor_score": 1754293.0,
+      "context_hours": 138,
+      "actual": 2733686.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 316,
+      "tier": 500,
+      "origin_hours": 168,
+      "origin_at": 1783908000000,
+      "predictions": {
+        "chronos2_hourly_increments": 4807720.816046007,
+        "skeleton_kf_same_rank_history": 5101674.953283987,
+        "cohort6_all_k64_reward": 5352682.908566494,
+        "planned_duration_average_speed": 4868948.096986257
+      },
+      "failures": {},
+      "anchor_at": 1783907100000,
+      "anchor_score": 3984230.0,
+      "context_hours": 162,
+      "actual": 5739674.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 316,
+      "tier": 1500,
+      "origin_hours": 168,
+      "origin_at": 1783908000000,
+      "predictions": {
+        "chronos2_hourly_increments": 2852665.704864909,
+        "cohort6_all_k64_reward": 3358807.702636635,
+        "planned_duration_average_speed": 2853296.729864216
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1783907100000,
+      "anchor_score": 2334835.0,
+      "context_hours": 162,
+      "actual": 3486374.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 316,
+      "tier": 2000,
+      "origin_hours": 168,
+      "origin_at": 1783908000000,
+      "predictions": {
+        "chronos2_hourly_increments": 2470564.620681966,
+        "skeleton_kf_same_rank_history": 2586836.4791663126,
+        "cohort6_all_k64_reward": 2815405.7460359456,
+        "planned_duration_average_speed": 2476903.79725948
+      },
+      "failures": {},
+      "anchor_at": 1783907100000,
+      "anchor_score": 2026835.0,
+      "context_hours": 162,
+      "actual": 2733686.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 316,
+      "tier": 500,
+      "origin_hours": 192,
+      "origin_at": 1783994400000,
+      "predictions": {
+        "chronos2_hourly_increments": 4964967.244188401,
+        "skeleton_kf_same_rank_history": 5280715.202241133,
+        "cohort6_all_k64_reward": 5291003.425442584,
+        "planned_duration_average_speed": 4871138.711901871
+      },
+      "failures": {},
+      "anchor_at": 1783993500001,
+      "anchor_score": 4556303.0,
+      "context_hours": 186,
+      "actual": 5739674.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 316,
+      "tier": 1500,
+      "origin_hours": 192,
+      "origin_at": 1783994400000,
+      "predictions": {
+        "chronos2_hourly_increments": 2935544.8012849987,
+        "cohort6_all_k64_reward": 3245282.22930827,
+        "planned_duration_average_speed": 2890640.4075030563
+      },
+      "failures": {
+        "skeleton_kf_same_rank_history": "unavailable_no_legal_history"
+      },
+      "anchor_at": 1783993500001,
+      "anchor_score": 2703810.0,
+      "context_hours": 186,
+      "actual": 3486374.0,
+      "phase": "late"
+    },
+    {
+      "event_id": 316,
+      "tier": 2000,
+      "origin_hours": 192,
+      "origin_at": 1783994400000,
+      "predictions": {
+        "chronos2_hourly_increments": 2505131.197827718,
+        "skeleton_kf_same_rank_history": 2647900.2676034286,
+        "cohort6_all_k64_reward": 2728670.4761716435,
+        "planned_duration_average_speed": 2483384.2715350073
+      },
+      "failures": {},
+      "anchor_at": 1783993500001,
+      "anchor_score": 2322876.0,
+      "context_hours": 186,
+      "actual": 2733686.0,
+      "phase": "late"
+    }
+  ]
+}

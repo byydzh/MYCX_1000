@@ -1,0 +1,2232 @@
+{
+  "model_id": "amazon/chronos-2",
+  "revision": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+  "old_result_sha256": "92ae35f317f8ae1ad061720b5d3437d6fa87d0cc29e98c9c11f43790aca1b4d6",
+  "old_adapter_sha256": {
+    "adapter_config.json": "805c0996e456c6c6de3333f6d1de3fe64e2586e79b7b6c24b7dcb5fa4aa77015",
+    "adapter_model.safetensors": "9694123075a70f94abc9e53e83429908a0ff581bd0cae9afcde1d38628303e5c"
+  },
+  "base_sha256": {
+    "config.json": "ef1143bfdc9c0376d9a056eefca46cb4b1ec3d0ffacd541ff56feb40fb708031",
+    "model.safetensors": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42"
+  },
+  "source_sha256": {
+    "data_source.py": "379e5e22a6479b2b445a8706c99d07780d52047075450567459f274280b9e26e",
+    "prediction_engine.py": "d578e08ce0cafd2f538d2d6935c52489b05ef59f02890cb2a1e2d69511b77913",
+    "math_models.py": "bd2ccf3d5afdca6de80478bad93ad97f145ab4fe9507f5345fb2a5916f5063ed",
+    "domain_models.py": "202fcdb719d3f28861bc2520f658a19f49183379ddc539763306123f4f5a51f8",
+    "main_pipeline.py": "fd32991e4b647f1e7f3838da23e5ad6d17d1024c54298864918da1786380f682",
+    "config.py": "0f4fc886ac9f9932aa17919f7bc919ca6e41bda963fe868c380af4c0907a3580",
+    "base_distribution.py": "de1024c74b60d5d53745ff5bf8655a3d1536707d3006cefa5acdf3e0fdb7596e",
+    "base_speed_distribution.json": "ebd901b8540667898a37e6f0e75bf65544e58976d4ae066d6e3464c27ca99db8",
+    "app.py": "75f1ed96e457d67e5e04d29e957d3651e6eaabd64e2de1686cfb6661b69378c3",
+    "scripts/evaluate_reward_tiers_318_319.py": "cbc477ed28b0bb830c2bdf63fb48ceab7123f6c93b7c716448e98cf090ac5198",
+    "scripts/replay_recent_skeleton.py": "badd7c59517711f1bd122865dba05bb755bcade92508aeec1a3cef2384d289ad",
+    "scripts/train_recent_chronos2.py": "c002c5e6bd1e3023682c717e4a88d57e55c981222f049889e710b5e19d18a6e8",
+    "scripts/finetune_chronos2.py": "3d4c78f9c5d4fd498eb1c308032ff44ce120df70d2eaedb4c67f0608191b19b9",
+    "scripts/replay_chronos2.py": "d3cc21b4cb0bf0957219c046d516e29f0ea42fa004a89a97925eabf84e2ff1d7",
+    "scripts/experiment_behavior_cohorts.py": "e52e81c79132ad65003e86874c31741a5ef0bafef2a718b884c9bb402d8eb660",
+    "scripts/collect_tier_surface_cache.py": "b0d853f752107d53c5f4ce5d8a8335b50a29a7bbbdcf142ce1acc7d194fe39a3",
+    "behavior_pace_model.py": "8e369ba4159178ba01218e4f99f9498dd2500fb891484f8ec80191659428ed76"
+  },
+  "fit_source_sha256": {
+    "data_source.py": "379e5e22a6479b2b445a8706c99d07780d52047075450567459f274280b9e26e",
+    "prediction_engine.py": "d578e08ce0cafd2f538d2d6935c52489b05ef59f02890cb2a1e2d69511b77913",
+    "math_models.py": "bd2ccf3d5afdca6de80478bad93ad97f145ab4fe9507f5345fb2a5916f5063ed",
+    "domain_models.py": "202fcdb719d3f28861bc2520f658a19f49183379ddc539763306123f4f5a51f8",
+    "main_pipeline.py": "fd32991e4b647f1e7f3838da23e5ad6d17d1024c54298864918da1786380f682",
+    "config.py": "0f4fc886ac9f9932aa17919f7bc919ca6e41bda963fe868c380af4c0907a3580",
+    "base_distribution.py": "de1024c74b60d5d53745ff5bf8655a3d1536707d3006cefa5acdf3e0fdb7596e",
+    "base_speed_distribution.json": "ebd901b8540667898a37e6f0e75bf65544e58976d4ae066d6e3464c27ca99db8",
+    "app.py": "75f1ed96e457d67e5e04d29e957d3651e6eaabd64e2de1686cfb6661b69378c3",
+    "scripts/evaluate_reward_tiers_318_319.py": "cbc477ed28b0bb830c2bdf63fb48ceab7123f6c93b7c716448e98cf090ac5198",
+    "scripts/replay_recent_skeleton.py": "bf36bcf25426cfd2d9cbdd2dfa80b68088364ac50516640cdcf9fa8d6fced690",
+    "scripts/train_recent_chronos2.py": "e52dbd7b9f04da04a708bd9320d853f08b363db68daa9eaa8dacc32d0258bf47",
+    "scripts/finetune_chronos2.py": "3d4c78f9c5d4fd498eb1c308032ff44ce120df70d2eaedb4c67f0608191b19b9",
+    "scripts/replay_chronos2.py": "d3cc21b4cb0bf0957219c046d516e29f0ea42fa004a89a97925eabf84e2ff1d7",
+    "scripts/experiment_behavior_cohorts.py": "e52e81c79132ad65003e86874c31741a5ef0bafef2a718b884c9bb402d8eb660",
+    "scripts/collect_tier_surface_cache.py": "b0d853f752107d53c5f4ce5d8a8335b50a29a7bbbdcf142ce1acc7d194fe39a3",
+    "behavior_pace_model.py": "8e369ba4159178ba01218e4f99f9498dd2500fb891484f8ec80191659428ed76"
+  },
+  "skeleton_snapshot_sha256": "1caf219a5e8a53720fac2f5caa9f76fc1a573dbce5ebc74b914d7748bdebe9c0",
+  "skeleton_preset_sha256": "469c1203a018163997306b4acee319080d246d70a32818d215224408bc201244",
+  "history_windows": {
+    "327/T500": [
+      "321/T500",
+      "318/T500",
+      "315/T500",
+      "312/T500",
+      "307/T500"
+    ],
+    "327/T1500": [
+      "321/T1500",
+      "318/T1500",
+      "315/T1500"
+    ],
+    "327/T2000": [
+      "321/T2000",
+      "318/T2000",
+      "315/T2000",
+      "312/T2000",
+      "307/T2000"
+    ],
+    "328/T500": [
+      "322/T500",
+      "319/T500",
+      "316/T500",
+      "313/T500",
+      "309/T500"
+    ],
+    "328/T1500": [
+      "322/T1500",
+      "319/T1500",
+      "316/T1500"
+    ],
+    "328/T2000": [
+      "322/T2000",
+      "319/T2000",
+      "316/T2000",
+      "313/T2000",
+      "309/T2000"
+    ],
+    "329/T500": [
+      "325/T500",
+      "317/T500",
+      "311/T500",
+      "306/T500",
+      "299/T500"
+    ],
+    "329/T1500": [
+      "325/T1500",
+      "317/T1500",
+      "311/T1500"
+    ],
+    "329/T2000": [
+      "325/T2000",
+      "317/T2000",
+      "311/T2000",
+      "306/T2000",
+      "299/T2000"
+    ]
+  },
+  "history_attempts": {
+    "327/T500": [
+      [
+        321,
+        318,
+        315,
+        312,
+        307
+      ]
+    ],
+    "327/T1500": [
+      [
+        321,
+        318,
+        315
+      ],
+      [
+        321,
+        318,
+        315
+      ]
+    ],
+    "327/T2000": [
+      [
+        321,
+        318,
+        315,
+        312,
+        307
+      ]
+    ],
+    "328/T500": [
+      [
+        322,
+        319,
+        316,
+        313,
+        309
+      ]
+    ],
+    "328/T1500": [
+      [
+        322,
+        319,
+        316
+      ],
+      [
+        322,
+        319,
+        316
+      ]
+    ],
+    "328/T2000": [
+      [
+        322,
+        319,
+        316,
+        313,
+        309
+      ]
+    ],
+    "329/T500": [
+      [
+        325,
+        317,
+        311,
+        306,
+        299
+      ]
+    ],
+    "329/T1500": [
+      [
+        325,
+        317,
+        311
+      ],
+      [
+        325,
+        317,
+        311
+      ]
+    ],
+    "329/T2000": [
+      [
+        325,
+        317,
+        311,
+        306,
+        299
+      ]
+    ]
+  },
+  "skeleton_environment": {
+    "chinesecalendar": "1.11.0",
+    "scipy": "1.16.3",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3"
+  },
+  "latest_completed_at_collection": [
+    [
+      1793717999000,
+      327
+    ],
+    [
+      1794409199000,
+      328
+    ],
+    [
+      1795359599000,
+      329
+    ]
+  ],
+  "collection_as_of": 1795856269825,
+  "train_inputs": [
+    {
+      "event_id": 311,
+      "sha256": "4a83259dffb91de40fc5b41f2b1a1c0f2bd1c592d0e74e33b059c2133a0765b6",
+      "origins": 24,
+      "start_at": 1779760800000,
+      "end_at": 1780498799000,
+      "last_label_at": 1780498800000
+    },
+    {
+      "event_id": 310,
+      "sha256": "04aa1b62fc9172596862410cf714a2996c5c0275dc33441b9ca9d0fca60f1769",
+      "origins": 24,
+      "start_at": 1780635600000,
+      "end_at": 1781362799000,
+      "last_label_at": 1781362800000
+    },
+    {
+      "event_id": 314,
+      "sha256": "adcccba17c5ad9b77a62846900e6add8fd32450cef84483fae1cbbaa22c001ec",
+      "origins": 24,
+      "start_at": 1781499600000,
+      "end_at": 1782226799000,
+      "last_label_at": 1782226800000
+    },
+    {
+      "event_id": 315,
+      "sha256": "d763f1b44eef569cf51b61780719c62dc9179439dffff93a8e6e3c8cb049ae87",
+      "origins": 27,
+      "start_at": 1782363600000,
+      "end_at": 1783177199000,
+      "last_label_at": 1783177200000
+    },
+    {
+      "event_id": 316,
+      "sha256": "db6bb9dfe5330116171c893dc3ea5104810bd8019c86b884ddc8c12786f4baf4",
+      "origins": 24,
+      "start_at": 1783303200000,
+      "end_at": 1784041199000,
+      "last_label_at": 1784041200000
+    },
+    {
+      "event_id": 317,
+      "sha256": "729981daa2be5e33f2da4b883e97585a3a83c2a4943aa510ec76bed609537552",
+      "origins": 27,
+      "start_at": 1784178000000,
+      "end_at": 1784991599000,
+      "last_label_at": 1784991600000
+    },
+    {
+      "event_id": 318,
+      "sha256": "2a90359b60a5c4647ab37e329ec27725021f90ee8297878bdf9bafc2585eac11",
+      "origins": 27,
+      "start_at": 1785128400000,
+      "end_at": 1785941999000,
+      "last_label_at": 1785942000000
+    },
+    {
+      "event_id": 319,
+      "sha256": "4a38990051e6e81dd07033260b687a6ccce51c2609f0a12a388feead99d560f1",
+      "origins": 24,
+      "start_at": 1786078800000,
+      "end_at": 1786805999000,
+      "last_label_at": 1786806000000
+    },
+    {
+      "event_id": 320,
+      "sha256": "005f08a652e7c889d37db9b5042d7116a54a22ddbd42ae0359f69a5defa7b97a",
+      "origins": 21,
+      "start_at": 1786942800000,
+      "end_at": 1787583599000,
+      "last_label_at": 1787583600000
+    },
+    {
+      "event_id": 321,
+      "sha256": "1daa00c887c07699f7bfee080fe911a0ffaf173c31617328a9c61ad73476ccf0",
+      "origins": 21,
+      "start_at": 1787720400000,
+      "end_at": 1788361199000,
+      "last_label_at": 1788361200000
+    },
+    {
+      "event_id": 322,
+      "sha256": "9467a207701e13f06d391f3dc36da9f26c2875bb47fd1693f5de98dc800670e8",
+      "origins": 24,
+      "start_at": 1788498000000,
+      "end_at": 1789225199000,
+      "last_label_at": 1789225200000
+    },
+    {
+      "event_id": 323,
+      "sha256": "69936d81c4c38dd9fab8a8d892233ba6d4b1df2cd447302ee615c4f1d1f08658",
+      "origins": 18,
+      "start_at": 1789362000000,
+      "end_at": 1789916399000,
+      "last_label_at": 1789916400000
+    }
+  ],
+  "validation_inputs": [
+    {
+      "event_id": 324,
+      "sha256": "4e30b3c208e0d52d1382aaf517b79a72cb8586ba508e6a712bf1d3e5e326ab6f",
+      "origins": 15,
+      "start_at": 1790053200000,
+      "end_at": 1790521199000,
+      "last_label_at": 1790521200000
+    },
+    {
+      "event_id": 325,
+      "sha256": "5054650df270f12a7ea99b4b7d5740fb5ec54c0ab804ede80a3910ce603fb8ae",
+      "origins": 45,
+      "start_at": 1790647200000,
+      "end_at": 1791989999000,
+      "last_label_at": 1791990000000
+    },
+    {
+      "event_id": 326,
+      "sha256": "4f87531e08c9a94eb6ed8c9748c96b4cfd82fbcfa8e4f295c3fc2057869eca75",
+      "origins": 24,
+      "start_at": 1792126800000,
+      "end_at": 1792853999000,
+      "last_label_at": 1792854000000
+    }
+  ],
+  "test_inputs": {
+    "327": "8a36e488bb4e8c9568fd70b2e5f4f8359ea4a94a6f5a205965b2df9407856c1e",
+    "328": "da802836782f094e6d0eeed952f62087109bd52de914c5cf4a6640203514132a",
+    "329": "f208d2aa26e90b2820bb71d900f2946fce3e9afdcca528b54a2dabf9e02e7848"
+  },
+  "fits": {
+    "voice_stamp_premium": {
+      "tier": 500,
+      "train_origins": 95,
+      "validation_origins": 28,
+      "best_epoch": 2,
+      "selection": [
+        {
+          "epoch": 1,
+          "steps": 17,
+          "train_mape": 12.439138889312744,
+          "validation_mape": 6.53005135442914
+        },
+        {
+          "epoch": 2,
+          "steps": 17,
+          "train_mape": 10.246911362597817,
+          "validation_mape": 5.380505378739893
+        },
+        {
+          "epoch": 3,
+          "steps": 17,
+          "train_mape": 10.16675055027008,
+          "validation_mape": 5.475991910725423
+        },
+        {
+          "epoch": 4,
+          "steps": 17,
+          "train_mape": 9.680587288580442,
+          "validation_mape": 6.226153515352633
+        },
+        {
+          "epoch": 5,
+          "steps": 17,
+          "train_mape": 9.171256219085894,
+          "validation_mape": 6.550499301960738
+        },
+        {
+          "epoch": 6,
+          "steps": 17,
+          "train_mape": 9.067597106883401,
+          "validation_mape": 5.918092165472039
+        },
+        {
+          "epoch": 7,
+          "steps": 17,
+          "train_mape": 7.930367353715394,
+          "validation_mape": 6.276331572878239
+        },
+        {
+          "epoch": 8,
+          "steps": 17,
+          "train_mape": 8.367936187668851,
+          "validation_mape": 5.802308367140185
+        }
+      ],
+      "refit": [
+        {
+          "epoch": 1,
+          "steps": 23,
+          "train_mape": 11.242946715858894
+        },
+        {
+          "epoch": 2,
+          "steps": 23,
+          "train_mape": 9.296604821352455
+        }
+      ],
+      "adapter_sha256": {
+        "adapter_config.json": "54c36ba0ce06fdad4966ee9a2174d5bf67b77348b5974dbe4218a0f76b977708",
+        "adapter_model.safetensors": "27aa0f6d6a2f1e5650837b119c0688ffc94603c70c64002369878bd0bf171496"
+      }
+    },
+    "voice_stamp_standard": {
+      "tier": 1500,
+      "train_origins": 95,
+      "validation_origins": 28,
+      "best_epoch": 4,
+      "selection": [
+        {
+          "epoch": 1,
+          "steps": 17,
+          "train_mape": 8.796924227162412,
+          "validation_mape": 12.156752613634318
+        },
+        {
+          "epoch": 2,
+          "steps": 17,
+          "train_mape": 8.000148362235018,
+          "validation_mape": 13.059119920950371
+        },
+        {
+          "epoch": 3,
+          "steps": 17,
+          "train_mape": 7.933535073932848,
+          "validation_mape": 13.113084963971922
+        },
+        {
+          "epoch": 4,
+          "steps": 17,
+          "train_mape": 7.385949343442917,
+          "validation_mape": 9.774694057908421
+        },
+        {
+          "epoch": 5,
+          "steps": 17,
+          "train_mape": 7.310484255615034,
+          "validation_mape": 11.54859949467297
+        },
+        {
+          "epoch": 6,
+          "steps": 17,
+          "train_mape": 7.009918956380141,
+          "validation_mape": 11.781061215120644
+        },
+        {
+          "epoch": 7,
+          "steps": 17,
+          "train_mape": 5.917175216110129,
+          "validation_mape": 10.820793563222983
+        },
+        {
+          "epoch": 8,
+          "steps": 17,
+          "train_mape": 6.121744358618009,
+          "validation_mape": 11.066422313368504
+        }
+      ],
+      "refit": [
+        {
+          "epoch": 1,
+          "steps": 23,
+          "train_mape": 8.618352271434738
+        },
+        {
+          "epoch": 2,
+          "steps": 23,
+          "train_mape": 8.069334067101401
+        },
+        {
+          "epoch": 3,
+          "steps": 23,
+          "train_mape": 8.181340822844001
+        },
+        {
+          "epoch": 4,
+          "steps": 23,
+          "train_mape": 7.2956798219583865
+        }
+      ],
+      "adapter_sha256": {
+        "adapter_config.json": "54c36ba0ce06fdad4966ee9a2174d5bf67b77348b5974dbe4218a0f76b977708",
+        "adapter_model.safetensors": "f9dbd17c71a21206304ffad64bda6ef182ea9479744ce100ec9e1d15d896ab65"
+      }
+    },
+    "deco_pins": {
+      "tier": 2000,
+      "train_origins": 95,
+      "validation_origins": 28,
+      "best_epoch": 6,
+      "selection": [
+        {
+          "epoch": 1,
+          "steps": 17,
+          "train_mape": 13.752454315361224,
+          "validation_mape": 6.503643002077074
+        },
+        {
+          "epoch": 2,
+          "steps": 17,
+          "train_mape": 7.690751819234145,
+          "validation_mape": 5.845952242356112
+        },
+        {
+          "epoch": 3,
+          "steps": 17,
+          "train_mape": 7.120030538031929,
+          "validation_mape": 5.852524369742409
+        },
+        {
+          "epoch": 4,
+          "steps": 17,
+          "train_mape": 6.2614548520038005,
+          "validation_mape": 6.284927003088931
+        },
+        {
+          "epoch": 5,
+          "steps": 17,
+          "train_mape": 6.621025149759493,
+          "validation_mape": 6.98247375670183
+        },
+        {
+          "epoch": 6,
+          "steps": 17,
+          "train_mape": 5.914007190026735,
+          "validation_mape": 5.2660031067192055
+        },
+        {
+          "epoch": 7,
+          "steps": 17,
+          "train_mape": 5.660309250417509,
+          "validation_mape": 6.719964202934615
+        },
+        {
+          "epoch": 8,
+          "steps": 17,
+          "train_mape": 5.547295746050383,
+          "validation_mape": 6.601274157126782
+        }
+      ],
+      "refit": [
+        {
+          "epoch": 1,
+          "steps": 23,
+          "train_mape": 12.982145802882629
+        },
+        {
+          "epoch": 2,
+          "steps": 23,
+          "train_mape": 8.617196574322577
+        },
+        {
+          "epoch": 3,
+          "steps": 23,
+          "train_mape": 6.884803748651733
+        },
+        {
+          "epoch": 4,
+          "steps": 23,
+          "train_mape": 6.156109511185952
+        },
+        {
+          "epoch": 5,
+          "steps": 23,
+          "train_mape": 5.748551372226661
+        },
+        {
+          "epoch": 6,
+          "steps": 23,
+          "train_mape": 5.517436806263962
+        }
+      ],
+      "adapter_sha256": {
+        "adapter_config.json": "54c36ba0ce06fdad4966ee9a2174d5bf67b77348b5974dbe4218a0f76b977708",
+        "adapter_model.safetensors": "dafe93b98f9ba1cc70b4e70859a2be8d9e180acd2d9a13506a7cdd9769c3467e"
+      }
+    }
+  },
+  "settings": {
+    "seed": 42,
+    "learning_rate": 0.0001,
+    "lora": {
+      "r": 8,
+      "lora_alpha": 16,
+      "target_modules": [
+        "self_attention.q",
+        "self_attention.k",
+        "self_attention.v",
+        "self_attention.o",
+        "output_patch_embedding.output_layer"
+      ]
+    },
+    "batch_size": 8,
+    "selection_epochs": 8
+  },
+  "device": "NVIDIA GeForce RTX 4080 SUPER",
+  "versions": {
+    "chronos-forecasting": "2.3.2",
+    "torch": "2.5.1+cu121",
+    "peft": "0.18.0",
+    "transformers": "4.57.2",
+    "numpy": "2.3.3",
+    "pandas": "2.3.3"
+  },
+  "paired": {
+    "old_t1000_lora": {
+      "mape": 13.61201699965818,
+      "bias": 9.277481221681798,
+      "mae": 538538.588568763,
+      "smape": 12.326808128626666,
+      "origins": 69,
+      "events": 3,
+      "event_mape": {
+        "327": 23.85786850707233,
+        "328": 12.002308252258779,
+        "329": 4.9758742396434315
+      }
+    },
+    "post_reform_reward_lora": {
+      "mape": 9.659574734886013,
+      "bias": -0.8600039688919404,
+      "mae": 466809.29950501426,
+      "smape": 9.782288778695644,
+      "origins": 69,
+      "events": 3,
+      "event_mape": {
+        "327": 11.815306865264818,
+        "328": 5.9052597265003,
+        "329": 11.258157612892921
+      }
+    },
+    "skeleton_kf_same_rank_history": {
+      "mape": 23.344945526419263,
+      "bias": 20.062655925627464,
+      "mae": 1139998.66814974,
+      "smape": 19.30899713023611,
+      "origins": 69,
+      "events": 3,
+      "event_mape": {
+        "327": 35.473533214661636,
+        "328": 10.818585301674275,
+        "329": 23.742718062921867
+      }
+    }
+  },
+  "paired_by_tier": {
+    "500": {
+      "old_t1000_lora": {
+        "mape": 10.211996938571161,
+        "bias": 7.316819315106382,
+        "mae": 639173.6158790818,
+        "smape": 9.454709347929866,
+        "origins": 23,
+        "events": 3,
+        "event_mape": {
+          "327": 20.720569365850352,
+          "328": 5.872243843973711,
+          "329": 4.04317760588942
+        }
+      },
+      "post_reform_reward_lora": {
+        "mape": 8.65464392898054,
+        "bias": -1.3319352965403635,
+        "mae": 601995.6136418331,
+        "smape": 8.70186719809247,
+        "origins": 23,
+        "events": 3,
+        "event_mape": {
+          "327": 10.84165996072317,
+          "328": 7.041359834261961,
+          "329": 8.080911991956492
+        }
+      },
+      "skeleton_kf_same_rank_history": {
+        "mape": 20.98833087368831,
+        "bias": 12.605717141233727,
+        "mae": 1544200.2879605189,
+        "smape": 18.176962145838743,
+        "origins": 23,
+        "events": 3,
+        "event_mape": {
+          "327": 23.069549479714908,
+          "328": 11.556869455462191,
+          "329": 28.338573685887823
+        }
+      }
+    },
+    "1500": {
+      "old_t1000_lora": {
+        "mape": 11.501687930510032,
+        "bias": 4.149291123790727,
+        "mae": 448638.74311811646,
+        "smape": 10.910383088149667,
+        "origins": 23,
+        "events": 3,
+        "event_mape": {
+          "327": 20.32465377773116,
+          "328": 7.901945806082673,
+          "329": 6.278464207716267
+        }
+      },
+      "post_reform_reward_lora": {
+        "mape": 10.566716106879035,
+        "bias": 1.0258950619989609,
+        "mae": 430031.4155208158,
+        "smape": 10.35569617814665,
+        "origins": 23,
+        "events": 3,
+        "event_mape": {
+          "327": 16.228262632800767,
+          "328": 7.055737174144499,
+          "329": 8.416148513691835
+        }
+      },
+      "skeleton_kf_same_rank_history": {
+        "mape": 30.621005762433683,
+        "bias": 29.84492404690727,
+        "mae": 1280499.9020495897,
+        "smape": 24.123634299442596,
+        "origins": 23,
+        "events": 3,
+        "event_mape": {
+          "327": 53.35069675442149,
+          "328": 10.937845015942719,
+          "329": 27.574475516936847
+        }
+      }
+    },
+    "2000": {
+      "old_t1000_lora": {
+        "mape": 19.122366129893344,
+        "bias": 16.36633322614829,
+        "mae": 527803.4067090906,
+        "smape": 16.615331949800463,
+        "origins": 23,
+        "events": 3,
+        "event_mape": {
+          "327": 30.528382377635474,
+          "328": 22.232735106719954,
+          "329": 4.605980905324606
+        }
+      },
+      "post_reform_reward_lora": {
+        "mape": 9.757364168798462,
+        "bias": -2.2739716721344174,
+        "mae": 368400.8693523941,
+        "smape": 10.289302959847817,
+        "origins": 23,
+        "events": 3,
+        "event_mape": {
+          "327": 8.375998002270515,
+          "328": 3.6186821710944397,
+          "329": 17.27741233303043
+        }
+      },
+      "skeleton_kf_same_rank_history": {
+        "mape": 18.425499943135783,
+        "bias": 17.737326588741393,
+        "mae": 595295.8144391114,
+        "smape": 15.626394945427002,
+        "origins": 23,
+        "events": 3,
+        "event_mape": {
+          "327": 30.000353409848493,
+          "328": 9.96104143361792,
+          "329": 15.315104985940934
+        }
+      }
+    }
+  },
+  "paired_by_phase": {
+    "early": {
+      "old_t1000_lora": {
+        "mape": 21.089143894073267,
+        "bias": 16.226228790851987,
+        "mae": 817622.9369699691,
+        "smape": 18.495685936678004,
+        "origins": 21,
+        "events": 3,
+        "event_mape": {
+          "327": 34.294110308332414,
+          "328": 21.259468236357517,
+          "329": 7.713853137529873
+        }
+      },
+      "post_reform_reward_lora": {
+        "mape": 12.083190442687632,
+        "bias": -0.2137667901894401,
+        "mae": 593522.113800825,
+        "smape": 12.27789058715068,
+        "origins": 21,
+        "events": 3,
+        "event_mape": {
+          "327": 14.105456280536353,
+          "328": 5.133842011829173,
+          "329": 17.010273035697377
+        }
+      },
+      "skeleton_kf_same_rank_history": {
+        "mape": 40.56800604655218,
+        "bias": 36.81567319017078,
+        "mae": 1920571.3180390995,
+        "smape": 31.983126386253105,
+        "origins": 21,
+        "events": 3,
+        "event_mape": {
+          "327": 67.08984813041549,
+          "328": 20.07954080710786,
+          "329": 34.534629202133196
+        }
+      }
+    },
+    "middle": {
+      "old_t1000_lora": {
+        "mape": 13.368957246522106,
+        "bias": 8.991670780969757,
+        "mae": 535598.0513852438,
+        "smape": 12.153991094083686,
+        "origins": 24,
+        "events": 3,
+        "event_mape": {
+          "327": 27.586870613856785,
+          "328": 7.48375030155459,
+          "329": 5.036250824154944
+        }
+      },
+      "post_reform_reward_lora": {
+        "mape": 11.059847110154275,
+        "bias": -0.8081883631839819,
+        "mae": 536131.0174163296,
+        "smape": 11.135580082493165,
+        "origins": 24,
+        "events": 3,
+        "event_mape": {
+          "327": 15.106143893809948,
+          "328": 5.602879893203752,
+          "329": 12.470517543449125
+        }
+      },
+      "skeleton_kf_same_rank_history": {
+        "mape": 27.091246788895557,
+        "bias": 24.711841696923557,
+        "mae": 1361195.4630525478,
+        "smape": 22.6641184178019,
+        "origins": 24,
+        "events": 3,
+        "event_mape": {
+          "327": 41.29364412384005,
+          "328": 8.267230573960607,
+          "329": 31.712865668886014
+        }
+      }
+    },
+    "late": {
+      "old_t1000_lora": {
+        "mape": 7.537532280741395,
+        "bias": 3.7741265155858827,
+        "mae": 307630.79153625603,
+        "smape": 7.244584511373318,
+        "origins": 24,
+        "events": 3,
+        "event_mape": {
+          "327": 13.171371866114484,
+          "328": 7.263706218864226,
+          "329": 2.1775187572454766
+        }
+      },
+      "post_reform_reward_lora": {
+        "mape": 6.090147697957412,
+        "bias": -1.2907472920078567,
+        "mae": 284071.1383111764,
+        "smape": 6.151484531455661,
+        "origins": 24,
+        "events": 3,
+        "event_mape": {
+          "327": 6.997703559871996,
+          "328": 6.979057274467976,
+          "329": 4.293682259532261
+        }
+      },
+      "skeleton_kf_same_rank_history": {
+        "mape": 5.888507623338241,
+        "bias": 2.221612962194613,
+        "mae": 278279.9091691201,
+        "smape": 5.682944260890395,
+        "origins": 24,
+        "events": 3,
+        "event_mape": {
+          "327": 8.575879028313974,
+          "328": 4.10898452395436,
+          "329": 4.980659317746389
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "event_id": 327,
+      "tier": 2000,
+      "reward": "deco_pins",
+      "origin_at": 1793077200000,
+      "origin_hours": 24,
+      "phase": "early",
+      "predictions": {
+        "old_t1000_lora": 4234208.402385843,
+        "post_reform_reward_lora": 3083652.801803425,
+        "skeleton_kf_same_rank_history": 4556725.790159231
+      },
+      "failures": {},
+      "anchor_at": 1793076300227,
+      "anchor_score": 389430.0,
+      "context_hours": 21,
+      "actual": 2920918.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 327,
+      "tier": 500,
+      "reward": "voice_stamp_premium",
+      "origin_at": 1793077200000,
+      "origin_hours": 24,
+      "phase": "early",
+      "predictions": {
+        "old_t1000_lora": 7466206.08295599,
+        "post_reform_reward_lora": 6842637.7036480345,
+        "skeleton_kf_same_rank_history": 9184219.045304041
+      },
+      "failures": {},
+      "anchor_at": 1793076300227,
+      "anchor_score": 736025.0,
+      "context_hours": 21,
+      "actual": 5623095.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 327,
+      "tier": 1500,
+      "reward": "voice_stamp_standard",
+      "origin_at": 1793077200000,
+      "origin_hours": 24,
+      "phase": "early",
+      "predictions": {
+        "old_t1000_lora": 4774541.212874323,
+        "post_reform_reward_lora": 4495305.651219987,
+        "skeleton_kf_same_rank_history": 7244679.271409788
+      },
+      "failures": {},
+      "anchor_at": 1793076300227,
+      "anchor_score": 449059.0,
+      "context_hours": 21,
+      "actual": 3633429.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 327,
+      "tier": 2000,
+      "reward": "deco_pins",
+      "origin_at": 1793163600000,
+      "origin_hours": 48,
+      "phase": "early",
+      "predictions": {
+        "old_t1000_lora": 4180064.4654080765,
+        "post_reform_reward_lora": 3095718.53116985,
+        "skeleton_kf_same_rank_history": 4667022.73325939
+      },
+      "failures": {},
+      "anchor_at": 1793162700009,
+      "anchor_score": 719612.0,
+      "context_hours": 45,
+      "actual": 2920918.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 327,
+      "tier": 500,
+      "reward": "voice_stamp_premium",
+      "origin_at": 1793163600000,
+      "origin_hours": 48,
+      "phase": "early",
+      "predictions": {
+        "old_t1000_lora": 7127821.287485657,
+        "post_reform_reward_lora": 6136379.35842268,
+        "skeleton_kf_same_rank_history": 7673756.938769294
+      },
+      "failures": {},
+      "anchor_at": 1793162700009,
+      "anchor_score": 1287935.0,
+      "context_hours": 45,
+      "actual": 5623095.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 327,
+      "tier": 1500,
+      "reward": "voice_stamp_standard",
+      "origin_at": 1793163600000,
+      "origin_hours": 48,
+      "phase": "early",
+      "predictions": {
+        "old_t1000_lora": 4605443.675828886,
+        "post_reform_reward_lora": 4307064.534839047,
+        "skeleton_kf_same_rank_history": 6815153.442332755
+      },
+      "failures": {},
+      "anchor_at": 1793162700009,
+      "anchor_score": 817985.0,
+      "context_hours": 45,
+      "actual": 3633429.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 327,
+      "tier": 2000,
+      "reward": "deco_pins",
+      "origin_at": 1793250000000,
+      "origin_hours": 72,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 4060204.416775589,
+        "post_reform_reward_lora": 3284106.03392528,
+        "skeleton_kf_same_rank_history": 4455099.195484731
+      },
+      "failures": {},
+      "anchor_at": 1793249100011,
+      "anchor_score": 1043745.0,
+      "context_hours": 69,
+      "actual": 2920918.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 327,
+      "tier": 500,
+      "reward": "voice_stamp_premium",
+      "origin_at": 1793250000000,
+      "origin_hours": 72,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 7242855.512629641,
+        "post_reform_reward_lora": 6528157.327807063,
+        "skeleton_kf_same_rank_history": 7810736.484275188
+      },
+      "failures": {},
+      "anchor_at": 1793249100011,
+      "anchor_score": 1839093.0,
+      "context_hours": 69,
+      "actual": 5623095.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 327,
+      "tier": 1500,
+      "reward": "voice_stamp_standard",
+      "origin_at": 1793250000000,
+      "origin_hours": 72,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 4654515.48366469,
+        "post_reform_reward_lora": 4502825.163685876,
+        "skeleton_kf_same_rank_history": 6604062.280825816
+      },
+      "failures": {},
+      "anchor_at": 1793249100011,
+      "anchor_score": 1190689.0,
+      "context_hours": 69,
+      "actual": 3633429.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 327,
+      "tier": 2000,
+      "reward": "deco_pins",
+      "origin_at": 1793336400000,
+      "origin_hours": 96,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 3953954.1883293423,
+        "post_reform_reward_lora": 3330510.5276544793,
+        "skeleton_kf_same_rank_history": 4104920.2184849083
+      },
+      "failures": {},
+      "anchor_at": 1793335500011,
+      "anchor_score": 1364655.0,
+      "context_hours": 93,
+      "actual": 2920918.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 327,
+      "tier": 500,
+      "reward": "voice_stamp_premium",
+      "origin_at": 1793336400000,
+      "origin_hours": 96,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 6834774.969634134,
+        "post_reform_reward_lora": 6225391.280454187,
+        "skeleton_kf_same_rank_history": 7042321.118327509
+      },
+      "failures": {},
+      "anchor_at": 1793335500011,
+      "anchor_score": 2338981.0,
+      "context_hours": 93,
+      "actual": 5623095.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 327,
+      "tier": 1500,
+      "reward": "voice_stamp_standard",
+      "origin_at": 1793336400000,
+      "origin_hours": 96,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 4410063.396082184,
+        "post_reform_reward_lora": 4301725.725231367,
+        "skeleton_kf_same_rank_history": 5969108.973846983
+      },
+      "failures": {},
+      "anchor_at": 1793335500011,
+      "anchor_score": 1553533.0,
+      "context_hours": 93,
+      "actual": 3633429.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 327,
+      "tier": 2000,
+      "reward": "deco_pins",
+      "origin_at": 1793422800000,
+      "origin_hours": 120,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 3835198.358273991,
+        "post_reform_reward_lora": 3200307.356365248,
+        "skeleton_kf_same_rank_history": 3386731.3507378
+      },
+      "failures": {},
+      "anchor_at": 1793421900015,
+      "anchor_score": 1659410.0,
+      "context_hours": 117,
+      "actual": 2920918.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 327,
+      "tier": 500,
+      "reward": "voice_stamp_premium",
+      "origin_at": 1793422800000,
+      "origin_hours": 120,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 6917629.932081565,
+        "post_reform_reward_lora": 6408846.389269054,
+        "skeleton_kf_same_rank_history": 6386561.594673448
+      },
+      "failures": {},
+      "anchor_at": 1793421900015,
+      "anchor_score": 2854002.0,
+      "context_hours": 117,
+      "actual": 5623095.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 327,
+      "tier": 1500,
+      "reward": "voice_stamp_standard",
+      "origin_at": 1793422800000,
+      "origin_hours": 120,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 4351274.6232516,
+        "post_reform_reward_lora": 4245025.362266564,
+        "skeleton_kf_same_rank_history": 5045868.444689561
+      },
+      "failures": {},
+      "anchor_at": 1793421900015,
+      "anchor_score": 1905163.0,
+      "context_hours": 117,
+      "actual": 3633429.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 327,
+      "tier": 2000,
+      "reward": "deco_pins",
+      "origin_at": 1793509200000,
+      "origin_hours": 144,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 3628466.4479751885,
+        "post_reform_reward_lora": 3186356.6956267906,
+        "skeleton_kf_same_rank_history": 3102061.396626601
+      },
+      "failures": {},
+      "anchor_at": 1793508300023,
+      "anchor_score": 1960195.0,
+      "context_hours": 141,
+      "actual": 2920918.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 327,
+      "tier": 500,
+      "reward": "voice_stamp_premium",
+      "origin_at": 1793509200000,
+      "origin_hours": 144,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 6357498.332045755,
+        "post_reform_reward_lora": 5947898.508360097,
+        "skeleton_kf_same_rank_history": 5725820.654588756
+      },
+      "failures": {},
+      "anchor_at": 1793508300023,
+      "anchor_score": 3362952.0,
+      "context_hours": 141,
+      "actual": 5623095.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 327,
+      "tier": 1500,
+      "reward": "voice_stamp_standard",
+      "origin_at": 1793509200000,
+      "origin_hours": 144,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 4311221.069528896,
+        "post_reform_reward_lora": 4199844.231486442,
+        "skeleton_kf_same_rank_history": 4517431.228299237
+      },
+      "failures": {},
+      "anchor_at": 1793508300023,
+      "anchor_score": 2275155.0,
+      "context_hours": 141,
+      "actual": 3633429.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 327,
+      "tier": 2000,
+      "reward": "deco_pins",
+      "origin_at": 1793595600000,
+      "origin_hours": 168,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 3520113.8148389454,
+        "post_reform_reward_lora": 3182490.8196185613,
+        "skeleton_kf_same_rank_history": 3088217.7298835414
+      },
+      "failures": {},
+      "anchor_at": 1793594700014,
+      "anchor_score": 2283315.0,
+      "context_hours": 165,
+      "actual": 2920918.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 327,
+      "tier": 500,
+      "reward": "voice_stamp_premium",
+      "origin_at": 1793595600000,
+      "origin_hours": 168,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 6272706.1808687765,
+        "post_reform_reward_lora": 5915377.719951211,
+        "skeleton_kf_same_rank_history": 5528512.264959943
+      },
+      "failures": {},
+      "anchor_at": 1793594700014,
+      "anchor_score": 3900900.0,
+      "context_hours": 165,
+      "actual": 5623095.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 327,
+      "tier": 1500,
+      "reward": "voice_stamp_standard",
+      "origin_at": 1793595600000,
+      "origin_hours": 168,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 4095484.6511094663,
+        "post_reform_reward_lora": 3997100.956658151,
+        "skeleton_kf_same_rank_history": 4296408.361966162
+      },
+      "failures": {},
+      "anchor_at": 1793594700014,
+      "anchor_score": 2646506.0,
+      "context_hours": 165,
+      "actual": 3633429.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 327,
+      "tier": 2000,
+      "reward": "deco_pins",
+      "origin_at": 1793682000000,
+      "origin_hours": 192,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 3088806.033830484,
+        "post_reform_reward_lora": 2880386.4995399546,
+        "skeleton_kf_same_rank_history": 3016851.367858824
+      },
+      "failures": {},
+      "anchor_at": 1793681100021,
+      "anchor_score": 2594205.0,
+      "context_hours": 189,
+      "actual": 2920918.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 327,
+      "tier": 500,
+      "reward": "voice_stamp_premium",
+      "origin_at": 1793682000000,
+      "origin_hours": 192,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 6086366.102159783,
+        "post_reform_reward_lora": 5857166.425435087,
+        "skeleton_kf_same_rank_history": 5424742.104447295
+      },
+      "failures": {},
+      "anchor_at": 1793681100021,
+      "anchor_score": 4554930.0,
+      "context_hours": 189,
+      "actual": 5623095.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 327,
+      "tier": 1500,
+      "reward": "voice_stamp_standard",
+      "origin_at": 1793682000000,
+      "origin_hours": 192,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 3772742.8037373894,
+        "post_reform_reward_lora": 3735679.58018334,
+        "skeleton_kf_same_rank_history": 4082397.4972473737
+      },
+      "failures": {},
+      "anchor_at": 1793681100021,
+      "anchor_score": 3053249.0,
+      "context_hours": 189,
+      "actual": 3633429.0,
+      "truth_at": 1793718000000
+    },
+    {
+      "event_id": 328,
+      "tier": 2000,
+      "reward": "deco_pins",
+      "origin_at": 1793941200000,
+      "origin_hours": 24,
+      "phase": "early",
+      "predictions": {
+        "old_t1000_lora": 3304901.4888364812,
+        "post_reform_reward_lora": 2433896.9256304037,
+        "skeleton_kf_same_rank_history": 3005939.859523618
+      },
+      "failures": {},
+      "anchor_at": 1793940300011,
+      "anchor_score": 390756.0,
+      "context_hours": 21,
+      "actual": 2173630.0,
+      "truth_at": 1794409200000
+    },
+    {
+      "event_id": 328,
+      "tier": 500,
+      "reward": "voice_stamp_premium",
+      "origin_at": 1793941200000,
+      "origin_hours": 24,
+      "phase": "early",
+      "predictions": {
+        "old_t1000_lora": 7450454.599473886,
+        "post_reform_reward_lora": 6603110.194231927,
+        "skeleton_kf_same_rank_history": 5514826.067901238
+      },
+      "failures": {},
+      "anchor_at": 1793940300011,
+      "anchor_score": 927245.0,
+      "context_hours": 21,
+      "actual": 6547170.0,
+      "truth_at": 1794409200000
+    },
+    {
+      "event_id": 328,
+      "tier": 1500,
+      "reward": "voice_stamp_standard",
+      "origin_at": 1793941200000,
+      "origin_hours": 24,
+      "phase": "early",
+      "predictions": {
+        "old_t1000_lora": 3682392.8414154686,
+        "post_reform_reward_lora": 3441843.4538091845,
+        "skeleton_kf_same_rank_history": 4281674.950074127
+      },
+      "failures": {},
+      "anchor_at": 1793940300011,
+      "anchor_score": 453841.0,
+      "context_hours": 21,
+      "actual": 3217761.0,
+      "truth_at": 1794409200000
+    },
+    {
+      "event_id": 328,
+      "tier": 2000,
+      "reward": "deco_pins",
+      "origin_at": 1794027600000,
+      "origin_hours": 48,
+      "phase": "early",
+      "predictions": {
+        "old_t1000_lora": 2924543.2191573437,
+        "post_reform_reward_lora": 2225794.8369471873,
+        "skeleton_kf_same_rank_history": 2285000.619630267
+      },
+      "failures": {},
+      "anchor_at": 1794026700008,
+      "anchor_score": 690475.0,
+      "context_hours": 45,
+      "actual": 2173630.0,
+      "truth_at": 1794409200000
+    },
+    {
+      "event_id": 328,
+      "tier": 500,
+      "reward": "voice_stamp_premium",
+      "origin_at": 1794027600000,
+      "origin_hours": 48,
+      "phase": "early",
+      "predictions": {
+        "old_t1000_lora": 7087808.078647812,
+        "post_reform_reward_lora": 6105026.761992812,
+        "skeleton_kf_same_rank_history": 5368469.432440445
+      },
+      "failures": {},
+      "anchor_at": 1794026700008,
+      "anchor_score": 1624800.0,
+      "context_hours": 45,
+      "actual": 6547170.0,
+      "truth_at": 1794409200000
+    },
+    {
+      "event_id": 328,
+      "tier": 1500,
+      "reward": "voice_stamp_standard",
+      "origin_at": 1794027600000,
+      "origin_hours": 48,
+      "phase": "early",
+      "predictions": {
+        "old_t1000_lora": 3361636.3638625,
+        "post_reform_reward_lora": 3157982.058918125,
+        "skeleton_kf_same_rank_history": 3546857.43968138
+      },
+      "failures": {},
+      "anchor_at": 1794026700008,
+      "anchor_score": 797430.0,
+      "context_hours": 45,
+      "actual": 3217761.0,
+      "truth_at": 1794409200000
+    },
+    {
+      "event_id": 328,
+      "tier": 2000,
+      "reward": "deco_pins",
+      "origin_at": 1794114000000,
+      "origin_hours": 72,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 2565630.16893168,
+        "post_reform_reward_lora": 2209018.117081806,
+        "skeleton_kf_same_rank_history": 2353394.2686390895
+      },
+      "failures": {},
+      "anchor_at": 1794113100009,
+      "anchor_score": 977755.0,
+      "context_hours": 69,
+      "actual": 2173630.0,
+      "truth_at": 1794409200000
+    },
+    {
+      "event_id": 328,
+      "tier": 500,
+      "reward": "voice_stamp_premium",
+      "origin_at": 1794114000000,
+      "origin_hours": 72,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 6445907.925113501,
+        "post_reform_reward_lora": 5964780.813803073,
+        "skeleton_kf_same_rank_history": 5775247.42273176
+      },
+      "failures": {},
+      "anchor_at": 1794113100009,
+      "anchor_score": 2329373.0,
+      "context_hours": 69,
+      "actual": 6547170.0,
+      "truth_at": 1794409200000
+    },
+    {
+      "event_id": 328,
+      "tier": 1500,
+      "reward": "voice_stamp_standard",
+      "origin_at": 1794114000000,
+      "origin_hours": 72,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 3124708.5303038415,
+        "post_reform_reward_lora": 3070596.816118257,
+        "skeleton_kf_same_rank_history": 3557930.1755623715
+      },
+      "failures": {},
+      "anchor_at": 1794113100009,
+      "anchor_score": 1137510.0,
+      "context_hours": 69,
+      "actual": 3217761.0,
+      "truth_at": 1794409200000
+    },
+    {
+      "event_id": 328,
+      "tier": 2000,
+      "reward": "deco_pins",
+      "origin_at": 1794200400000,
+      "origin_hours": 96,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 2450969.921759232,
+        "post_reform_reward_lora": 2150246.0892442614,
+        "skeleton_kf_same_rank_history": 2272909.7739463467
+      },
+      "failures": {},
+      "anchor_at": 1794199500329,
+      "anchor_score": 1255196.0,
+      "context_hours": 93,
+      "actual": 2173630.0,
+      "truth_at": 1794409200000
+    },
+    {
+      "event_id": 328,
+      "tier": 500,
+      "reward": "voice_stamp_premium",
+      "origin_at": 1794200400000,
+      "origin_hours": 96,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 6455829.875056204,
+        "post_reform_reward_lora": 6039746.438659095,
+        "skeleton_kf_same_rank_history": 5917039.31002767
+      },
+      "failures": {},
+      "anchor_at": 1794199500329,
+      "anchor_score": 3015910.0,
+      "context_hours": 93,
+      "actual": 6547170.0,
+      "truth_at": 1794409200000
+    },
+    {
+      "event_id": 328,
+      "tier": 1500,
+      "reward": "voice_stamp_standard",
+      "origin_at": 1794200400000,
+      "origin_hours": 96,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 2951483.3417747007,
+        "post_reform_reward_lora": 2905819.562731725,
+        "skeleton_kf_same_rank_history": 3371551.6087297522
+      },
+      "failures": {},
+      "anchor_at": 1794199500329,
+      "anchor_score": 1464646.0,
+      "context_hours": 93,
+      "actual": 3217761.0,
+      "truth_at": 1794409200000
+    },
+    {
+      "event_id": 328,
+      "tier": 2000,
+      "reward": "deco_pins",
+      "origin_at": 1794286800000,
+      "origin_hours": 120,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 2361596.8420854984,
+        "post_reform_reward_lora": 2119266.9272789736,
+        "skeleton_kf_same_rank_history": 2215213.6158145745
+      },
+      "failures": {},
+      "anchor_at": 1794285900013,
+      "anchor_score": 1530754.0,
+      "context_hours": 117,
+      "actual": 2173630.0,
+      "truth_at": 1794409200000
+    },
+    {
+      "event_id": 328,
+      "tier": 500,
+      "reward": "voice_stamp_premium",
+      "origin_at": 1794286800000,
+      "origin_hours": 120,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 5898493.419510816,
+        "post_reform_reward_lora": 5637411.459265304,
+        "skeleton_kf_same_rank_history": 6081924.7731617335
+      },
+      "failures": {},
+      "anchor_at": 1794285900013,
+      "anchor_score": 3701384.0,
+      "context_hours": 117,
+      "actual": 6547170.0,
+      "truth_at": 1794409200000
+    },
+    {
+      "event_id": 328,
+      "tier": 1500,
+      "reward": "voice_stamp_standard",
+      "origin_at": 1794286800000,
+      "origin_hours": 120,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 2882649.565772318,
+        "post_reform_reward_lora": 2828274.616211299,
+        "skeleton_kf_same_rank_history": 3132872.860618731
+      },
+      "failures": {},
+      "anchor_at": 1794285900013,
+      "anchor_score": 1796033.0,
+      "context_hours": 117,
+      "actual": 3217761.0,
+      "truth_at": 1794409200000
+    },
+    {
+      "event_id": 328,
+      "tier": 2000,
+      "reward": "deco_pins",
+      "origin_at": 1794373200000,
+      "origin_hours": 144,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 2333682.759830946,
+        "post_reform_reward_lora": 2220003.7045171983,
+        "skeleton_kf_same_rank_history": 2208418.9719273993
+      },
+      "failures": {},
+      "anchor_at": 1794372300025,
+      "anchor_score": 1841773.0,
+      "context_hours": 141,
+      "actual": 2173630.0,
+      "truth_at": 1794409200000
+    },
+    {
+      "event_id": 328,
+      "tier": 500,
+      "reward": "voice_stamp_premium",
+      "origin_at": 1794373200000,
+      "origin_hours": 144,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 6525576.734764215,
+        "post_reform_reward_lora": 6278765.92854655,
+        "skeleton_kf_same_rank_history": 6085625.65417405
+      },
+      "failures": {},
+      "anchor_at": 1794372300025,
+      "anchor_score": 4715783.0,
+      "context_hours": 141,
+      "actual": 6547170.0,
+      "truth_at": 1794409200000
+    },
+    {
+      "event_id": 328,
+      "tier": 1500,
+      "reward": "voice_stamp_standard",
+      "origin_at": 1794373200000,
+      "origin_hours": 144,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 2995115.3850915255,
+        "post_reform_reward_lora": 2987993.8455170356,
+        "skeleton_kf_same_rank_history": 3077897.0464482093
+      },
+      "failures": {},
+      "anchor_at": 1794372300025,
+      "anchor_score": 2239595.0,
+      "context_hours": 141,
+      "actual": 3217761.0,
+      "truth_at": 1794409200000
+    },
+    {
+      "event_id": 329,
+      "tier": 2000,
+      "reward": "deco_pins",
+      "origin_at": 1794632400000,
+      "origin_hours": 24,
+      "phase": "early",
+      "predictions": {
+        "old_t1000_lora": 4144456.11865759,
+        "post_reform_reward_lora": 3331239.363980485,
+        "skeleton_kf_same_rank_history": 5093822.024149422
+      },
+      "failures": {},
+      "anchor_at": 1794631500015,
+      "anchor_score": 313450.0,
+      "context_hours": 20,
+      "actual": 4525503.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 500,
+      "reward": "voice_stamp_premium",
+      "origin_at": 1794632400000,
+      "origin_hours": 24,
+      "phase": "early",
+      "predictions": {
+        "old_t1000_lora": 8286458.856176323,
+        "post_reform_reward_lora": 7698457.41542029,
+        "skeleton_kf_same_rank_history": 9877256.851946365
+      },
+      "failures": {},
+      "anchor_at": 1794631500015,
+      "anchor_score": 730225.0,
+      "context_hours": 20,
+      "actual": 9099718.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 1500,
+      "reward": "voice_stamp_standard",
+      "origin_at": 1794632400000,
+      "origin_hours": 24,
+      "phase": "early",
+      "predictions": {
+        "old_t1000_lora": 4653722.07649075,
+        "post_reform_reward_lora": 4649585.605968489,
+        "skeleton_kf_same_rank_history": 6321637.844850628
+      },
+      "failures": {},
+      "anchor_at": 1794631500015,
+      "anchor_score": 383155.0,
+      "context_hours": 20,
+      "actual": 5625080.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 2000,
+      "reward": "deco_pins",
+      "origin_at": 1794718800000,
+      "origin_hours": 48,
+      "phase": "early",
+      "predictions": {
+        "old_t1000_lora": 4305146.634635867,
+        "post_reform_reward_lora": 3395344.3004094847,
+        "skeleton_kf_same_rank_history": 5333786.780261778
+      },
+      "failures": {},
+      "anchor_at": 1794717900006,
+      "anchor_score": 607454.0,
+      "context_hours": 44,
+      "actual": 4525503.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 500,
+      "reward": "voice_stamp_premium",
+      "origin_at": 1794718800000,
+      "origin_hours": 48,
+      "phase": "early",
+      "predictions": {
+        "old_t1000_lora": 9296634.990244662,
+        "post_reform_reward_lora": 8299877.368849119,
+        "skeleton_kf_same_rank_history": 14547272.819734976
+      },
+      "failures": {},
+      "anchor_at": 1794717900006,
+      "anchor_score": 1371460.0,
+      "context_hours": 44,
+      "actual": 9099718.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 1500,
+      "reward": "voice_stamp_standard",
+      "origin_at": 1794718800000,
+      "origin_hours": 48,
+      "phase": "early",
+      "predictions": {
+        "old_t1000_lora": 4947186.301012487,
+        "post_reform_reward_lora": 4709233.31826512,
+        "skeleton_kf_same_rank_history": 7366292.329584119
+      },
+      "failures": {},
+      "anchor_at": 1794717900006,
+      "anchor_score": 739282.0,
+      "context_hours": 44,
+      "actual": 5625080.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 2000,
+      "reward": "deco_pins",
+      "origin_at": 1794805200000,
+      "origin_hours": 72,
+      "phase": "early",
+      "predictions": {
+        "old_t1000_lora": 4208650.110733981,
+        "post_reform_reward_lora": 3434305.94344139,
+        "skeleton_kf_same_rank_history": 6230606.017653367
+      },
+      "failures": {},
+      "anchor_at": 1794804300033,
+      "anchor_score": 905715.0,
+      "context_hours": 69,
+      "actual": 4525503.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 500,
+      "reward": "voice_stamp_premium",
+      "origin_at": 1794805200000,
+      "origin_hours": 72,
+      "phase": "early",
+      "predictions": {
+        "old_t1000_lora": 9246344.87867031,
+        "post_reform_reward_lora": 8176339.561363493,
+        "skeleton_kf_same_rank_history": 14971781.332953416
+      },
+      "failures": {},
+      "anchor_at": 1794804300033,
+      "anchor_score": 1987837.0,
+      "context_hours": 69,
+      "actual": 9099718.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 1500,
+      "reward": "voice_stamp_standard",
+      "origin_at": 1794805200000,
+      "origin_hours": 72,
+      "phase": "early",
+      "predictions": {
+        "old_t1000_lora": 5225595.050517209,
+        "post_reform_reward_lora": 5081799.805896037,
+        "skeleton_kf_same_rank_history": 9362259.7012183
+      },
+      "failures": {},
+      "anchor_at": 1794804300033,
+      "anchor_score": 1109074.0,
+      "context_hours": 69,
+      "actual": 5625080.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 2000,
+      "reward": "deco_pins",
+      "origin_at": 1794891600000,
+      "origin_hours": 96,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 4018265.59156979,
+        "post_reform_reward_lora": 3373053.180538599,
+        "skeleton_kf_same_rank_history": 5901124.865579536
+      },
+      "failures": {},
+      "anchor_at": 1794890700009,
+      "anchor_score": 1197517.0,
+      "context_hours": 92,
+      "actual": 4525503.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 500,
+      "reward": "voice_stamp_premium",
+      "origin_at": 1794891600000,
+      "origin_hours": 96,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 8398383.242429104,
+        "post_reform_reward_lora": 7540192.949399963,
+        "skeleton_kf_same_rank_history": 13528162.800956078
+      },
+      "failures": {},
+      "anchor_at": 1794890700009,
+      "anchor_score": 2555573.0,
+      "context_hours": 92,
+      "actual": 9099718.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 1500,
+      "reward": "voice_stamp_standard",
+      "origin_at": 1794891600000,
+      "origin_hours": 96,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 5377910.606879533,
+        "post_reform_reward_lora": 5200185.0380812595,
+        "skeleton_kf_same_rank_history": 8699655.081956897
+      },
+      "failures": {},
+      "anchor_at": 1794890700009,
+      "anchor_score": 1490147.0,
+      "context_hours": 92,
+      "actual": 5625080.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 2000,
+      "reward": "deco_pins",
+      "origin_at": 1794978000000,
+      "origin_hours": 120,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 4365569.459922703,
+        "post_reform_reward_lora": 3645984.500284222,
+        "skeleton_kf_same_rank_history": 5544650.997961249
+      },
+      "failures": {},
+      "anchor_at": 1794977100361,
+      "anchor_score": 1508456.0,
+      "context_hours": 117,
+      "actual": 4525503.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 500,
+      "reward": "voice_stamp_premium",
+      "origin_at": 1794978000000,
+      "origin_hours": 120,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 9393815.983113658,
+        "post_reform_reward_lora": 8512717.525686076,
+        "skeleton_kf_same_rank_history": 12811955.716350643
+      },
+      "failures": {},
+      "anchor_at": 1794977100361,
+      "anchor_score": 3195916.0,
+      "context_hours": 117,
+      "actual": 9099718.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 1500,
+      "reward": "voice_stamp_standard",
+      "origin_at": 1794978000000,
+      "origin_hours": 120,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 5333867.503121252,
+        "post_reform_reward_lora": 5169631.773071118,
+        "skeleton_kf_same_rank_history": 7780678.392278555
+      },
+      "failures": {},
+      "anchor_at": 1794977100361,
+      "anchor_score": 1868458.0,
+      "context_hours": 117,
+      "actual": 5625080.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 2000,
+      "reward": "deco_pins",
+      "origin_at": 1795064400000,
+      "origin_hours": 144,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 4479295.417235908,
+        "post_reform_reward_lora": 3755120.558508802,
+        "skeleton_kf_same_rank_history": 4820039.510395182
+      },
+      "failures": {},
+      "anchor_at": 1795063500027,
+      "anchor_score": 1831313.0,
+      "context_hours": 141,
+      "actual": 4525503.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 500,
+      "reward": "voice_stamp_premium",
+      "origin_at": 1795064400000,
+      "origin_hours": 144,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 9478649.955236463,
+        "post_reform_reward_lora": 8792232.036464889,
+        "skeleton_kf_same_rank_history": 10950575.868866883
+      },
+      "failures": {},
+      "anchor_at": 1795063500027,
+      "anchor_score": 3842400.0,
+      "context_hours": 141,
+      "actual": 9099718.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 1500,
+      "reward": "voice_stamp_standard",
+      "origin_at": 1795064400000,
+      "origin_hours": 144,
+      "phase": "middle",
+      "predictions": {
+        "old_t1000_lora": 5350111.238176981,
+        "post_reform_reward_lora": 5192352.729171384,
+        "skeleton_kf_same_rank_history": 6930667.96555063
+      },
+      "failures": {},
+      "anchor_at": 1795063500027,
+      "anchor_score": 2262143.0,
+      "context_hours": 141,
+      "actual": 5625080.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 2000,
+      "reward": "deco_pins",
+      "origin_at": 1795150800000,
+      "origin_hours": 168,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 4649703.095414752,
+        "post_reform_reward_lora": 4193807.1460237633,
+        "skeleton_kf_same_rank_history": 4571825.99604932
+      },
+      "failures": {},
+      "anchor_at": 1795149900014,
+      "anchor_score": 2198894.0,
+      "context_hours": 164,
+      "actual": 4525503.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 500,
+      "reward": "voice_stamp_premium",
+      "origin_at": 1795150800000,
+      "origin_hours": 168,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 9636709.059907187,
+        "post_reform_reward_lora": 9005710.507179141,
+        "skeleton_kf_same_rank_history": 9919961.09078745
+      },
+      "failures": {},
+      "anchor_at": 1795149900014,
+      "anchor_score": 4571660.0,
+      "context_hours": 164,
+      "actual": 9099718.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 1500,
+      "reward": "voice_stamp_standard",
+      "origin_at": 1795150800000,
+      "origin_hours": 168,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 5549254.818462174,
+        "post_reform_reward_lora": 5425725.25012086,
+        "skeleton_kf_same_rank_history": 6441986.346319532
+      },
+      "failures": {},
+      "anchor_at": 1795149900014,
+      "anchor_score": 2720932.0,
+      "context_hours": 164,
+      "actual": 5625080.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 2000,
+      "reward": "deco_pins",
+      "origin_at": 1795237200000,
+      "origin_hours": 192,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 4473358.91875457,
+        "post_reform_reward_lora": 4117556.7703631055,
+        "skeleton_kf_same_rank_history": 4291373.218822415
+      },
+      "failures": {},
+      "anchor_at": 1795236300017,
+      "anchor_score": 2658143.0,
+      "context_hours": 188,
+      "actual": 4525503.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 500,
+      "reward": "voice_stamp_premium",
+      "origin_at": 1795237200000,
+      "origin_hours": 192,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 9011927.67073793,
+        "post_reform_reward_lora": 8547771.920962267,
+        "skeleton_kf_same_rank_history": 9046568.449357882
+      },
+      "failures": {},
+      "anchor_at": 1795236300017,
+      "anchor_score": 5430317.0,
+      "context_hours": 188,
+      "actual": 9099718.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 1500,
+      "reward": "voice_stamp_standard",
+      "origin_at": 1795237200000,
+      "origin_hours": 192,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 5430627.827854082,
+        "post_reform_reward_lora": 5374478.831342442,
+        "skeleton_kf_same_rank_history": 5853571.304958591
+      },
+      "failures": {},
+      "anchor_at": 1795236300017,
+      "anchor_score": 3265663.0,
+      "context_hours": 188,
+      "actual": 5625080.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 2000,
+      "reward": "deco_pins",
+      "origin_at": 1795323600000,
+      "origin_hours": 216,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 4593518.392544688,
+        "post_reform_reward_lora": 4446106.915367188,
+        "skeleton_kf_same_rank_history": 4339198.15290028
+      },
+      "failures": {},
+      "anchor_at": 1795322700008,
+      "anchor_score": 3353534.0,
+      "context_hours": 212,
+      "actual": 4525503.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 500,
+      "reward": "voice_stamp_premium",
+      "origin_at": 1795323600000,
+      "origin_hours": 216,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 8944407.254453124,
+        "post_reform_reward_lora": 8706100.88680875,
+        "skeleton_kf_same_rank_history": 8853235.416495953
+      },
+      "failures": {},
+      "anchor_at": 1795322700008,
+      "anchor_score": 6718061.0,
+      "context_hours": 212,
+      "actual": 9099718.0,
+      "truth_at": 1795359600000
+    },
+    {
+      "event_id": 329,
+      "tier": 1500,
+      "reward": "voice_stamp_standard",
+      "origin_at": 1795323600000,
+      "origin_hours": 216,
+      "phase": "late",
+      "predictions": {
+        "old_t1000_lora": 5578926.867386875,
+        "post_reform_reward_lora": 5561991.8667575,
+        "skeleton_kf_same_rank_history": 5828747.799955748
+      },
+      "failures": {},
+      "anchor_at": 1795322700008,
+      "anchor_score": 4173018.0,
+      "context_hours": 212,
+      "actual": 5625080.0,
+      "truth_at": 1795359600000
+    }
+  ]
+}

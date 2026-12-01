@@ -463,8 +463,34 @@ class BandoriDataSource:
                     primary_error = detail
                 continue
 
+            event_name = None
+            raw_names = metadata.get('eventName') or metadata.get('event_name')
+            if isinstance(raw_names, list):
+                for idx in (self.server_index, 3, 2, 0, 1):
+                    if 0 <= idx < len(raw_names) and raw_names[idx]:
+                        event_name = str(raw_names[idx]).strip()
+                        break
+            elif isinstance(raw_names, str) and raw_names.strip():
+                event_name = raw_names.strip()
+
+            attribute = None
+            raw_attrs = metadata.get('attributes')
+            if isinstance(raw_attrs, list) and raw_attrs:
+                first_attr = raw_attrs[0]
+                if isinstance(first_attr, dict) and first_attr.get('attribute'):
+                    attribute = str(first_attr['attribute']).strip().lower()
+                elif isinstance(first_attr, str) and first_attr.strip():
+                    attribute = first_attr.strip().lower()
+
+            band = metadata.get('band')
+            if band is not None:
+                band = str(band).strip().lower() or None
+
             result = {
                 'event_id': int(event_id),
+                'event_name': event_name,
+                'band': band,
+                'attribute': attribute,
                 'start_at': start_at,
                 'end_at': end_at,
                 'aggregate_at': aggregate_at or end_at,

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>奖励线终分预测回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f9f6;color:#19291f;font:16px/1.55 Inter,"Microsoft YaHei",sans-serif}
+main{max-width:1080px;margin:auto;padding:32px 22px}h1{font-size:clamp(24px,3.4vw,38px);margin:0 0 16px}
+label{display:inline-grid;gap:4px;font-size:13px;color:#43554a}select,input{font:inherit;color:inherit}
+.controls{display:flex;gap:18px;align-items:center;flex-wrap:wrap}select,input[type=datetime-local]{padding:7px 9px;border:1px solid #9aaba1;border-radius:5px;background:white}
+#chart{width:100%;height:clamp(350px,53vh,540px);margin:18px 0}input[type=range]{width:100%;accent-color:#13715b}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;background:white}td,th{padding:7px 10px;text-align:right;border-bottom:1px solid #d7ded7}td:first-child,th:first-child{text-align:left}
+#reading{margin:14px 0 8px}small{display:block;color:#46594e;margin-top:10px}
+#jumps{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0}#jumps button{font:inherit;font-size:13px;padding:4px 9px;color:#204f40;background:#fff;border:1px solid #adc0b5;border-radius:4px;cursor:pointer}
+details{margin-top:20px;border-top:1px solid #ccd6cc;padding:10px 0}summary{cursor:pointer;font-weight:600}
+details label{margin:10px 0}#phaseNote,#forwardNote{margin:5px 0 9px}
+.scrollbox{overflow-x:auto}[hidden]{display:none!important}
+</style>
+<main>
+<h1>奖励线终分预测回放</h1>
+<details id="forward" hidden><summary>330 场前瞻预测 · 等待收官</summary>
+<label>现场数据截点（UTC+8）<select id="forwardTime"></select></label><small id="forwardNote"></small>
+<div class="scrollbox"><table><thead><tr><th>模型</th><th>拟合截至</th><th>T500</th><th>T1500</th><th>T2000</th><th>出预测时间</th></tr></thead><tbody id="forwardRows"></tbody></table></div></details>
+<div class="controls">
+<label>活动<select id="event"></select></label>
+<label>奖励线<select id="tier"><option value="500">T500 · 高级语音贴纸</option><option value="1500">T1500 · 普通语音贴纸</option><option value="2000">T2000 · 徽章</option></select></label>
+<label>查看时间（UTC+8）<input id="clock" type="datetime-local" step="1"></label>
+</div>
+<small id="purpose"></small>
+<div id="chart"></div>
+<input id="slider" type="range" min="0" step="1" aria-label="从开赛至收官，按分钟选择查看时间">
+<div id="jumps"><button data-jump="first">第一条榜线</button><button data-jump="6">开赛 6 小时</button><button data-jump="24">开赛 24 小时</button><button data-jump="-6">收官前 6 小时</button><button data-jump="-1">收官前 1 小时</button></div>
+<p id="reading" aria-live="polite"></p>
+<label id="toggleControls" hidden><span><input id="showControls" type="checkbox"> 列出其余实验对照</span></label>
+<table><thead><tr><th>模型</th><th>当时预测终分</th><th>相对实绩</th></tr></thead><tbody id="values"></tbody></table>
+<small>按 HHWX 榜线记录时间回放。阶梯表示这段时间可见的预测。误差以结束后第一条记录为基准，正值代表高估。可拖动图表放大，双击还原。</small>
+<details id="phases" hidden><summary>这场活动各时段的预测误差</summary>
+<small id="phaseNote">统计组合、独立 Chronos 和原小时模型都能预测的时段。每次预测按持续时间加权，误差为终分绝对百分比误差。</small>
+<div class="scrollbox"><table><thead id="phaseHead"></thead><tbody id="phaseBody"></tbody></table></div></details>
+</main>
+<script>/* PLOTLY_LIBRARY */</script>
+<script>
+const lines = /* TIMELINES */;
+const field = id => document.getElementById(id);
+const eventSelect=field("event"), tierSelect=field("tier"), slider=field("slider"), clock=field("clock");
+const chart=field("chart"), hour=3600000, offset=8*hour;
+const originalMethods=[["reward","每日起点续训","#08755a"],["old","旧 T1000","#4269a8"],["skeleton","Skeleton","#b55727"]];
+let methods;
+const stamp=ms=>new Date(ms+offset).toISOString().slice(0,19);
+const score=v=>Math.round(v).toLocaleString("zh-CN");
+for(const id of [...new Set(lines.map(l=>l.event_id))].reverse()){
+  const start=lines.find(l=>l.event_id===id).start_at;
+  eventSelect.add(new Option(id+" · "+stamp(start).slice(0,10),id));
+}
+let line, shown;
+const initialView=new URLSearchParams(location.hash.slice(1));
+if([...eventSelect.options].some(o=>o.value===initialView.get("event")))eventSelect.value=initialView.get("event");
+if([...tierSelect.options].some(o=>o.value===initialView.get("tier")))tierSelect.value=initialView.get("tier");
+let initialHours=initialView.has("h")?Number(initialView.get("h")):6;
+function cells(values, heading=false){
+  const row=document.createElement("tr");
+  for(const value of values){
+    const cell=document.createElement(heading?"th":"td");
+    cell.textContent=value;row.append(cell);
+  }
+  return row;
+}
+function phaseTable(){
+  const phases=line.paired_phases;
+  field("phases").hidden=!phases;
+  if(!phases)return;
+  const keys=Object.keys(phases.all.mape);
+  const labels={all:"全程",first_6h:"开场 0–6 小时","6_12h":"6–12 小时","12_24h":"12–24 小时",middle:"首日后至最后一天",
+    last_24_6h:"剩 24–6 小时",last_6_1h:"剩 6–1 小时",last_hour:"最后 1 小时"};
+  field("phaseHead").replaceChildren(cells(["时段","共同覆盖",...keys.map(key=>methods.find(m=>m[0]===key)[1])],true));
+  field("phaseBody").replaceChildren(...Object.entries(phases).map(([k,p])=>
+    cells([labels[k],(100*p.paired_ms/p.total_ms).toFixed(1)+"%",...keys.map(m=>p.mape[m]==null?"—":p.mape[m].toFixed(2)+"%")])));
+}
+function setForward(){
+  const issues=lines[0].forward_issues;
+  if(!issues?.length)return;
+  field("forward").hidden=false;
+  const choice=field("forwardTime");
+  const times=[...new Set(issues.map(r=>r.as_of))].sort((a,b)=>b-a);
+  for(const t of times)choice.add(new Option(stamp(t).replace("T"," "),t));
+  function render(){
+    const rows=issues.filter(r=>r.as_of===Number(choice.value));
+    const names={aligned:"原小时 Chronos",skeleton:"同名次 Skeleton",cutoff:"独立 Chronos",policy:"验证选出的组合"};
+    field("forwardNote").textContent="活动结束于 "+stamp(rows[0].end_at).replace("T"," ")+"（UTC+8）。分数是当时给出的终分预测。";
+    const last=w=>w?.training_events?.at(-1) ?? w?.train_through_event;
+    field("forwardRows").replaceChildren(...rows.map(r=>{
+      const through=r.method==="policy"?[...new Set([last(r.weights.expert),last(r.weights.hourly)])].join(" / "):last(r.weights);
+      return cells([names[r.method],through??"同名次历史窗口",
+        ...r.rows.map(p=>p.forecast==null?"—":score(p.forecast)),stamp(r.issued_at).replace("T"," ")]);
+    }));
+  }
+  choice.onchange=render;render();
+}
+setForward();
+function stateAt(at){
+  let low=0, high=line.rows.length;
+  while(low<high){const mid=(low+high)>>>1;if(line.rows[mid].at<=at)low=mid+1;else high=mid;}
+  return line.rows[low-1];
+}
+function display(at, marker=true){
+  shown=Math.max(line.start_at,Math.min(at,line.end_at-1));
+  const row=stateAt(shown);
+  slider.value=Math.floor((shown-line.start_at)/60000);
+  clock.value=stamp(shown);
+  const observed=row?.score==null?"暂无目标档记录":"最近可见榜线 "+score(row.score)+" 分（"+stamp(row.anchor_at).slice(11)+"）";
+  field("reading").textContent=stamp(shown).replace("T"," ")+"（UTC+8） · "+observed+" · 实际终分 "+score(line.actual);
+  const tableMethods=methods.filter(([, , ,visible=true])=>visible || field("showControls").checked);
+  field("values").replaceChildren(...tableMethods.map(([key,name])=>{
+    const tr=document.createElement("tr"), v=row?.[key];
+    for(const value of [name,v==null?"尚不可预测":score(v),v==null?"—":((v>=line.actual?"+":"")+((v/line.actual-1)*100).toFixed(2)+"%")]){
+      tr.insertCell().textContent=value;
+    }
+    return tr;
+  }));
+  if(marker)Plotly.relayout(chart,{"shapes[0].x0":(shown-line.start_at)/hour,"shapes[0].x1":(shown-line.start_at)/hour});
+}
+async function selectLine(){
+  line=lines.find(l=>l.event_id===Number(eventSelect.value)&&l.tier===Number(tierSelect.value));
+  field("purpose").textContent=line.usage || "";
+  methods=line.model_catalog || (Object.hasOwn(line.rows[0],"aligned") ? [["aligned","全程起点续训","#853ea0"],...originalMethods] : originalMethods);
+  phaseTable();
+  field("toggleControls").hidden=!methods.some(m=>m[3]===false);
+  slider.max=Math.floor((line.end_at-line.start_at-1)/60000);
+  clock.min=stamp(line.start_at); clock.max=stamp(line.end_at-1);
+  const duration=(line.end_at-line.start_at)/hour;
+  const offsetHours=Number.isFinite(initialHours)?Math.max(0,Math.min(initialHours,duration-1/hour)):6;
+  const selected=line.start_at+offsetHours*hour;
+  initialHours=6;
+  const states=[...line.rows,{...line.rows.at(-1),at:line.end_at}];
+  const x=states.map(r=>(r.at-line.start_at)/hour);
+  const traces=methods.map(([key,name,color,shown=true])=>({x,y:states.map(r=>r[key]==null?null:r[key]/10000),name,type:"scatter",mode:"lines",visible:shown?true:"legendonly",
+      line:{shape:"hv",simplify:false,width:2,color},customdata:states.map(r=>stamp(r.at).replace("T"," ")),
+      hovertemplate:"%{customdata}<br>预测 %{y:.2f} 万分<extra>"+name+"</extra>"}));
+  traces.push({x:[0,duration],y:[line.actual/10000,line.actual/10000],name:"实际终分",mode:"lines",
+      line:{color:"#28372b",dash:"dash",width:1.7},hovertemplate:"实际 %{y:.2f} 万分<extra></extra>"});
+  const marker={type:"line",xref:"x",yref:"paper",x0:offsetHours,x1:offsetHours,y0:0,y1:1,line:{color:"#69766c",dash:"dot",width:1}};
+  await Plotly.react(chart,traces,{margin:{l:66,r:18,t:12,b:90},paper_bgcolor:"#f8f9f6",plot_bgcolor:"white",
+      separators:".,",font:{family:'Inter, Microsoft YaHei, sans-serif'},hovermode:"closest",shapes:[marker],
+      xaxis:{title:{text:"距开赛（小时）"},range:[0,duration],gridcolor:"#e8ede8"},
+      yaxis:{title:{text:"预测终分（万分）"},gridcolor:"#e8ede8",autorange:true},
+      legend:{orientation:"h",x:0,y:-0.21}}, {responsive:true,displaylogo:false});
+  display(selected,false);
+}
+eventSelect.onchange=selectLine; tierSelect.onchange=selectLine;
+field("showControls").onchange=()=>display(shown,false);
+field("jumps").onclick=ev=>{
+  const tag=ev.target.dataset.jump;if(!tag)return;
+  if(tag==="first"){const row=line.rows.find(r=>r.score!=null);if(row)display(row.at);}
+  else {const h=Number(tag);display((h<0?line.end_at:line.start_at)+h*hour);}
+};
+slider.oninput=()=>display(line.start_at+Number(slider.value)*60000);
+clock.onchange=()=>{const t=Date.parse(clock.value+"+08:00");if(Number.isFinite(t))display(t);};
+selectLine().then(()=>chart.on("plotly_click",ev=>display(Math.round(line.start_at+ev.points[0].x*hour))));
+</script>
+</html>

@@ -1,0 +1,1161 @@
+{
+  "event_id": 330,
+  "archived_at": 1796057532719,
+  "forecasts": [
+    {
+      "path": "output/chronos2_forward_330/first_skeleton.json",
+      "sha256": "9cbc588464bc5b7fed51baa6e7efe3d899739ea43404f67ca9b789e50591bd02",
+      "record": {
+        "event_id": 330,
+        "method": "skeleton",
+        "as_of": 1796047559058,
+        "issued_at": 1796048492743,
+        "issued_at_utc": "2026-11-30T14:21:32.743000+00:00",
+        "end_at": 1796223599000,
+        "provenance": {
+          "source": "hhwx",
+          "server": 3,
+          "cache_sha256": "335f99d88731519460d9dec2ef9d9e7c17e1f83792e47e2f325f53ece4280907",
+          "reward_observed_at": 1796047554251,
+          "latest_available_at": 1796047559058,
+          "quality": {
+            "status": "explicit_available_at",
+            "reason": null
+          }
+        },
+        "weights": {
+          "histories": "5d765b3ae901466c6520eef8784e5f8b576a5d38ef1cb029c91e47540eae9d38",
+          "config": "6ba0b1e56915a2051e2da90bc2fb7d40ea5e9ff6876079c1e074c295b46b2433"
+        },
+        "rows": [
+          {
+            "tier": 500,
+            "last_update": 1796046300026,
+            "anchor_at": 1796046300026,
+            "anchor": 6445830.0,
+            "forecast": 10984617.096727036
+          },
+          {
+            "tier": 1500,
+            "last_update": 1796046300026,
+            "anchor_at": 1796046300026,
+            "anchor": 3164640.0,
+            "forecast": 5447036.318643628
+          },
+          {
+            "tier": 2000,
+            "last_update": 1796046300026,
+            "anchor_at": 1796046300026,
+            "anchor": 2602945.0,
+            "forecast": 3926116.124781976
+          }
+        ]
+      }
+    },
+    {
+      "path": "output/chronos2_forward_330/first_aligned.json",
+      "sha256": "e2ce5c16c5431ced3763a746db7a6ef32375e127e18bf779374920f5f84c0012",
+      "record": {
+        "event_id": 330,
+        "method": "aligned",
+        "as_of": 1796047559058,
+        "issued_at": 1796048501992,
+        "issued_at_utc": "2026-11-30T14:21:41.992000+00:00",
+        "end_at": 1796223599000,
+        "provenance": {
+          "source": "hhwx",
+          "server": 3,
+          "cache_sha256": "335f99d88731519460d9dec2ef9d9e7c17e1f83792e47e2f325f53ece4280907",
+          "reward_observed_at": 1796047554251,
+          "latest_available_at": 1796047559058,
+          "quality": {
+            "status": "explicit_available_at",
+            "reason": null
+          }
+        },
+        "weights": {
+          "receipt": "92b73d5933ec720764f9745917ce97c29502c09c881da53fe9a064c638e2e355",
+          "train_through_event": 326
+        },
+        "rows": [
+          {
+            "tier": 500,
+            "last_update": 1796046300026,
+            "anchor_at": 1796046300026,
+            "anchor": 6445830.0,
+            "forecast": 11105676.47444125
+          },
+          {
+            "tier": 1500,
+            "last_update": 1796046300026,
+            "anchor_at": 1796046300026,
+            "anchor": 3164640.0,
+            "forecast": 5578674.556722969
+          },
+          {
+            "tier": 2000,
+            "last_update": 1796046300026,
+            "anchor_at": 1796046300026,
+            "anchor": 2602945.0,
+            "forecast": 4109604.952194649
+          }
+        ]
+      }
+    },
+    {
+      "path": "output/chronos2_forward_330/second_skeleton.json",
+      "sha256": "74af84dabb63caebe9a23d9e55122613906ace5cdd94488f77b7d3da9db3e0e7",
+      "record": {
+        "event_id": 330,
+        "method": "skeleton",
+        "as_of": 1796051017257,
+        "issued_at": 1796051026252,
+        "issued_at_utc": "2026-11-30T15:03:46.252000+00:00",
+        "end_at": 1796223599000,
+        "provenance": {
+          "source": "hhwx",
+          "server": 3,
+          "cache_sha256": "24b071ea1a44511c6f5240b4553a0650aee29fb2a67ba994e0ca0262958d7e8a",
+          "reward_observed_at": 1796051013618,
+          "latest_available_at": 1796051017257,
+          "quality": {
+            "status": "explicit_available_at",
+            "reason": null
+          }
+        },
+        "weights": {
+          "histories": "5d765b3ae901466c6520eef8784e5f8b576a5d38ef1cb029c91e47540eae9d38",
+          "config": "6ba0b1e56915a2051e2da90bc2fb7d40ea5e9ff6876079c1e074c295b46b2433"
+        },
+        "code": {
+          "forecast_chronos_cutoff.py": "7134279704bf4a3e706b10cfbefb3a932556d95e45acaf1c448d81bf49d80040",
+          "chronos_cutoff_runtime.py": "1e3090ce4ee146b6a7d9ce738ab3b7edf5f150fa5a78151d171366d196112a25",
+          "chronos_cutoff_data.py": "19471d3b79c3506a2558dffcfeca249e488ebaf6ba324af69746b8009d5ea6c0"
+        },
+        "rows": [
+          {
+            "tier": 500,
+            "last_update": 1796049900009,
+            "anchor_at": 1796049900009,
+            "anchor": 6526393.0,
+            "forecast": 10953793.496098246,
+            "status": "available"
+          },
+          {
+            "tier": 1500,
+            "last_update": 1796049900009,
+            "anchor_at": 1796049900009,
+            "anchor": 3211947.0,
+            "forecast": 5477227.968584389,
+            "status": "available"
+          },
+          {
+            "tier": 2000,
+            "last_update": 1796049900009,
+            "anchor_at": 1796049900009,
+            "anchor": 2638445.0,
+            "forecast": 3919253.928946762,
+            "status": "available"
+          }
+        ]
+      }
+    },
+    {
+      "path": "output/chronos2_forward_330/second_aligned.json",
+      "sha256": "aa7d641e3212a4682bfe3e3ca23eb92ec3d890ffcddbdd5aa439007845f907b1",
+      "record": {
+        "event_id": 330,
+        "method": "aligned",
+        "as_of": 1796051017257,
+        "issued_at": 1796051034526,
+        "issued_at_utc": "2026-11-30T15:03:54.526000+00:00",
+        "end_at": 1796223599000,
+        "provenance": {
+          "source": "hhwx",
+          "server": 3,
+          "cache_sha256": "24b071ea1a44511c6f5240b4553a0650aee29fb2a67ba994e0ca0262958d7e8a",
+          "reward_observed_at": 1796051013618,
+          "latest_available_at": 1796051017257,
+          "quality": {
+            "status": "explicit_available_at",
+            "reason": null
+          }
+        },
+        "weights": {
+          "receipt": "92b73d5933ec720764f9745917ce97c29502c09c881da53fe9a064c638e2e355",
+          "training_events": [
+            311,
+            310,
+            314,
+            315,
+            316,
+            317,
+            318,
+            319,
+            320,
+            321,
+            322,
+            323,
+            324,
+            325,
+            326
+          ]
+        },
+        "code": {
+          "forecast_chronos_cutoff.py": "7134279704bf4a3e706b10cfbefb3a932556d95e45acaf1c448d81bf49d80040",
+          "chronos_cutoff_runtime.py": "1e3090ce4ee146b6a7d9ce738ab3b7edf5f150fa5a78151d171366d196112a25",
+          "chronos_cutoff_data.py": "19471d3b79c3506a2558dffcfeca249e488ebaf6ba324af69746b8009d5ea6c0"
+        },
+        "rows": [
+          {
+            "tier": 500,
+            "last_update": 1796049900009,
+            "anchor_at": 1796049900009,
+            "anchor": 6526393.0,
+            "forecast": 11039136.328190863,
+            "status": "available"
+          },
+          {
+            "tier": 1500,
+            "last_update": 1796049900009,
+            "anchor_at": 1796049900009,
+            "anchor": 3211947.0,
+            "forecast": 5787403.79725091,
+            "status": "available"
+          },
+          {
+            "tier": 2000,
+            "last_update": 1796049900009,
+            "anchor_at": 1796049900009,
+            "anchor": 2638445.0,
+            "forecast": 4113217.9247134114,
+            "status": "available"
+          }
+        ]
+      }
+    },
+    {
+      "path": "output/chronos2_forward_330/third_skeleton.json",
+      "sha256": "10c4ff3b8798d8b62f30a5f436d4c79d0057891021b479fad622b6d8a098b0a2",
+      "record": {
+        "event_id": 330,
+        "method": "skeleton",
+        "as_of": 1796054037989,
+        "issued_at": 1796054049525,
+        "issued_at_utc": "2026-11-30T15:54:09.525000+00:00",
+        "end_at": 1796223599000,
+        "provenance": {
+          "source": "hhwx",
+          "server": 3,
+          "cache_sha256": "6a8b736f79519f59e7bf999b28c3d228e6229f8e05a0dadf72b7f8d3b7b8e82d",
+          "reward_observed_at": 1796054035630,
+          "latest_available_at": 1796054037989,
+          "quality": {
+            "status": "explicit_available_at",
+            "reason": null
+          }
+        },
+        "weights": {
+          "histories": "5d765b3ae901466c6520eef8784e5f8b576a5d38ef1cb029c91e47540eae9d38",
+          "config": "6ba0b1e56915a2051e2da90bc2fb7d40ea5e9ff6876079c1e074c295b46b2433"
+        },
+        "code": {
+          "forecast_chronos_cutoff.py": "7134279704bf4a3e706b10cfbefb3a932556d95e45acaf1c448d81bf49d80040",
+          "chronos_cutoff_runtime.py": "1e3090ce4ee146b6a7d9ce738ab3b7edf5f150fa5a78151d171366d196112a25",
+          "chronos_cutoff_data.py": "19471d3b79c3506a2558dffcfeca249e488ebaf6ba324af69746b8009d5ea6c0"
+        },
+        "rows": [
+          {
+            "tier": 500,
+            "last_update": 1796053500003,
+            "anchor_at": 1796053500003,
+            "anchor": 6712639.0,
+            "forecast": 11187888.163198892,
+            "status": "available"
+          },
+          {
+            "tier": 1500,
+            "last_update": 1796053500003,
+            "anchor_at": 1796053500003,
+            "anchor": 3265924.0,
+            "forecast": 5500607.908338346,
+            "status": "available"
+          },
+          {
+            "tier": 2000,
+            "last_update": 1796053500003,
+            "anchor_at": 1796053500003,
+            "anchor": 2670210.0,
+            "forecast": 3915871.313842379,
+            "status": "available"
+          }
+        ]
+      }
+    },
+    {
+      "path": "output/chronos2_forward_330/third_aligned.json",
+      "sha256": "d67bc6a5201ac20759ff2bc91ff229e479c857054b90782f59c0b2ead16a942d",
+      "record": {
+        "event_id": 330,
+        "method": "aligned",
+        "as_of": 1796054037989,
+        "issued_at": 1796054057856,
+        "issued_at_utc": "2026-11-30T15:54:17.856000+00:00",
+        "end_at": 1796223599000,
+        "provenance": {
+          "source": "hhwx",
+          "server": 3,
+          "cache_sha256": "6a8b736f79519f59e7bf999b28c3d228e6229f8e05a0dadf72b7f8d3b7b8e82d",
+          "reward_observed_at": 1796054035630,
+          "latest_available_at": 1796054037989,
+          "quality": {
+            "status": "explicit_available_at",
+            "reason": null
+          }
+        },
+        "weights": {
+          "receipt": "92b73d5933ec720764f9745917ce97c29502c09c881da53fe9a064c638e2e355",
+          "training_events": [
+            311,
+            310,
+            314,
+            315,
+            316,
+            317,
+            318,
+            319,
+            320,
+            321,
+            322,
+            323,
+            324,
+            325,
+            326
+          ]
+        },
+        "code": {
+          "forecast_chronos_cutoff.py": "7134279704bf4a3e706b10cfbefb3a932556d95e45acaf1c448d81bf49d80040",
+          "chronos_cutoff_runtime.py": "1e3090ce4ee146b6a7d9ce738ab3b7edf5f150fa5a78151d171366d196112a25",
+          "chronos_cutoff_data.py": "19471d3b79c3506a2558dffcfeca249e488ebaf6ba324af69746b8009d5ea6c0"
+        },
+        "rows": [
+          {
+            "tier": 500,
+            "last_update": 1796053500003,
+            "anchor_at": 1796053500003,
+            "anchor": 6712639.0,
+            "forecast": 12315447.753344053,
+            "status": "available"
+          },
+          {
+            "tier": 1500,
+            "last_update": 1796053500003,
+            "anchor_at": 1796053500003,
+            "anchor": 3265924.0,
+            "forecast": 6062949.49389556,
+            "status": "available"
+          },
+          {
+            "tier": 2000,
+            "last_update": 1796053500003,
+            "anchor_at": 1796053500003,
+            "anchor": 2670210.0,
+            "forecast": 4189281.9629800087,
+            "status": "available"
+          }
+        ]
+      }
+    },
+    {
+      "path": "output/chronos2_forward_330/third_policy.json",
+      "sha256": "8caaf2931e790cca6c3a2ae3723168abc8ee8c6716ba17299287a5c28ca888dc",
+      "record": {
+        "event_id": 330,
+        "method": "policy",
+        "as_of": 1796054037989,
+        "issued_at": 1796054068724,
+        "issued_at_utc": "2026-11-30T15:54:28.724000+00:00",
+        "end_at": 1796223599000,
+        "provenance": {
+          "source": "hhwx",
+          "server": 3,
+          "cache_sha256": "6a8b736f79519f59e7bf999b28c3d228e6229f8e05a0dadf72b7f8d3b7b8e82d",
+          "reward_observed_at": 1796054035630,
+          "latest_available_at": 1796054037989,
+          "quality": {
+            "status": "explicit_available_at",
+            "reason": null
+          }
+        },
+        "weights": {
+          "expert": {
+            "kind": "scaled_scalar",
+            "receipt": "e8cc42893f5eca26917ddb7422b44cd5b0351d822710090dc3512dbb3ad619c9",
+            "training_events": [
+              311,
+              310,
+              314,
+              315,
+              316,
+              317,
+              318,
+              319,
+              320,
+              321,
+              322,
+              323,
+              324,
+              325,
+              326
+            ],
+            "history_windows": {},
+            "history_files": {}
+          },
+          "hourly": {
+            "receipt": "92b73d5933ec720764f9745917ce97c29502c09c881da53fe9a064c638e2e355",
+            "training_events": [
+              311,
+              310,
+              314,
+              315,
+              316,
+              317,
+              318,
+              319,
+              320,
+              321,
+              322,
+              323,
+              324,
+              325,
+              326
+            ]
+          },
+          "selection": "003f6fe2c06962561d2417ad6321bc3b06d2c52bafa8f5494f68505216d74626",
+          "decay_hours": 12
+        },
+        "code": {
+          "forecast_chronos_cutoff.py": "7134279704bf4a3e706b10cfbefb3a932556d95e45acaf1c448d81bf49d80040",
+          "chronos_cutoff_runtime.py": "1e3090ce4ee146b6a7d9ce738ab3b7edf5f150fa5a78151d171366d196112a25",
+          "chronos_cutoff_data.py": "19471d3b79c3506a2558dffcfeca249e488ebaf6ba324af69746b8009d5ea6c0"
+        },
+        "rows": [
+          {
+            "tier": 500,
+            "last_update": 1796053500003,
+            "anchor_at": 1796053500003,
+            "anchor": 6712639.0,
+            "forecast": 12315442.677426659,
+            "status": "available",
+            "expert": 10637906.16717872,
+            "hourly": 12315447.753344053,
+            "expert_weight": 3.0258071911207084e-06
+          },
+          {
+            "tier": 1500,
+            "last_update": 1796053500003,
+            "anchor_at": 1796053500003,
+            "anchor": 3265924.0,
+            "forecast": 6062947.919405239,
+            "status": "available",
+            "expert": 5542595.677188295,
+            "hourly": 6062949.49389556,
+            "expert_weight": 3.0258071911207084e-06
+          },
+          {
+            "tier": 2000,
+            "last_update": 1796053500003,
+            "anchor_at": 1796053500003,
+            "anchor": 2670210.0,
+            "forecast": 4189280.995276937,
+            "status": "available",
+            "expert": 3882517.2181914602,
+            "hourly": 4189281.9629800087,
+            "expert_weight": 3.154544608410656e-06
+          }
+        ]
+      }
+    },
+    {
+      "path": "output/chronos2_forward_330/third_cutoff.json",
+      "sha256": "3cf96f9275a863835751f4a82e49be2621a54302dc052104e78722d9194381f2",
+      "record": {
+        "event_id": 330,
+        "method": "cutoff",
+        "as_of": 1796054037989,
+        "issued_at": 1796054752174,
+        "issued_at_utc": "2026-11-30T16:05:52.174000+00:00",
+        "end_at": 1796223599000,
+        "provenance": {
+          "source": "hhwx",
+          "server": 3,
+          "cache_sha256": "6a8b736f79519f59e7bf999b28c3d228e6229f8e05a0dadf72b7f8d3b7b8e82d",
+          "reward_observed_at": 1796054035630,
+          "latest_available_at": 1796054037989,
+          "quality": {
+            "status": "explicit_available_at",
+            "reason": null
+          }
+        },
+        "weights": {
+          "kind": "shrink",
+          "receipt": "7588532d3a9e20fad0cb11cbf1e1ad22592e9c6b517cd7183b9ca203858f0697",
+          "training_events": [
+            311,
+            310,
+            314,
+            315,
+            316,
+            317,
+            318,
+            319,
+            320,
+            321,
+            322,
+            323,
+            324,
+            325,
+            326
+          ],
+          "history_windows": {},
+          "history_files": {}
+        },
+        "code": {
+          "forecast_chronos_cutoff.py": "7134279704bf4a3e706b10cfbefb3a932556d95e45acaf1c448d81bf49d80040",
+          "chronos_cutoff_runtime.py": "1e3090ce4ee146b6a7d9ce738ab3b7edf5f150fa5a78151d171366d196112a25",
+          "chronos_cutoff_data.py": "19471d3b79c3506a2558dffcfeca249e488ebaf6ba324af69746b8009d5ea6c0"
+        },
+        "rows": [
+          {
+            "tier": 500,
+            "last_update": 1796053500003,
+            "anchor_at": 1796053500003,
+            "anchor": 6712639.0,
+            "forecast": 12396646.192706484,
+            "status": "available"
+          },
+          {
+            "tier": 1500,
+            "last_update": 1796053500003,
+            "anchor_at": 1796053500003,
+            "anchor": 3265924.0,
+            "forecast": 5352846.32345061,
+            "status": "available"
+          },
+          {
+            "tier": 2000,
+            "last_update": 1796053500003,
+            "anchor_at": 1796053500003,
+            "anchor": 2670210.0,
+            "forecast": 3782803.378941249,
+            "status": "available"
+          }
+        ]
+      }
+    },
+    {
+      "path": "output/chronos2_forward_330/final_skeleton.json",
+      "sha256": "221ed301e6a0bcaa667ef358773c5667bd4ae7f0f5eae83727703effb74b1f4d",
+      "record": {
+        "event_id": 330,
+        "method": "skeleton",
+        "as_of": 1796057475389,
+        "issued_at": 1796057477165,
+        "issued_at_utc": "2026-11-30T16:51:17.165000+00:00",
+        "end_at": 1796223599000,
+        "provenance": {
+          "source": "hhwx",
+          "server": 3,
+          "cache_sha256": "68dd00cdcc94ce13702429ea5af161ca046a7d4ccfd1be51c4afc9bf86435eb8",
+          "reward_observed_at": 1796057471599,
+          "latest_available_at": 1796057475389,
+          "quality": {
+            "status": "explicit_available_at",
+            "reason": null
+          }
+        },
+        "weights": {
+          "histories": "5d765b3ae901466c6520eef8784e5f8b576a5d38ef1cb029c91e47540eae9d38",
+          "config": "6ba0b1e56915a2051e2da90bc2fb7d40ea5e9ff6876079c1e074c295b46b2433"
+        },
+        "code": {
+          "forecast_chronos_cutoff.py": "f7762672e62a91e94e7f2a94a908355b364c0c11cc9dc3166a4b671a3e96a5b2",
+          "chronos_cutoff_runtime.py": "1e3090ce4ee146b6a7d9ce738ab3b7edf5f150fa5a78151d171366d196112a25",
+          "chronos_cutoff_data.py": "19471d3b79c3506a2558dffcfeca249e488ebaf6ba324af69746b8009d5ea6c0"
+        },
+        "rows": [
+          {
+            "tier": 500,
+            "last_update": 1796057100003,
+            "anchor_at": 1796057100003,
+            "anchor": 6790685.0,
+            "forecast": 11218480.456298392,
+            "status": "available"
+          },
+          {
+            "tier": 1500,
+            "last_update": 1796057100003,
+            "anchor_at": 1796057100003,
+            "anchor": 3313207.0,
+            "forecast": 5535363.9227917325,
+            "status": "available"
+          },
+          {
+            "tier": 2000,
+            "last_update": 1796057100003,
+            "anchor_at": 1796057100003,
+            "anchor": 2706981.0,
+            "forecast": 3923339.339810069,
+            "status": "available"
+          }
+        ]
+      }
+    },
+    {
+      "path": "output/chronos2_forward_330/final_aligned_326.json",
+      "sha256": "6eaa6dd8e9debfa942c189905ee00c55edd30ecded49422e203fb10e8b032b03",
+      "record": {
+        "event_id": 330,
+        "method": "aligned",
+        "as_of": 1796057475389,
+        "issued_at": 1796057486560,
+        "issued_at_utc": "2026-11-30T16:51:26.560000+00:00",
+        "end_at": 1796223599000,
+        "provenance": {
+          "source": "hhwx",
+          "server": 3,
+          "cache_sha256": "68dd00cdcc94ce13702429ea5af161ca046a7d4ccfd1be51c4afc9bf86435eb8",
+          "reward_observed_at": 1796057471599,
+          "latest_available_at": 1796057475389,
+          "quality": {
+            "status": "explicit_available_at",
+            "reason": null
+          }
+        },
+        "weights": {
+          "receipt": "92b73d5933ec720764f9745917ce97c29502c09c881da53fe9a064c638e2e355",
+          "training_events": [
+            311,
+            310,
+            314,
+            315,
+            316,
+            317,
+            318,
+            319,
+            320,
+            321,
+            322,
+            323,
+            324,
+            325,
+            326
+          ]
+        },
+        "code": {
+          "forecast_chronos_cutoff.py": "f7762672e62a91e94e7f2a94a908355b364c0c11cc9dc3166a4b671a3e96a5b2",
+          "chronos_cutoff_runtime.py": "1e3090ce4ee146b6a7d9ce738ab3b7edf5f150fa5a78151d171366d196112a25",
+          "chronos_cutoff_data.py": "19471d3b79c3506a2558dffcfeca249e488ebaf6ba324af69746b8009d5ea6c0"
+        },
+        "rows": [
+          {
+            "tier": 500,
+            "last_update": 1796057100003,
+            "anchor_at": 1796057100003,
+            "anchor": 6790685.0,
+            "forecast": 12214430.156357449,
+            "status": "available"
+          },
+          {
+            "tier": 1500,
+            "last_update": 1796057100003,
+            "anchor_at": 1796057100003,
+            "anchor": 3313207.0,
+            "forecast": 5988361.010251742,
+            "status": "available"
+          },
+          {
+            "tier": 2000,
+            "last_update": 1796057100003,
+            "anchor_at": 1796057100003,
+            "anchor": 2706981.0,
+            "forecast": 4268512.2340017455,
+            "status": "available"
+          }
+        ]
+      }
+    },
+    {
+      "path": "output/chronos2_forward_330/final_policy_326.json",
+      "sha256": "8e72ea9ec23e3da1ec5d7158af9448c5422220feb3269bdaf7fdb2204d224fc4",
+      "record": {
+        "event_id": 330,
+        "method": "policy",
+        "as_of": 1796057475389,
+        "issued_at": 1796057496030,
+        "issued_at_utc": "2026-11-30T16:51:36.030000+00:00",
+        "end_at": 1796223599000,
+        "provenance": {
+          "source": "hhwx",
+          "server": 3,
+          "cache_sha256": "68dd00cdcc94ce13702429ea5af161ca046a7d4ccfd1be51c4afc9bf86435eb8",
+          "reward_observed_at": 1796057471599,
+          "latest_available_at": 1796057475389,
+          "quality": {
+            "status": "explicit_available_at",
+            "reason": null
+          }
+        },
+        "weights": {
+          "expert": {
+            "kind": "scaled_scalar",
+            "receipt": "e8cc42893f5eca26917ddb7422b44cd5b0351d822710090dc3512dbb3ad619c9",
+            "training_events": [
+              311,
+              310,
+              314,
+              315,
+              316,
+              317,
+              318,
+              319,
+              320,
+              321,
+              322,
+              323,
+              324,
+              325,
+              326
+            ],
+            "history_windows": {},
+            "history_files": {}
+          },
+          "hourly": {
+            "receipt": "92b73d5933ec720764f9745917ce97c29502c09c881da53fe9a064c638e2e355",
+            "training_events": [
+              311,
+              310,
+              314,
+              315,
+              316,
+              317,
+              318,
+              319,
+              320,
+              321,
+              322,
+              323,
+              324,
+              325,
+              326
+            ]
+          },
+          "selection": "003f6fe2c06962561d2417ad6321bc3b06d2c52bafa8f5494f68505216d74626",
+          "decay_hours": 12
+        },
+        "code": {
+          "forecast_chronos_cutoff.py": "f7762672e62a91e94e7f2a94a908355b364c0c11cc9dc3166a4b671a3e96a5b2",
+          "chronos_cutoff_runtime.py": "1e3090ce4ee146b6a7d9ce738ab3b7edf5f150fa5a78151d171366d196112a25",
+          "chronos_cutoff_data.py": "19471d3b79c3506a2558dffcfeca249e488ebaf6ba324af69746b8009d5ea6c0"
+        },
+        "rows": [
+          {
+            "tier": 500,
+            "last_update": 1796057100003,
+            "anchor_at": 1796057100003,
+            "anchor": 6790685.0,
+            "forecast": 12214425.851839123,
+            "status": "available",
+            "expert": 10668198.65411975,
+            "hourly": 12214430.156357449,
+            "expert_weight": 2.7838770059358474e-06
+          },
+          {
+            "tier": 1500,
+            "last_update": 1796057100003,
+            "anchor_at": 1796057100003,
+            "anchor": 3313207.0,
+            "forecast": 5988359.8681457965,
+            "status": "available",
+            "expert": 5578103.6810556855,
+            "hourly": 5988361.010251742,
+            "expert_weight": 2.7838770059358474e-06
+          },
+          {
+            "tier": 2000,
+            "last_update": 1796057100003,
+            "anchor_at": 1796057100003,
+            "anchor": 2706981.0,
+            "forecast": 4268511.196020808,
+            "status": "available",
+            "expert": 3910874.02508739,
+            "hourly": 4268512.2340017455,
+            "expert_weight": 2.902321147667273e-06
+          }
+        ]
+      }
+    },
+    {
+      "path": "output/chronos2_forward_330/final_cutoff_326.json",
+      "sha256": "a3429c72ae6cbd5f66060c92cee4c756953c9e8ea3f570e5c98ca2f8d6dad678",
+      "record": {
+        "event_id": 330,
+        "method": "cutoff",
+        "as_of": 1796057475389,
+        "issued_at": 1796057504216,
+        "issued_at_utc": "2026-11-30T16:51:44.216000+00:00",
+        "end_at": 1796223599000,
+        "provenance": {
+          "source": "hhwx",
+          "server": 3,
+          "cache_sha256": "68dd00cdcc94ce13702429ea5af161ca046a7d4ccfd1be51c4afc9bf86435eb8",
+          "reward_observed_at": 1796057471599,
+          "latest_available_at": 1796057475389,
+          "quality": {
+            "status": "explicit_available_at",
+            "reason": null
+          }
+        },
+        "weights": {
+          "kind": "shrink",
+          "receipt": "7588532d3a9e20fad0cb11cbf1e1ad22592e9c6b517cd7183b9ca203858f0697",
+          "training_events": [
+            311,
+            310,
+            314,
+            315,
+            316,
+            317,
+            318,
+            319,
+            320,
+            321,
+            322,
+            323,
+            324,
+            325,
+            326
+          ],
+          "history_windows": {},
+          "history_files": {}
+        },
+        "code": {
+          "forecast_chronos_cutoff.py": "f7762672e62a91e94e7f2a94a908355b364c0c11cc9dc3166a4b671a3e96a5b2",
+          "chronos_cutoff_runtime.py": "1e3090ce4ee146b6a7d9ce738ab3b7edf5f150fa5a78151d171366d196112a25",
+          "chronos_cutoff_data.py": "19471d3b79c3506a2558dffcfeca249e488ebaf6ba324af69746b8009d5ea6c0"
+        },
+        "rows": [
+          {
+            "tier": 500,
+            "last_update": 1796057100003,
+            "anchor_at": 1796057100003,
+            "anchor": 6790685.0,
+            "forecast": 12522493.09944724,
+            "status": "available"
+          },
+          {
+            "tier": 1500,
+            "last_update": 1796057100003,
+            "anchor_at": 1796057100003,
+            "anchor": 3313207.0,
+            "forecast": 5517591.865105976,
+            "status": "available"
+          },
+          {
+            "tier": 2000,
+            "last_update": 1796057100003,
+            "anchor_at": 1796057100003,
+            "anchor": 2706981.0,
+            "forecast": 3843911.9101412618,
+            "status": "available"
+          }
+        ]
+      }
+    },
+    {
+      "path": "output/chronos2_forward_330/final_aligned_329.json",
+      "sha256": "ed487243072a403bbcb418e01fc3db7b343e206fd3ab41a21fcdf672a749fb19",
+      "record": {
+        "event_id": 330,
+        "method": "aligned",
+        "as_of": 1796057475389,
+        "issued_at": 1796057513301,
+        "issued_at_utc": "2026-11-30T16:51:53.301000+00:00",
+        "end_at": 1796223599000,
+        "provenance": {
+          "source": "hhwx",
+          "server": 3,
+          "cache_sha256": "68dd00cdcc94ce13702429ea5af161ca046a7d4ccfd1be51c4afc9bf86435eb8",
+          "reward_observed_at": 1796057471599,
+          "latest_available_at": 1796057475389,
+          "quality": {
+            "status": "explicit_available_at",
+            "reason": null
+          }
+        },
+        "weights": {
+          "receipt": "b7a7d1ad837f1839c5e7d718310b5ea0d86e62752a1842b7f2f29b7ef63499b9",
+          "training_events": [
+            311,
+            310,
+            314,
+            315,
+            316,
+            317,
+            318,
+            319,
+            320,
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            328,
+            329
+          ]
+        },
+        "code": {
+          "forecast_chronos_cutoff.py": "f7762672e62a91e94e7f2a94a908355b364c0c11cc9dc3166a4b671a3e96a5b2",
+          "chronos_cutoff_runtime.py": "1e3090ce4ee146b6a7d9ce738ab3b7edf5f150fa5a78151d171366d196112a25",
+          "chronos_cutoff_data.py": "19471d3b79c3506a2558dffcfeca249e488ebaf6ba324af69746b8009d5ea6c0"
+        },
+        "rows": [
+          {
+            "tier": 500,
+            "last_update": 1796057100003,
+            "anchor_at": 1796057100003,
+            "anchor": 6790685.0,
+            "forecast": 12218593.749731813,
+            "status": "available"
+          },
+          {
+            "tier": 1500,
+            "last_update": 1796057100003,
+            "anchor_at": 1796057100003,
+            "anchor": 3313207.0,
+            "forecast": 5867037.717681397,
+            "status": "available"
+          },
+          {
+            "tier": 2000,
+            "last_update": 1796057100003,
+            "anchor_at": 1796057100003,
+            "anchor": 2706981.0,
+            "forecast": 4290463.54842235,
+            "status": "available"
+          }
+        ]
+      }
+    },
+    {
+      "path": "output/chronos2_forward_330/final_policy_329.json",
+      "sha256": "4b5c2ad8d39fe9d54500ad73214479a7f0ca6f22f3f5baa84e4381709432e068",
+      "record": {
+        "event_id": 330,
+        "method": "policy",
+        "as_of": 1796057475389,
+        "issued_at": 1796057522714,
+        "issued_at_utc": "2026-11-30T16:52:02.714000+00:00",
+        "end_at": 1796223599000,
+        "provenance": {
+          "source": "hhwx",
+          "server": 3,
+          "cache_sha256": "68dd00cdcc94ce13702429ea5af161ca046a7d4ccfd1be51c4afc9bf86435eb8",
+          "reward_observed_at": 1796057471599,
+          "latest_available_at": 1796057475389,
+          "quality": {
+            "status": "explicit_available_at",
+            "reason": null
+          }
+        },
+        "weights": {
+          "expert": {
+            "kind": "scaled_scalar",
+            "receipt": "ebaa1a590b73dc0df2fa83bea2cfa9da3c345be50a27f8e3c0d3a32cfe7d0058",
+            "training_events": [
+              311,
+              310,
+              314,
+              315,
+              316,
+              317,
+              318,
+              319,
+              320,
+              321,
+              322,
+              323,
+              324,
+              325,
+              326,
+              327,
+              328,
+              329
+            ],
+            "history_windows": {},
+            "history_files": {}
+          },
+          "hourly": {
+            "receipt": "b7a7d1ad837f1839c5e7d718310b5ea0d86e62752a1842b7f2f29b7ef63499b9",
+            "training_events": [
+              311,
+              310,
+              314,
+              315,
+              316,
+              317,
+              318,
+              319,
+              320,
+              321,
+              322,
+              323,
+              324,
+              325,
+              326,
+              327,
+              328,
+              329
+            ]
+          },
+          "selection": "003f6fe2c06962561d2417ad6321bc3b06d2c52bafa8f5494f68505216d74626",
+          "decay_hours": 12
+        },
+        "code": {
+          "forecast_chronos_cutoff.py": "f7762672e62a91e94e7f2a94a908355b364c0c11cc9dc3166a4b671a3e96a5b2",
+          "chronos_cutoff_runtime.py": "1e3090ce4ee146b6a7d9ce738ab3b7edf5f150fa5a78151d171366d196112a25",
+          "chronos_cutoff_data.py": "19471d3b79c3506a2558dffcfeca249e488ebaf6ba324af69746b8009d5ea6c0"
+        },
+        "rows": [
+          {
+            "tier": 500,
+            "last_update": 1796057100003,
+            "anchor_at": 1796057100003,
+            "anchor": 6790685.0,
+            "forecast": 12218589.879794616,
+            "status": "available",
+            "expert": 10828468.68708376,
+            "hourly": 12218593.749731813,
+            "expert_weight": 2.7838770059358474e-06
+          },
+          {
+            "tier": 1500,
+            "last_update": 1796057100003,
+            "anchor_at": 1796057100003,
+            "anchor": 3313207.0,
+            "forecast": 5867037.016825122,
+            "status": "available",
+            "expert": 5615282.24379046,
+            "hourly": 5867037.717681397,
+            "expert_weight": 2.7838770059358474e-06
+          },
+          {
+            "tier": 2000,
+            "last_update": 1796057100003,
+            "anchor_at": 1796057100003,
+            "anchor": 2706981.0,
+            "forecast": 4290462.519864586,
+            "status": "available",
+            "expert": 3936072.11108917,
+            "hourly": 4290463.54842235,
+            "expert_weight": 2.902321147667273e-06
+          }
+        ]
+      }
+    },
+    {
+      "path": "output/chronos2_forward_330/final_cutoff_329.json",
+      "sha256": "3cc01991489c96749c9c8735e3f9ed03d8f79ad7a0518467a2cbb9920208fb60",
+      "record": {
+        "event_id": 330,
+        "method": "cutoff",
+        "as_of": 1796057475389,
+        "issued_at": 1796057530984,
+        "issued_at_utc": "2026-11-30T16:52:10.984000+00:00",
+        "end_at": 1796223599000,
+        "provenance": {
+          "source": "hhwx",
+          "server": 3,
+          "cache_sha256": "68dd00cdcc94ce13702429ea5af161ca046a7d4ccfd1be51c4afc9bf86435eb8",
+          "reward_observed_at": 1796057471599,
+          "latest_available_at": 1796057475389,
+          "quality": {
+            "status": "explicit_available_at",
+            "reason": null
+          }
+        },
+        "weights": {
+          "kind": "shrink",
+          "receipt": "0604fc27e5926787c17908739660b8ccb8b23a99fe498ced130985a5022f2821",
+          "training_events": [
+            311,
+            310,
+            314,
+            315,
+            316,
+            317,
+            318,
+            319,
+            320,
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            328,
+            329
+          ],
+          "history_windows": {},
+          "history_files": {}
+        },
+        "code": {
+          "forecast_chronos_cutoff.py": "f7762672e62a91e94e7f2a94a908355b364c0c11cc9dc3166a4b671a3e96a5b2",
+          "chronos_cutoff_runtime.py": "1e3090ce4ee146b6a7d9ce738ab3b7edf5f150fa5a78151d171366d196112a25",
+          "chronos_cutoff_data.py": "19471d3b79c3506a2558dffcfeca249e488ebaf6ba324af69746b8009d5ea6c0"
+        },
+        "rows": [
+          {
+            "tier": 500,
+            "last_update": 1796057100003,
+            "anchor_at": 1796057100003,
+            "anchor": 6790685.0,
+            "forecast": 12302541.690881275,
+            "status": "available"
+          },
+          {
+            "tier": 1500,
+            "last_update": 1796057100003,
+            "anchor_at": 1796057100003,
+            "anchor": 3313207.0,
+            "forecast": 5734535.639187572,
+            "status": "available"
+          },
+          {
+            "tier": 2000,
+            "last_update": 1796057100003,
+            "anchor_at": 1796057100003,
+            "anchor": 2706981.0,
+            "forecast": 3756638.60959383,
+            "status": "available"
+          }
+        ]
+      }
+    }
+  ],
+  "inputs": {
+    "filename": "forward_inputs_330.zip",
+    "sha256": "413baef23d8a0cdb7711e38c4c17d5f577bad58000e7c537941393fcef0baf15",
+    "files": {
+      "output/chronos2_forward_330/observation/330.json": "335f99d88731519460d9dec2ef9d9e7c17e1f83792e47e2f325f53ece4280907",
+      "output/chronos2_forward_330/second_observation/330.json": "24b071ea1a44511c6f5240b4553a0650aee29fb2a67ba994e0ca0262958d7e8a",
+      "output/chronos2_forward_330/third_observation/330.json": "6a8b736f79519f59e7bf999b28c3d228e6229f8e05a0dadf72b7f8d3b7b8e82d",
+      "output/chronos2_forward_330/final_observation/330.json": "68dd00cdcc94ce13702429ea5af161ca046a7d4ccfd1be51c4afc9bf86435eb8",
+      "output/chronos2_rolling_skeleton/histories.json": "5d765b3ae901466c6520eef8784e5f8b576a5d38ef1cb029c91e47540eae9d38",
+      "output/chronos2_rolling_skeleton/input.json": "6ba0b1e56915a2051e2da90bc2fb7d40ea5e9ff6876079c1e074c295b46b2433"
+    }
+  }
+}
